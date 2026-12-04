@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Viralli Herbal Hospital – Siddha, Herbal Pharma & Physio | Sri Navapasana Raja Murugan</title>
+<meta name="description" content="Viralli Herbal Hospital at the temple campus, North Poonamallee – Viralli Herbal Pharma, Viralli Siddha and Physiotherapy.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#5e1712">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script><script src="assets/tw.js"></script><link rel="stylesheet" href="assets/style.css">
+<script src="assets/data.js"></script><script src="assets/app.js"></script>
+</head>
+<body class="font-sans">
+<div id="site-header"></div>
+<main id="page"></main>
+<div id="site-footer"></div>
+<script>
+const H = HOSPITAL;
+$('#page').innerHTML = `
+<section class="relative overflow-hidden bg-emerald-950 text-white">
+  <div class="absolute inset-0">${imgTag(IMG.herbs, 'w-full h-full object-cover opacity-30', 'Herbs')}</div>
+  <div class="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/90 to-emerald-950/40"></div>
+  <div class="relative max-w-7xl mx-auto px-4 py-16 md:py-24 grid lg:grid-cols-5 gap-10 items-center">
+    <div class="lg:col-span-3">
+      <nav class="text-xs uppercase tracking-[.2em] text-emerald-200/80 mb-4"><a href="index.html" class="hover:text-gold-300">${t('home')}</a> <span class="opacity-50 mx-1">/</span> Hospital</nav>
+      <span class="chip bg-emerald-400/15 text-emerald-200 border border-emerald-300/30">${ic('leaf', 'w-3.5 h-3.5')} On the temple campus · North Poonamallee</span>
+      <h1 class="font-display text-5xl md:text-6xl font-semibold mt-4 leading-tight">${H.name}</h1><p class="font-tamil text-2xl text-gold-200 mt-1">${H.ta}</p>
+      <p class="mt-5 text-lg text-emerald-50/90 max-w-xl">Siddha medicine, herbal pharma and physiotherapy under one roof – traditional healing in the grace of Sri Navapasana Raja Murugan.</p>
+      <div class="flex flex-wrap gap-3 mt-8"><a href="#appointment" class="btn btn-gold !px-7">${ic('calendar', 'w-4 h-4')} Book an appointment</a><a href="https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent('Vanakkam, I would like to consult at Viralli Herbal Hospital')}" target="_blank" rel="noopener" class="btn border border-white/40 hover:bg-white/10">${WA_ICON} WhatsApp</a></div>
+      <p class="text-sm text-emerald-100/80 mt-6 flex items-center gap-2">${ic('clock', 'w-4 h-4')} ${H.timings}</p>
+    </div>
+    <div class="lg:col-span-2 grid grid-cols-2 gap-3">
+      <div class="rounded-3xl overflow-hidden aspect-[3/4] row-span-2">${imgTag(IMG.doctor, 'w-full h-full object-cover', 'Consultation')}</div>
+      <div class="rounded-3xl overflow-hidden aspect-square">${imgTag(IMG.physio, 'w-full h-full object-cover', 'Physiotherapy')}</div>
+      <div class="rounded-3xl overflow-hidden aspect-square bg-white p-3">${imgTag(BRAND.logo, 'w-full h-full object-contain', 'Viralli Herbals Pharma')}</div>
+    </div>
+  </div>
+</section>
+
+<!-- Three units -->
+<section class="max-w-7xl mx-auto px-4 -mt-10 relative z-10">
+  <div class="grid md:grid-cols-3 gap-5">${H.units.map(u => `<div class="rounded-[1.6rem] bg-white border border-emerald-100 shadow-soft overflow-hidden flex flex-col">
+    <div class="relative h-40">${imgTag(IMG[u.img], 'absolute inset-0 w-full h-full object-cover', u.name)}<div class="absolute inset-0 bg-gradient-to-t from-emerald-950/80 to-transparent"></div>
+      <span class="absolute bottom-3 left-4 w-11 h-11 rounded-2xl bg-white text-emerald-700 grid place-items-center">${ic(u.icon, 'w-6 h-6')}</span></div>
+    <div class="p-6 flex flex-col flex-1"><b class="font-display text-2xl text-emerald-900">${u.name}</b><p class="font-tamil text-sm text-gold-700">${u.ta}</p><p class="text-sm text-gray-600 mt-2 flex-1">${u.desc}</p>
+      <a href="${u.link[1]}" class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-emerald-700 hover:gap-2 transition-all">${u.link[0]} ${ic('arrow', 'w-4 h-4')}</a></div></div>`).join('')}</div>
+</section>
+
+<!-- Siddha treatments -->
+<section id="siddha" class="max-w-7xl mx-auto px-4 py-20 scroll-mt-28">
+  <div class="text-center max-w-2xl mx-auto"><p class="eyebrow !text-emerald-700">Viralli Siddha · விரல்லி சித்தா</p><h2 class="font-display text-4xl md:text-5xl font-semibold text-emerald-950 mt-2">Siddha treatments</h2>
+    <p class="text-gray-600 mt-3">The Siddha system of the Tamil Siddhars – diagnosis by pulse, herbal medicines and hands-on therapies.</p></div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">${H.siddha.map(s => `<div class="card p-6 border-emerald-100"><span class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 grid place-items-center">${ic('leaf', 'w-5 h-5')}</span><b class="block text-lg text-emerald-950 mt-3">${s[0]}</b><p class="font-tamil text-sm text-gold-700">${s[1]}</p><p class="text-sm text-gray-600 mt-2">${s[2]}</p></div>`).join('')}</div>
+
+  <!-- Moola Valarchi highlight -->
+  <div class="mt-12 rounded-[2rem] overflow-hidden grid lg:grid-cols-2 bg-gradient-to-br from-gold-50 to-emerald-50 border border-gold-200">
+    <div class="relative min-h-[18rem]">${imgTag(IMG.child, 'absolute inset-0 w-full h-full object-cover', 'Child care')}<span class="absolute top-4 left-4 chip bg-gold-400 text-night-950">${ic('sparkle', 'w-3.5 h-3.5')} Special focus</span></div>
+    <div class="p-8 md:p-10"><p class="font-tamil text-gold-700 text-lg">${H.moolaValarchi.ta}</p><h3 class="font-display text-3xl md:text-4xl text-emerald-950 mt-1">${H.moolaValarchi.title}</h3>
+      <p class="text-gray-700 mt-3">${H.moolaValarchi.desc}</p>
+      <ul class="grid sm:grid-cols-2 gap-2 mt-5 text-sm text-emerald-900">${H.moolaValarchi.areas.map(a => `<li class="flex gap-2">${ic('check', 'w-4 h-4 text-emerald-600 mt-0.5')} ${a}</li>`).join('')}</ul>
+      <a href="#appointment" data-dept="Moola Valarchi (children)" class="dept-link btn btn-green mt-6">Book a child consultation</a>
+      <p class="text-xs text-gray-500 mt-4">Siddha care here supports, and does not replace, the child's ongoing medical treatment.</p></div>
+  </div>
+</section>
+
+<!-- Physio -->
+<section id="physio" class="bg-emerald-950 text-white py-20 scroll-mt-28">
+  <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="grid grid-cols-2 gap-4">${[IMG.physio, IMG.physio2].map(s => `<div class="rounded-3xl overflow-hidden aspect-[3/4]">${imgTag(s, 'w-full h-full object-cover', 'Physiotherapy')}</div>`).join('')}</div>
+    <div><p class="eyebrow !text-emerald-300">Physio · பிசியோதெரபி</p><h2 class="font-display text-4xl md:text-5xl font-semibold mt-2">Physiotherapy & rehabilitation</h2>
+      <p class="text-emerald-100/80 mt-3">Combined with Siddha oils and Thokkanam for faster, gentler recovery.</p>
+      <div class="grid sm:grid-cols-2 gap-3 mt-8">${H.physio.map(p => `<div class="rounded-2xl bg-white/5 border border-white/10 p-4"><b>${p[0]}</b><p class="text-sm text-emerald-100/70 mt-1">${p[1]}</p></div>`).join('')}</div>
+      <a href="#appointment" data-dept="Physiotherapy" class="dept-link btn btn-gold mt-8">Book physiotherapy</a></div>
+  </div>
+</section>
+
+<!-- Products teaser -->
+<section class="max-w-7xl mx-auto px-4 py-20">
+  <div class="flex flex-wrap items-end justify-between gap-4"><div><p class="eyebrow !text-emerald-700">Viralli Herbal Pharma</p><h2 class="font-display text-4xl text-emerald-950 mt-2">Siddha & herbal products</h2></div><a href="shop.html#siddha" class="btn btn-outline">All products ${ic('arrow', 'w-4 h-4')}</a></div>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mt-8">${PRODUCTS.filter(p => p.group !== 'spiritual').slice(0, 4).map(p => `<a href="product.html?id=${p.id}" class="card overflow-hidden group"><div class="aspect-square bg-white p-4">${imgTag(p.img, 'w-full h-full object-contain group-hover:scale-105 transition', p.name)}</div><div class="p-4 border-t border-sandal"><b class="text-sm text-emerald-950">${esc(p.name)}</b><p class="font-bold text-temple-700 mt-1">${rupee(p.price)}</p></div></a>`).join('')}</div>
+</section>
+
+<!-- Appointment -->
+<section id="appointment" class="paper-bg py-20 scroll-mt-28">
+  <div class="max-w-3xl mx-auto px-4">
+    <div class="text-center"><p class="eyebrow !text-emerald-700">Appointment</p><h2 class="font-display text-4xl text-emerald-950 mt-2">Book a consultation</h2><p class="text-gray-600 mt-2">We will confirm your slot on WhatsApp.</p></div>
+    <form id="af" class="card p-6 md:p-8 mt-8 grid sm:grid-cols-2 gap-4">
+      <div><label class="label">Patient name *</label><input class="field" name="name" required></div>
+      <div><label class="label">Mobile / WhatsApp *</label><input class="field" name="mobile" inputmode="tel" required></div>
+      <div><label class="label">Department *</label><select class="field" name="dept" id="dept" required><option>Viralli Siddha</option><option>Moola Valarchi (children)</option><option>Physiotherapy</option><option>Viralli Herbal Pharma (medicine enquiry)</option></select></div>
+      <div><label class="label">Preferred date *</label><input class="field" type="date" name="date" required></div>
+      <div><label class="label">Age</label><input class="field" name="age" type="number" min="0" max="120"></div>
+      <div><label class="label">Visit type</label><select class="field" name="mode"><option>In person</option><option>Video consultation</option></select></div>
+      <div class="sm:col-span-2"><label class="label">Health concern</label><textarea class="field" name="note" rows="3" placeholder="Briefly describe the problem"></textarea></div>
+      <button class="btn btn-green sm:col-span-2">Request appointment</button>
+      <p class="text-xs text-gray-500 sm:col-span-2 text-center">For emergencies, please go to the nearest hospital.</p>
+    </form>
+  </div>
+</section>`;
+$('#af [name=date]').min = new Date().toISOString().slice(0, 10);
+$$('.dept-link').forEach(a => a.addEventListener('click', () => { $('#dept').value = a.dataset.dept; }));
+$('#af').onsubmit = e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
+  const all = store.get('appointments', []); all.unshift({ id: genId('AP'), ...f, created: new Date().toISOString() }); store.set('appointments', all);
+  const msg = `Appointment request – ${HOSPITAL.name}\nName: ${f.name}\nDept: ${f.dept}\nDate: ${f.date}\nMode: ${f.mode}\nConcern: ${f.note || '-'}`;
+  modal(`<div class="p-8 text-center"><div class="text-5xl">🌿</div><h3 class="font-display text-2xl text-emerald-950 mt-3">Request received</h3><p class="text-gray-600 mt-2">${esc(f.dept)} · ${fmtDate(f.date)}. Send it on WhatsApp so our team can confirm your slot.</p>
+    <a href="https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" class="btn bg-[#25D366] text-white mt-5">Send on WhatsApp</a></div>`);
+  e.target.reset(); };
+if (location.hash) setTimeout(() => $(location.hash)?.scrollIntoView(), 100);
+</script>
+</body>
+</html>

@@ -17,7 +17,7 @@
 <script>
 const today = new Date().toISOString().slice(0, 10);
 const upcoming = [...POOJAS].filter(p => p.date >= today).sort((a, b) => a.date.localeCompare(b.date));
-const NEXT = upcoming.find(p => p.live) || upcoming[0] || POOJAS[0];
+const NEXT = upcoming.find(p => p.featured) || upcoming.find(p => p.live) || upcoming[0] || POOJAS[0];
 const P = panchang();
 const head = (eyebrow, title, sub = '', light = false) => `<div class="text-center max-w-2xl mx-auto reveal">
   <p class="eyebrow ${light ? '!text-gold-400' : ''}">${eyebrow}</p>
@@ -98,6 +98,27 @@ $('#home').innerHTML = `
         <span class="inline-flex items-center gap-1 text-sm font-bold text-temple-700 mt-1 group-hover:gap-2 transition-all">Explore ${ic('arrow', 'w-4 h-4')}</span>
       </a>`).join('')}
     </div>
+  </div>
+</section>
+
+<!-- ============ VIRALLI HERBAL HOSPITAL ============ -->
+<section class="relative overflow-hidden bg-emerald-950 text-white py-20 md:py-24">
+  <div class="absolute inset-0">${imgTag(IMG.herbs, 'w-full h-full object-cover opacity-20', 'Herbs')}</div>
+  <div class="absolute inset-0 bg-gradient-to-br from-emerald-950 via-emerald-950/95 to-emerald-900/80"></div>
+  <div class="relative max-w-7xl mx-auto px-4">
+    <div class="grid lg:grid-cols-5 gap-10 items-end reveal">
+      <div class="lg:col-span-3"><span class="chip bg-emerald-400/15 text-emerald-200 border border-emerald-300/30">${ic('leaf', 'w-3.5 h-3.5')} On the temple campus</span>
+        <h2 class="font-display text-4xl md:text-6xl font-semibold mt-4 leading-tight">${HOSPITAL.name}</h2><p class="font-tamil text-xl text-gold-200 mt-1">${HOSPITAL.ta}</p>
+        <p class="text-emerald-50/85 mt-4 max-w-xl">Siddha medicine, herbal pharma and physiotherapy – including special Siddha care for children's development (Moola Valarchi).</p></div>
+      <div class="lg:col-span-2 flex flex-wrap lg:justify-end gap-3"><a href="hospital.html#appointment" class="btn btn-gold !px-7">${ic('calendar', 'w-4 h-4')} Book appointment</a><a href="hospital.html" class="btn border border-white/30 hover:bg-white/10">Visit hospital page</a></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5 mt-12">${HOSPITAL.units.map((u, i) => `<a href="hospital.html${u.id === 'pharma' ? '' : '#' + u.id}" class="group rounded-[1.6rem] bg-white/[.06] border border-white/10 overflow-hidden hover:bg-white/10 transition reveal" style="transition-delay:${i * 90}ms">
+      <div class="relative h-44 overflow-hidden">${imgTag(IMG[u.img], 'absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700', u.name)}<div class="absolute inset-0 bg-gradient-to-t from-emerald-950 to-transparent"></div></div>
+      <div class="p-6 -mt-8 relative"><span class="w-11 h-11 rounded-2xl bg-gold-400 text-night-950 grid place-items-center">${ic(u.icon, 'w-5 h-5')}</span><b class="block font-display text-2xl mt-3">${u.name}</b><p class="font-tamil text-sm text-gold-200">${u.ta}</p><p class="text-sm text-emerald-50/75 mt-2">${u.desc}</p></div></a>`).join('')}</div>
+    <a href="hospital.html#siddha" class="mt-6 flex flex-wrap items-center gap-4 rounded-[1.6rem] bg-gold-400/10 border border-gold-300/30 p-5 hover:bg-gold-400/15 transition reveal">
+      <span class="w-12 h-12 rounded-2xl bg-gold-400 text-night-950 grid place-items-center">${ic('sparkle', 'w-6 h-6')}</span>
+      <div class="flex-1"><b class="text-gold-100">Moola Valarchi · மூளை வளர்ச்சி</b><p class="text-sm text-emerald-50/80">Supportive Siddha care for children with developmental and neurological conditions.</p></div>
+      <span class="text-sm font-bold text-gold-200 flex items-center gap-1">Learn more ${ic('arrow', 'w-4 h-4')}</span></a>
   </div>
 </section>
 
@@ -211,7 +232,7 @@ $('#home').innerHTML = `
 <!-- ============ DIVINE COLLECTIONS ============ -->
 <section class="paper-bg py-20 md:py-24">
   <div class="max-w-7xl mx-auto px-4">
-    <div class="flex flex-wrap items-end justify-between gap-4 reveal"><div><p class="eyebrow">Siddha herbal products · சித்த மருந்துகள்</p><h2 class="font-display text-4xl md:text-5xl font-semibold text-temple-900 mt-2">Divine Collections</h2></div><a href="shop.html" class="btn btn-outline text-sm !py-2.5">Shop all ${ic('arrow', 'w-4 h-4')}</a></div>
+    <div class="flex flex-wrap items-end justify-between gap-4 reveal"><div><p class="eyebrow">Siddha herbal products · சித்த மருந்துகள்</p><h2 class="font-display text-4xl md:text-5xl font-semibold text-temple-900 mt-2">Creations</h2></div><a href="shop.html" class="btn btn-outline text-sm !py-2.5">Shop all ${ic('arrow', 'w-4 h-4')}</a></div>
     <div id="products" class="grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-7 mt-10"></div>
   </div>
 </section>

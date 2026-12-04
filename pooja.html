@@ -29,10 +29,11 @@ const S = {
   prasadam: true, address: { line: '', city: '', pin: '', country: 'India' }, coupon: '', discount: 0,
   currency: 'INR', method: 'upi', saveFamily: false
 };
+if (P.yagam) S.prasadam = true;
 const pkg = () => P.pkgs.find(k => k.id === S.pkg);
 function syncMembers() { const n = pkg().persons; while (S.members.length < n) S.members.push({ name: '', nak: '', rasi: '', goth: GOTHRAMS[0] }); S.members.length = n; }
 syncMembers();
-const totals = () => { const base = pkg().price, del = S.prasadam ? PRASADAM_FEE : 0, disc = Math.round(base * S.discount); return { base, del, disc, total: base + del - disc }; };
+const totals = () => { const base = pkg().price, del = S.prasadam && !P.yagam ? PRASADAM_FEE : 0, disc = Math.round(base * S.discount); return { base, del, disc, total: base + del - disc }; };
 const money = inr => S.currency === 'INR' ? rupee(inr) : SYM[S.currency] + (inr * RATES[S.currency]).toFixed(2);
 
 // ---------- Page layout ----------
@@ -67,6 +68,9 @@ $('#page').innerHTML = `
         <p class="text-sm text-gray-600">This booking service is officially authorised by ${esc(TP.name)}. Payments go to the trust account.</p>
         <button id="auth-btn" class="btn btn-outline text-sm !py-2 mt-3">View authorization letter</button></div>
     </div>
+    ${P.yagam ? `<div class="rounded-[1.6rem] bg-gradient-to-r from-gold-100 to-gold-50 border border-gold-300 p-6 flex flex-wrap items-center gap-5">
+      <span class="w-14 h-14 rounded-2xl bg-gold-400 text-night-950 grid place-items-center text-2xl">🎁</span>
+      <div class="flex-1"><b class="font-display text-2xl text-temple-900">${DAKSHINAI.name} <span class="font-tamil text-base text-gold-700">· ${DAKSHINAI.ta}</span></b><p class="text-sm text-gray-700 mt-1">Every devotee who books this Yagam receives <b>${DAKSHINAI.items.join(', ')}</b> by courier – free, with tracking.</p></div></div>` : ''}
     <div class="card p-6"><h3 class="font-bold text-temple-900 mb-3">📦 What you receive</h3>
       <ul class="grid sm:grid-cols-2 gap-2 text-sm text-gray-700"><li>✅ Sankalpam in each family member's name</li><li>✅ Video & photos on WhatsApp</li><li>✅ Live stream link (1 day before)</li><li>✅ Prasadam by courier with tracking</li><li>✅ Downloadable receipt & sankalpam certificate</li><li>✅ SMS, email & WhatsApp updates at every stage</li></ul></div>
     <div class="card p-6" id="reviews"><div class="flex items-center justify-between flex-wrap gap-3"><h2 class="font-display text-2xl text-temple-900">Devotee reviews</h2><button id="write-review" class="btn btn-outline text-sm !py-2">✍ Write a review</button></div>
@@ -161,7 +165,8 @@ function render() {
         <div id="otp-row" class="hidden"><label class="label">Enter OTP</label><div class="flex gap-2"><input class="field tracking-[.5em] text-center font-bold" id="otp" maxlength="4" inputmode="numeric"><button class="btn btn-gold shrink-0 text-sm" id="verify">Verify</button></div></div>
         <div><label class="label">Email (for receipt)</label><input class="field" id="c-email" type="email" value="${esc(S.contact.email)}"></div>
       </div>
-      <label class="flex items-center gap-2 mt-5 text-sm font-semibold cursor-pointer"><input type="checkbox" id="pras" ${S.prasadam ? 'checked' : ''} class="w-4 h-4 accent-temple-600"> 📦 Send prasadam to my address (+${rupee(PRASADAM_FEE)})</label>
+      ${P.yagam ? `<div class="mt-5 rounded-2xl bg-gold-50 border border-gold-200 p-4 text-sm"><b class="text-temple-900">🎁 ${DAKSHINAI.name} – shipped free</b><p class="text-gray-600 mt-1">${DAKSHINAI.items.join(' · ')} will be couriered to the address below after the Yagam.</p><input type="checkbox" id="pras" checked disabled class="hidden"></div>`
+        : `<label class="flex items-center gap-2 mt-5 text-sm font-semibold cursor-pointer"><input type="checkbox" id="pras" ${S.prasadam ? 'checked' : ''} class="w-4 h-4 accent-temple-600"> 📦 Send prasadam to my address (+${rupee(PRASADAM_FEE)})</label>`}
       <div id="addr" class="grid grid-cols-2 gap-3 mt-3 ${S.prasadam ? '' : 'hidden'}">
         <div class="col-span-2"><label class="label">Address</label><textarea class="field" rows="2" id="a-line">${esc(S.address.line)}</textarea></div>
         <div><label class="label">City</label><input class="field" id="a-city" value="${esc(S.address.city)}"></div><div><label class="label">PIN / ZIP</label><input class="field" id="a-pin" value="${esc(S.address.pin)}"></div>
@@ -181,6 +186,7 @@ function render() {
       <div class="rounded-2xl bg-cream border border-gold-200 p-4 mt-4 text-sm space-y-2">
         <div class="flex justify-between"><span>${esc(P.name)}<br><span class="text-xs text-gray-500">${L(pkg())} · ${pkg().persons} devotee(s) · ${fmtDate(S.date)}</span></span><b>${money(T.base)}</b></div>
         ${T.del ? `<div class="flex justify-between"><span>Prasadam delivery</span><b>${money(T.del)}</b></div>` : ''}
+        ${P.yagam ? `<div class="flex justify-between text-green-700"><span>🎁 ${DAKSHINAI.name} shipping</span><b>FREE</b></div>` : ''}
         ${T.disc ? `<div class="flex justify-between text-green-700"><span>Coupon ${esc(S.coupon)}</span><b>− ${money(T.disc)}</b></div>` : ''}
         <div class="flex justify-between border-t border-gold-200 pt-2 text-base"><b>Total</b><b class="text-temple-700 text-xl">${money(T.total)}</b></div>
       </div>
@@ -234,7 +240,7 @@ function pay() {
   setTimeout(() => {
     const T = totals();
     const bk = { id: genId(), pooja: P.id, name: P.name, temple: TP.name, date: S.date, time: P.time, pkg: pkg().name, members: S.members, contact: S.contact.name, mobile: S.contact.mobile, email: S.contact.email,
-      amount: T.total, currency: S.currency, method: S.method, prasadam: S.prasadam, address: S.prasadam ? S.address : null, gift: S.gift ? S.giftTo : null, created: new Date().toISOString(), status: 0, courier: null };
+      amount: T.total, currency: S.currency, method: S.method, prasadam: S.prasadam, dakshinai: !!P.yagam, address: S.prasadam ? S.address : null, gift: S.gift ? S.giftTo : null, created: new Date().toISOString(), status: 0, courier: null };
     const all = store.get('bookings', []); all.unshift(bk); store.set('bookings', all);
     if (S.saveFamily) { const fam = store.get('family', []); S.members.forEach(m => { if (!fam.some(f => f.name === m.name)) fam.push({ ...m }); }); store.set('family', fam); }
     if (!user()) store.set('user', { name: S.contact.name, mobile: S.contact.mobile, guest: true });

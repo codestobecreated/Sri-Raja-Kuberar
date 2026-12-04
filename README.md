@@ -20,10 +20,11 @@ All data lives in `assets/data.js` (poojas, temples, products, etc.) and the bro
 | Pooja subscriptions | subscriptions.html |
 | Festivals & events (seat limits) | events.html |
 | Prasadam order | prasadam.html |
-| Divine Collections / product / cart & checkout | shop.html, product.html, cart.html |
+| Creations shop (Siddha & Herbal / Spiritual & Temple items) / product / cart & checkout | shop.html, product.html, cart.html |
+| Viralli Herbal Hospital – Pharma, Siddha, Physio, Moola Valarchi, appointments | hospital.html |
 | Donation + annadhanam sponsorship by date | donate.html |
 | Membership | membership.html |
-| Today's panchangam / special days calendar / nakshatra remedy finder | panchangam.html, calendar.html, remedies.html |
+| Panchangam (Naal Kaati, Horai, Gowri, Tharabalam, Muhurtham) / monthly calendar / remedy finder / Dhyana Maalai | panchangam.html, calendar.html, remedies.html, dhyana.html |
 | Mantras & slokas / articles / article detail | mantras.html, articles.html, article.html |
 | Reviews, About, FAQ, Contact | reviews.html, about.html, faq.html, contact.html |
 | Login (OTP) / My Account (dashboard, bookings, family profiles, orders, subscriptions & donations, referral, addresses, wishlist) | login.html, account.html |

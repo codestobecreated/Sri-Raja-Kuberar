@@ -18,7 +18,7 @@ const ALL = [...PRODUCTS, ...PRASADAM.map(x => ({ ...x, img: IMG.service[4], pra
 const savedAddr = store.get('addresses', []);
 function draw() {
   const items = cart.all().map(i => ({ ...ALL.find(p => p.id === i.id), qty: i.qty })).filter(i => i.name);
-  if (!items.length) return $('#page').innerHTML = `<div class="card p-12 text-center"><div class="text-6xl">🛒</div><h2 class="font-display text-2xl text-temple-900 mt-3">Your cart is empty</h2><div class="flex justify-center gap-3 mt-5"><a href="shop.html" class="btn btn-gold">Divine Collections</a><a href="prasadam.html" class="btn btn-outline">Order prasadam</a></div></div>`;
+  if (!items.length) return $('#page').innerHTML = `<div class="card p-12 text-center"><div class="text-6xl">🛒</div><h2 class="font-display text-2xl text-temple-900 mt-3">Your cart is empty</h2><div class="flex justify-center gap-3 mt-5"><a href="shop.html" class="btn btn-gold">Creations</a><a href="prasadam.html" class="btn btn-outline">Order prasadam</a></div></div>`;
   const sub = items.reduce((a, i) => a + i.price * i.qty, 0), ship = sub >= 999 ? 0 : 79;
   $('#page').innerHTML = `<div class="grid lg:grid-cols-3 gap-8"><div class="lg:col-span-2 space-y-3">${items.map(i => `<div class="card p-4 flex gap-4 items-center">${imgTag(i.img, 'w-20 h-20 rounded-xl object-cover bg-temple-50')}
     <div class="flex-1"><b class="text-temple-900">${esc(i.name)}</b><p class="text-sm text-gray-500">${rupee(i.price)} each</p></div>

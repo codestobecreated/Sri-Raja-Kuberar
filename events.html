@@ -22,10 +22,15 @@ function draw() {
     <div class="mt-4 h-2 rounded-full bg-gray-100"><div class="h-2 rounded-full ${left < 20 ? 'bg-red-500' : 'bg-temple-500'}" style="width:${pc}%"></div></div>
     <p class="text-xs mt-2 ${left < 20 ? 'text-red-600 font-bold' : 'text-gray-600'}">${left > 0 ? left + ' of ' + e.seats + ' seats left' : 'Registration full'}</p>
     <p class="mt-2 font-bold text-temple-700">${e.price ? rupee(e.price) + ' per seat' : 'Free registration'}</p>
+    ${e.dakshinai ? `<p class="mt-2 text-xs bg-gold-50 border border-gold-200 rounded-lg px-3 py-2 text-temple-900">🎁 ${DAKSHINAI.name} (${DAKSHINAI.items.join(', ')}) shipped to you free</p>` : ''}
     <button data-e="${e.id}" ${left > 0 ? '' : 'disabled'} class="btn btn-gold mt-auto w-full">${left > 0 ? 'Register' : 'Full'}</button></div></div>`; }).join('');
   $$('[data-e]').forEach(b => b.onclick = () => { const e = EVENTS.find(x => x.id === b.dataset.e);
-    const m = modal(`<form class="p-7"><h3 class="font-display text-2xl text-temple-900">${esc(e.name)}</h3><div class="grid gap-3 mt-4"><input class="field" name="n" placeholder="Full name" required><input class="field" name="m" placeholder="Mobile number" required inputmode="tel"><label class="label">Seats</label><input class="field" name="s" type="number" min="1" max="5" value="1"></div><button class="btn btn-gold w-full mt-5">Confirm ${e.price ? '& pay' : 'registration'}</button></form>`);
-    $('form', m).onsubmit = ev => { ev.preventDefault(); const r = reg(); r[e.id] = (r[e.id] || 0) + +new FormData(ev.target).get('s'); store.set('events', r); m.remove(); draw(); toast('✅ Registered! Entry pass sent on WhatsApp.'); }; });
+    const m = modal(`<form class="p-7"><h3 class="font-display text-2xl text-temple-900">${esc(e.name)}</h3><div class="grid gap-3 mt-4"><input class="field" name="n" placeholder="Full name" required><input class="field" name="m" placeholder="Mobile number" required inputmode="tel"><label class="label">Seats</label><input class="field" name="s" type="number" min="1" max="5" value="1">
+      ${e.dakshinai ? `<div class="rounded-xl bg-gold-50 border border-gold-200 p-3 text-sm"><b>🎁 Where should we ship your ${DAKSHINAI.name}?</b></div><textarea class="field" name="addr" rows="2" placeholder="Delivery address" required></textarea><div class="grid grid-cols-2 gap-3"><input class="field" name="city" placeholder="City" required><input class="field" name="pin" placeholder="PIN code" required></div>` : ''}</div>
+      <button class="btn btn-gold w-full mt-5">Confirm ${e.price ? '& pay' : 'registration'}</button></form>`);
+    $('form', m).onsubmit = ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target)), r = reg(); r[e.id] = (r[e.id] || 0) + +f.s; store.set('events', r);
+      const regs = store.get('eventRegs', []); regs.unshift({ id: genId('EV'), event: e.name, name: f.n, mobile: f.m, seats: +f.s, dakshinai: !!e.dakshinai, address: e.dakshinai ? { line: f.addr, city: f.city, pin: f.pin } : null, created: new Date().toISOString() }); store.set('eventRegs', regs);
+      m.remove(); draw(); toast(e.dakshinai ? `✅ Registered! Entry pass on WhatsApp. ${DAKSHINAI.name} will be shipped after the event.` : '✅ Registered! Entry pass sent on WhatsApp.', 5000); }; });
 }
 draw();
 </script>

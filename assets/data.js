@@ -21,6 +21,10 @@ const IMG = {
   hands: templeImg('grass-cs/AABkmLceewsFU7FsoBXsbd7BdLG5-g0huN2Ro0VukbSI2KVJp8QexAb7o2gDG0d5lk8mkIHId9xR-Ma1hesNVrOSTI9TwYmeBpSDmkYwjCgeMlyO2qFrsrOjIXvCnLpzW2OIWz0ukmSfQ6mqaO8'), shiva: templeImg('grass-cs/AABkmLfinrNxaQjL06r-YHwyAi0UT2c_7I0OM4iIYanebhLVXJbMab1-Z-7ZCIjTiHrezf5-7Q0QCtnND47HhEtWek0_7ybKSt9rUB9iBRWg7nbooid0tThA3U5xxvTHV0JDr3YmtXcheWg0-J_b'), ganesha: templeImg('gps-cs-s/ANWiy9TxDysRnyTPmx_p4r9UHuHLFTMQJtZ4bzhIO-NjP2jJ-JNfaoO1lpfEyVexMpXo5APyxYNS5bbc3afW8DFgWpouGyUpNucilAw2gcZdGLro00owO0cNCqiO0VEkealOZUb7E1wjq_vtmqsa'),
   lamp: templeImg('gps-cs-s/ANWiy9SsCib8gPHFy0ihhoea0qglksMGnpiD3yAxiQIiW0i3NZU8_veozZhC44WjBXxwG4I2w4jGd2LqbezJNY9UWaC2FrPZ-zIrxT8kAneV2LiqKLOfH6tqC6yk2sIPK2InASscKCUcDQ'), aarti: templeImg('gps-cs-s/ANWiy9TwhbZhyfc_9ZBhBwYXaCZT6DeS3dwYxlGG2mTjp3JCSR6id8jwvFUKQD6kikJkGtoq4EShqQXNco2k8r_KkgP8TpuOflLC_LvEcR658JI3azyL6g_r9InUnjaQ0OvDs-v9aaEk_-Y4VhUb'), gopuramNight: templeImg('grass-cs/AABkmLd4J8ZlFljhzh5LWTzY7IlA7Sk4kDkWeSm3mI6PGEFdWtbW9fJNd9x9NX6zGcDBrPJxTjFJbkQnj_QGKx-lthDq1L556wBjyJj2AbHzpZK1cRx1Ej9YIhRnkHJbwN-v5EqdqQ4F3xaeSIw'), tower: templeImg('grass-cs/AABkmLdK3Onrno5I7m0eX6wcvqCDfrDAXd1KGsB5o01sSo9lVPqbKTUW8ZyVaMHSNjTbR3VPwNPK1YArJ0raQNT6RlF_XqBiFKP981HexYNnlBHlGszsJHq3YbhDt6zf4O_BaCkDc0gFFq-jwjNY'), entrance: templeImg('grass-cs/AABkmLcJpw7ejik0gl2UVHyZ8WJaTiB1MeU-hTywKjo1KhcBsnWOhTfkUiLu-lo-7gb_o3-fmmd4k-QTOv2g-MAMENKlGwx32eU9HJu7FGcR--whs2WVA6IV3WZnc98O5aTPC25misC0rieAz60j')
 };
+// Hospital & shop dummy images (Unsplash) – replace with Viralli's own photos
+Object.assign(IMG, { physio: unsplashImg('1649751361457-01d3a696c7e6'), physio2: unsplashImg('1645005512968-0c1fe99f0093'), herbs: unsplashImg('1768729340731-85e386e62529'),
+  oil: unsplashImg('1515377905703-c4788e51af15'), child: unsplashImg('1771765767087-ce71e4a7916a'), doctor: unsplashImg('1758691462123-8a17ae95d203'),
+  rudraksha: unsplashImg('1622993361118-b6365d859ab6', 800), dhoop: unsplashImg('1762541115443-d83816da748c', 800) });
 const FALLBACK_IMG = IMG.temple;
 
 const SITE = {
@@ -56,12 +60,12 @@ const PKG = (f, fo, p, po, s, so) => [
 ];
 
 const POOJAS = [
-  { id: 'sashti-abhishekam', name: 'Sashti Navapashana Murugan Abhishekam', name_ta: 'சஷ்டி நவபாஷாண முருகன் அபிஷேகம்', temple: 'poonamallee', deity: 'Murugan', category: 'pooja',
+  { id: 'sashti-abhishekam', featured: true, name: 'Sashti Navapashana Murugan Abhishekam', name_ta: 'சஷ்டி நவபாஷாண முருகன் அபிஷேகம்', temple: 'poonamallee', deity: 'Murugan', category: 'pooja',
     tagline: 'Panchamirtha abhishekam to Lord Murugan on Sashti – for courage, health and victory over obstacles', date: '2026-11-29', time: '07:00 AM', cutoff: '2026-11-28', sankalpam: 'Name, Nakshatra & Rasi', img: IMG.hero[0], rating: 4.9, reviews: 264, booked: 1870,
     pkgs: PKG(1501, 2200, 751, 1100, 451, 650), priest: 0, live: true,
     benefits: [['Courage & Victory', 'Removes fear and obstacles with the grace of the Vel'], ['Health', 'Relief from long-standing ailments'], ['Child Blessing', 'Sashti vratham for santhana prapti'], ['Family Peace', 'Harmony and protection for the family']],
     about: 'Sashti, the sixth day of the moon, is most sacred to Lord Murugan. Abhishekam with milk, honey, panchamirtham and vibhuti to the Navapashana Murugan is believed to remove obstacles and bless devotees with courage and good health.' },
-  { id: 'sahasra-chandi', name: 'Karya Siddhi Sahasra Chandi Maha Yagna', name_ta: 'கார்ய சித்தி சஹஸ்ர சண்டி மகா யாகம்', temple: 'varahi-salem', deity: 'Durga', category: 'pooja',
+  { id: 'sahasra-chandi', yagam: true, name: 'Karya Siddhi Sahasra Chandi Maha Yagna', name_ta: 'கார்ய சித்தி சஹஸ்ர சண்டி மகா யாகம்', temple: 'varahi-salem', deity: 'Durga', category: 'pooja',
     tagline: '48 days continuous yagna to remove all doshas and achieve success in all endeavours', date: '2026-12-15', time: '05:30 AM', cutoff: '2026-12-13', sankalpam: 'Vedic Archana', img: IMG.yagna, rating: 4.9, reviews: 312, booked: 2140,
     pkgs: PKG(3000, 5000, 1299, 2000, 799, 1000), priest: 0, live: true,
     benefits: [['Health & Vitality', 'Overcomes chronic illness, relieves stress, promotes longevity'], ['Wealth & Prosperity', 'Invokes Goddess Lakshmi for abundance and debt relief'], ['Career & Business', 'Clears obstacles in jobs, promotions and ventures'], ['Marriage Harmony', 'Resolves delays in matrimony and brings family unity']],
@@ -76,7 +80,7 @@ const POOJAS = [
     pkgs: PKG(1100, 1800, 601, 900, 351, 500), priest: 2, live: true,
     benefits: [['Removes Sins', 'Washes away karmic burdens'], ['Mental Peace', 'Calms the mind'], ['Health', 'Relief from ailments'], ['Moksha', 'Spiritual progress']],
     about: 'Pradosham is the twilight period on the 13th thithi, most dear to Lord Shiva. Abhishekam during this time is said to grant the merit of a hundred poojas.' },
-  { id: 'navagraha-shanti', name: 'Navagraha Shanti Homam', name_ta: 'நவக்கிரக சாந்தி ஹோமம்', temple: 'varahi-salem', deity: 'Navagraha', category: 'pooja',
+  { id: 'navagraha-shanti', yagam: true, name: 'Navagraha Shanti Homam', name_ta: 'நவக்கிரக சாந்தி ஹோமம்', temple: 'varahi-salem', deity: 'Navagraha', category: 'pooja',
     tagline: 'Pacifies all nine planets and removes planetary doshas', date: '2026-12-20', time: '07:00 AM', cutoff: '2026-12-18', sankalpam: 'Name, Nakshatra & Rasi', img: IMG.slider[1], rating: 4.7, reviews: 198, booked: 1210,
     pkgs: PKG(2100, 3200, 1100, 1600, 651, 900), priest: 2, live: false,
     benefits: [['Dosha Nivarthi', 'Removes graha doshas'], ['Career', 'Smooth progress'], ['Health', 'Protection'], ['Education', 'Focus for students']],
@@ -96,7 +100,7 @@ const POOJAS = [
     pkgs: PKG(1000, 1200, 500, 600, 250, 300), priest: 1, live: false,
     benefits: [['Priority', 'Short queue'], ['Prasadam', 'Special prasadam'], ['Archana', 'Name archana'], ['Peace', 'Unhurried darshan']],
     about: 'Book a time slot and receive a QR ticket. Show the QR at the entrance for priority darshan.' },
-  { id: 'kanakadhara-homam', name: 'Kanakadhara Homam', name_ta: 'கனகதாரா ஹோமம்', temple: 'poonamallee', deity: 'Lakshmi', category: 'pooja',
+  { id: 'kanakadhara-homam', yagam: true, name: 'Kanakadhara Homam', name_ta: 'கனகதாரா ஹோமம்', temple: 'poonamallee', deity: 'Lakshmi', category: 'pooja',
     tagline: 'Recitation of Kanakadhara Stotram with homam for showers of gold', date: '2026-12-11', time: '08:00 AM', cutoff: '2026-12-10', sankalpam: 'Vedic Archana', img: IMG.slider[2], rating: 4.8, reviews: 156, booked: 870,
     pkgs: PKG(2500, 3500, 1300, 1800, 750, 1000), priest: 0, live: true,
     benefits: [['Gold & Wealth', 'Lakshmi kataksham'], ['Debt Free', 'Clears loans'], ['Home', 'Own house blessings'], ['Success', 'Fulfils desires']],
@@ -139,20 +143,28 @@ const SUB_PLANS = [
 const JD_IMG = n => `https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-${n}.jpg?w=800&q=80`;
 const BRAND = { name: 'Viralli Herbals Pharma', logo: JD_IMG('malayambakkam-chennai-butter-distributors-glp2gmp1zd'), justdial: 'https://www.justdial.com/Chennai/Viralli-Herbals-Pharma-Srd-Roal-City-Annex-Malayambakkam/044PXX44-XX44-221203033101-S8B4_BZDET' };
 const SIDDHA_NOTE = 'Traditional Siddha medicine. Use as directed by a qualified Siddha physician.';
+const PRODUCT_GROUPS = [{ id: 'siddha', name: 'Siddha & Herbal Products', ta: 'சித்த & மூலிகை பொருட்கள்' }, { id: 'spiritual', name: 'Spiritual & Temple Items', ta: 'ஆன்மீக & கோயில் பொருட்கள்' }];
 const PRODUCTS = [
-  { id: 'kandankathiri-lehyam', name: 'Kandankathiri Lehyam', ta: 'கண்டங்கத்திரி லேகியம்', price: 350, mrp: 400, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-ol7q60gf9g'), cat: 'Lehyam', stock: 30, desc: 'Siddha lehyam prepared with Kandankathiri (Solanum xanthocarpum). ' + SIDDHA_NOTE },
-  { id: 'prasava-lehyam', name: 'Prasava Lehyam', ta: 'பிரசவ லேகியம்', price: 350, mrp: 400, img: JD_IMG('malayambakkam-chennai-butter-distributors-bpdkkfwmj8'), cat: 'Lehyam', stock: 30, desc: 'Traditional Siddha lehyam for women after childbirth. ' + SIDDHA_NOTE },
-  { id: 'n-pain-cure-oil', name: 'N Pain Cure Oil (Spray)', ta: 'என் பெயின் க்யூர் ஆயில்', price: 250, mrp: 300, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-k0yd5un868'), cat: 'Oil', stock: 40, desc: 'Herbal oil spray – as printed on the pack: relief from joint pain & body ache. For external use only.' },
-  { id: 'viralli-ghee', name: 'Viralli Ghee', ta: 'விரல்லி நெய்', price: 300, mrp: 350, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-3qd0xx6b6x'), cat: 'Ghee', stock: 25, desc: 'Pure ghee from Viralli Herbals Pharma.' },
-  { id: 'k-cure-capsule', name: 'K Cure Capsule', ta: 'கே க்யூர் கேப்சூல்', price: 300, mrp: 350, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-9r1uugdl6e'), cat: 'Capsules', stock: 40, desc: 'Siddha proprietary capsule. ' + SIDDHA_NOTE },
-  { id: 'viralli-liv-capsule', name: 'Viralli Liv Capsule', ta: 'விரல்லி லிவ் கேப்சூல்', price: 300, mrp: 350, img: JD_IMG('malayambakkam-chennai-physiotherapy-centres-88cntuisji'), cat: 'Capsules', stock: 40, desc: 'Siddha herbal capsule for liver care. ' + SIDDHA_NOTE },
-  { id: 'kazhacchikkai-capsule', name: 'Kazhacchikkai Capsule', ta: 'கழற்சிக்காய் கேப்சூல்', price: 250, mrp: 300, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-apsfv7jniw'), cat: 'Capsules', stock: 40, desc: 'Capsules made with Kazhacchikkai (Caesalpinia bonduc). ' + SIDDHA_NOTE },
-  { id: 'avarampoo-capsule', name: 'Avarampoo Capsule', ta: 'ஆவாரம்பூ கேப்சூல்', price: 250, mrp: 300, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-3jij2i7lxn'), cat: 'Capsules', stock: 40, desc: 'Capsules made with Avarampoo (Tanner\'s cassia flower). ' + SIDDHA_NOTE },
-  { id: 'triphala-capsule', name: 'Triphala Capsule', ta: 'திரிபலா கேப்சூல்', price: 250, mrp: 300, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-t2uzwmgfju'), cat: 'Capsules', stock: 40, desc: 'Capsules of Triphala – amla, haritaki and bibhitaki. ' + SIDDHA_NOTE },
-  { id: 'triphala-choornam', name: 'Triphala Choornam', ta: 'திரிபலா சூரணம்', price: 120, mrp: 150, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-pcsz776x2h'), cat: 'Choornam', stock: 50, desc: 'Triphala powder in a sealed pouch. ' + SIDDHA_NOTE },
-  { id: 'nellikkai-powder', name: 'Nellikkai Powder', ta: 'நெல்லிக்காய் பொடி', price: 120, mrp: 150, img: JD_IMG('malayambakkam-chennai-physiotherapy-centres-t5g4iq6lnw'), cat: 'Choornam', stock: 50, desc: 'Amla (Indian gooseberry) powder in a sealed pouch.' },
-  { id: 'navalkottai-powder', name: 'Navalkottai Powder', ta: 'நாவல்கொட்டை பொடி', price: 120, mrp: 150, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-apzl3h1tl2'), cat: 'Choornam', stock: 50, desc: 'Jamun (naval) seed powder in a sealed pouch. ' + SIDDHA_NOTE },
-  { id: 'maruthani-powder', name: 'Maruthani Powder', ta: 'மருதாணி பொடி', price: 100, mrp: 120, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-8igh4z88uj'), cat: 'Choornam', stock: 50, desc: 'Henna (maruthani) leaf powder for hair and hands.' }
+  { id: 'kandankathiri-lehyam', group: 'siddha', name: 'Kandankathiri Lehyam', ta: 'கண்டங்கத்திரி லேகியம்', price: 350, mrp: 400, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-ol7q60gf9g'), cat: 'Lehyam', stock: 30, desc: 'Siddha lehyam prepared with Kandankathiri (Solanum xanthocarpum). ' + SIDDHA_NOTE },
+  { id: 'prasava-lehyam', group: 'siddha', name: 'Prasava Lehyam', ta: 'பிரசவ லேகியம்', price: 350, mrp: 400, img: JD_IMG('malayambakkam-chennai-butter-distributors-bpdkkfwmj8'), cat: 'Lehyam', stock: 30, desc: 'Traditional Siddha lehyam for women after childbirth. ' + SIDDHA_NOTE },
+  { id: 'n-pain-cure-oil', group: 'siddha', name: 'N Pain Cure Oil (Spray)', ta: 'என் பெயின் க்யூர் ஆயில்', price: 250, mrp: 300, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-k0yd5un868'), cat: 'Oil', stock: 40, desc: 'Herbal oil spray – as printed on the pack: relief from joint pain & body ache. For external use only.' },
+  { id: 'viralli-ghee', group: 'siddha', name: 'Viralli Ghee', ta: 'விரல்லி நெய்', price: 300, mrp: 350, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-3qd0xx6b6x'), cat: 'Ghee', stock: 25, desc: 'Pure ghee from Viralli Herbals Pharma.' },
+  { id: 'k-cure-capsule', group: 'siddha', name: 'K Cure Capsule', ta: 'கே க்யூர் கேப்சூல்', price: 300, mrp: 350, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-9r1uugdl6e'), cat: 'Capsules', stock: 40, desc: 'Siddha proprietary capsule. ' + SIDDHA_NOTE },
+  { id: 'viralli-liv-capsule', group: 'siddha', name: 'Viralli Liv Capsule', ta: 'விரல்லி லிவ் கேப்சூல்', price: 300, mrp: 350, img: JD_IMG('malayambakkam-chennai-physiotherapy-centres-88cntuisji'), cat: 'Capsules', stock: 40, desc: 'Siddha herbal capsule for liver care. ' + SIDDHA_NOTE },
+  { id: 'kazhacchikkai-capsule', group: 'siddha', name: 'Kazhacchikkai Capsule', ta: 'கழற்சிக்காய் கேப்சூல்', price: 250, mrp: 300, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-apsfv7jniw'), cat: 'Capsules', stock: 40, desc: 'Capsules made with Kazhacchikkai (Caesalpinia bonduc). ' + SIDDHA_NOTE },
+  { id: 'avarampoo-capsule', group: 'siddha', name: 'Avarampoo Capsule', ta: 'ஆவாரம்பூ கேப்சூல்', price: 250, mrp: 300, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-3jij2i7lxn'), cat: 'Capsules', stock: 40, desc: 'Capsules made with Avarampoo (Tanner\'s cassia flower). ' + SIDDHA_NOTE },
+  { id: 'triphala-capsule', group: 'siddha', name: 'Triphala Capsule', ta: 'திரிபலா கேப்சூல்', price: 250, mrp: 300, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-t2uzwmgfju'), cat: 'Capsules', stock: 40, desc: 'Capsules of Triphala – amla, haritaki and bibhitaki. ' + SIDDHA_NOTE },
+  { id: 'triphala-choornam', group: 'siddha', name: 'Triphala Choornam', ta: 'திரிபலா சூரணம்', price: 120, mrp: 150, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-pcsz776x2h'), cat: 'Choornam', stock: 50, desc: 'Triphala powder in a sealed pouch. ' + SIDDHA_NOTE },
+  { id: 'nellikkai-powder', group: 'siddha', name: 'Nellikkai Powder', ta: 'நெல்லிக்காய் பொடி', price: 120, mrp: 150, img: JD_IMG('malayambakkam-chennai-physiotherapy-centres-t5g4iq6lnw'), cat: 'Choornam', stock: 50, desc: 'Amla (Indian gooseberry) powder in a sealed pouch.' },
+  { id: 'navalkottai-powder', group: 'siddha', name: 'Navalkottai Powder', ta: 'நாவல்கொட்டை பொடி', price: 120, mrp: 150, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-apzl3h1tl2'), cat: 'Choornam', stock: 50, desc: 'Jamun (naval) seed powder in a sealed pouch. ' + SIDDHA_NOTE },
+  { id: 'maruthani-powder', group: 'siddha', name: 'Maruthani Powder', ta: 'மருதாணி பொடி', price: 100, mrp: 120, img: JD_IMG('kumaran-nagar-chennai-butter-distributors-8igh4z88uj'), cat: 'Choornam', stock: 50, desc: 'Henna (maruthani) leaf powder for hair and hands.' },
+  { id: 'mooligai-dhoopam', group: 'siddha', name: 'Mooligai Dhoopam', ta: 'மூலிகை தூபம்', price: 150, mrp: 180, img: IMG.dhoop, cat: 'Dhoopam', stock: 60, desc: 'Herbal fumigation powder (dhoopam) for the home and pooja room, prepared by Viralli Herbals Pharma.' },
+  // ---- Spiritual / Temple items (SAMPLE items & prices – replace with the temple's real list) ----
+  { id: 'rudraksha-5-mukhi-mala', group: 'spiritual', name: '5 Mukhi Rudraksha Mala (108 + 1)', ta: 'ஐந்து முக ருத்ராட்ச மாலை', price: 1200, mrp: 1500, img: IMG.rudraksha, cat: 'Rudraksha', stock: 20, desc: 'Panchamukhi rudraksha mala of 108 + 1 beads, offered at the sanctum before dispatch.' },
+  { id: 'rudraksha-bracelet', group: 'spiritual', name: 'Rudraksha Bracelet', ta: 'ருத்ராட்ச கைக்காப்பு', price: 450, mrp: 550, img: IMG.rudraksha, cat: 'Rudraksha', stock: 30, desc: 'Five-mukhi rudraksha beads on a cotton thread for daily wear.' },
+  { id: 'navapashana-vel', group: 'spiritual', name: 'Navapashana Vel (small)', ta: 'நவபாஷாண வேல்', price: 2500, mrp: 3000, img: IMG.hero[0], cat: 'Navapashana', stock: 10, desc: 'A small Vel for the home altar, blessed at Sri Navapasana Raja Murugan sannidhi. (Sample item – confirm details with the temple.)' },
+  { id: 'navapashana-pendant', group: 'spiritual', name: 'Navapashana Murugan Pendant', ta: 'நவபாஷாண முருகன் டாலர்', price: 1800, mrp: 2200, img: IMG.gallery[0], cat: 'Navapashana', stock: 15, desc: 'Pendant blessed at the Navapashana Murugan sannidhi. (Sample item – confirm details with the temple.)' },
+  { id: 'thiruneer', group: 'spiritual', name: 'Vibhuti / Thiruneer (100 g)', ta: 'விபூதி / திருநீறு', price: 80, mrp: 100, img: placeholderImg('Thiruneer'), cat: 'Vibhuti', stock: 200, desc: 'Sacred ash from the temple abhishekam, packed fresh.' }
 ];
 
 const PRASADAM = [
@@ -176,8 +188,8 @@ const MEMBERSHIP = [
 
 const EVENTS = [
   { id: 'brahmotsavam', name: 'Brahmotsavam 2027', date: '2027-01-14', seats: 500, left: 132, price: 0, img: IMG.gallery[0] },
-  { id: 'kumbabishekam', name: 'Maha Kumbabishekam', date: '2027-03-21', seats: 1000, left: 640, price: 0, img: IMG.temple },
-  { id: 'lakshmi-homam', name: 'Sri Maha Lakshmi Kubera Homam (Seated)', date: '2026-12-25', seats: 108, left: 9, price: 2100, img: IMG.yagna }
+  { id: 'kumbabishekam', dakshinai: true, name: 'Maha Kumbabishekam', date: '2027-03-21', seats: 1000, left: 640, price: 0, img: IMG.temple },
+  { id: 'lakshmi-homam', dakshinai: true, name: 'Sri Maha Lakshmi Kubera Homam (Seated)', date: '2026-12-25', seats: 108, left: 9, price: 2100, img: IMG.yagna }
 ];
 
 const LIVE = [
@@ -221,10 +233,10 @@ const FAQS = [
 ];
 
 const LANG = {
-  en: { home: 'Home', poojas: 'E-Poojas', services: 'Services', temples: 'Temples', live: 'Live Darshan', shop: 'Divine Collections', donate: 'Donate', membership: 'Membership', panchangam: 'Panchangam', about: 'About Us', contact: 'Contact', track: 'Track Pooja', book: 'Book a Pooja', login: 'Login', account: 'My Account',
+  en: { home: 'Home', poojas: 'E-Poojas', services: 'Services', temples: 'Temples', live: 'Live Darshan', shop: 'Creations', hospital: 'Hospital', donate: 'Donate', membership: 'Membership', panchangam: 'Panchangam', about: 'About Us', contact: 'Contact', track: 'Track Pooja', book: 'Book a Pooja', login: 'Login', account: 'My Account',
     tagline: 'Authentic Vedic poojas performed in your name & gothram', heroTitle: "Receive Lord Murugan's blessings, wherever you are", heroSub: 'Book poojas, homams and archanas at the peedam. Watch them live and receive video proof and prasadam at your doorstep.',
     featured: 'Upcoming Poojas', viewAll: 'View all', bookNow: 'Book Now', specialDays: 'Upcoming Special Days', todayPanchang: "Today's Panchangam", why: 'Why devotees trust us', reviews: 'Devotee Reviews', newsletter: 'Subscribe to our newsletter', subscribe: 'Subscribe' },
-  ta: { home: 'முகப்பு', poojas: 'இ-பூஜைகள்', services: 'சேவைகள்', temples: 'கோயில்கள்', live: 'நேரலை தரிசனம்', shop: 'தெய்வீக பொருட்கள்', donate: 'நன்கொடை', membership: 'உறுப்பினர்', panchangam: 'பஞ்சாங்கம்', about: 'எங்களைப் பற்றி', contact: 'தொடர்பு', track: 'பூஜை நிலை', book: 'பூஜை பதிவு', login: 'உள்நுழை', account: 'என் கணக்கு',
+  ta: { home: 'முகப்பு', poojas: 'இ-பூஜைகள்', services: 'சேவைகள்', temples: 'கோயில்கள்', live: 'நேரலை தரிசனம்', shop: 'படைப்புகள்', hospital: 'மருத்துவமனை', donate: 'நன்கொடை', membership: 'உறுப்பினர்', panchangam: 'பஞ்சாங்கம்', about: 'எங்களைப் பற்றி', contact: 'தொடர்பு', track: 'பூஜை நிலை', book: 'பூஜை பதிவு', login: 'உள்நுழை', account: 'என் கணக்கு',
     tagline: 'உங்கள் பெயர் மற்றும் கோத்திரத்தில் வேத பூஜைகள்', heroTitle: 'எங்கிருந்தாலும் முருகனின் அருளைப் பெறுங்கள்', heroSub: 'பீடத்தில் பூஜை, ஹோமம், அர்ச்சனைகளை பதிவு செய்யுங்கள். நேரலையில் காணுங்கள், வீடியோ சான்று மற்றும் பிரசாதம் வீடு தேடி வரும்.',
     featured: 'வரவிருக்கும் பூஜைகள்', viewAll: 'அனைத்தும்', bookNow: 'பதிவு செய்', specialDays: 'வரவிருக்கும் விசேஷ நாட்கள்', todayPanchang: 'இன்றைய பஞ்சாங்கம்', why: 'பக்தர்கள் நம்புவதற்கான காரணம்', reviews: 'பக்தர்களின் கருத்துகள்', newsletter: 'செய்தி மடலுக்கு பதிவு செய்யுங்கள்', subscribe: 'பதிவு' }
 };
@@ -232,3 +244,33 @@ const LANG = {
 const DEMO_BOOKING = { id: 'RKDEMO', pooja: 'kubera-lakshmi', name: 'Kubera Lakshmi Pooja', temple: 'Sri Navapasana Raja Murugan Temple', date: '2026-11-21', time: '06:00 PM', pkg: 'Family',
   members: [{ name: 'Ramesh Kumar', nak: 'ரோகிணி', rasi: 'ரிஷபம்', goth: 'சிவ கோத்திரம் (Shiva Gothram)' }, { name: 'Lakshmi Ramesh', nak: 'அஸ்தம்', rasi: 'கன்னி', goth: 'சிவ கோத்திரம் (Shiva Gothram)' }],
   contact: 'Ramesh Kumar', mobile: '9876543210', email: '', amount: 1600, currency: 'INR', method: 'upi', prasadam: true, created: '2026-11-18T10:00:00Z', status: 4, courier: { name: 'DTDC', no: 'D74839201IN' } };
+
+// ---------- Viralli Herbal Hospital (same campus as the temple) ----------
+// SAMPLE CONTENT – confirm treatments, timings and doctor details with the hospital before going live.
+IMG.pharma = JD_IMG('kumaran-nagar-chennai-butter-distributors-3qd0xx6b6x');
+const HOSPITAL = {
+  name: 'Viralli Herbal Hospital', ta: 'விரல்லி மூலிகை மருத்துவமனை',
+  timings: 'Mon – Sat · 9:00 AM – 1:00 PM, 4:00 – 8:00 PM', // TODO confirm
+  units: [
+    { id: 'pharma', name: 'Viralli Herbal Pharma', ta: 'விரல்லி ஹெர்பல் பார்மா', icon: 'leaf', img: 'pharma', desc: 'Manufacturer of Siddha and herbal medicines – lehyam, capsules, choornam, oils and herbal ghee – prepared in-house.', link: ['Shop Siddha products', 'shop.html#siddha'] },
+    { id: 'siddha', name: 'Viralli Siddha', ta: 'விரல்லி சித்தா', icon: 'sparkle', img: 'doctor', desc: 'Traditional Siddha consultation with Naadi (pulse) diagnosis, herbal medicines and Siddha therapies.', link: ['See Siddha treatments', '#siddha'] },
+    { id: 'physio', name: 'Physio', ta: 'பிசியோதெரபி', icon: 'users', img: 'physio', desc: 'Physiotherapy and rehabilitation for back, neck, joint and nerve-related pain, alongside Siddha care.', link: ['See physiotherapy', '#physio'] }
+  ],
+  siddha: [
+    ['Naadi (pulse) consultation', 'நாடி பரிசோதனை', 'Siddha diagnosis through the pulse, followed by a personal treatment and diet plan.'],
+    ['Varmam therapy', 'வர்மம்', 'Traditional pressure-point therapy of the Siddha system.'],
+    ['Thokkanam', 'தொக்கணம்', 'Siddha therapeutic massage with medicated oils.'],
+    ['Herbal medicines', 'மூலிகை மருந்துகள்', 'Lehyam, choornam, capsules and oils from Viralli Herbal Pharma.'],
+    ['Joint & skin care', 'மூட்டு, தோல் பராமரிப்பு', 'Siddha care for joint pain, skin conditions and lifestyle problems.'],
+    ['Lifestyle & diet guidance', 'உணவு முறை', 'Seasonal diet and daily routine advice according to Siddha principles.']
+  ],
+  moolaValarchi: {
+    title: 'Moola Valarchi – children\'s development care', ta: 'மூளை வளர்ச்சி – குழந்தைகள் நலம்',
+    desc: 'Supportive Siddha care for children with developmental and neurological conditions, given alongside the child\'s paediatrician and therapists.',
+    areas: ['Speech and language delay', 'Attention and learning difficulties', 'Developmental delay', 'Muscle tone and movement difficulties', 'Sleep and behaviour support']
+  },
+  physio: [['Back & neck pain', 'PIVD / disc prolapse, spondylosis'], ['Joint pain', 'Knee, shoulder, frozen shoulder'], ['Nerve & stroke rehab', 'Paralysis and balance recovery'], ['Sports & injury rehab', 'Sprains, post-fracture stiffness'], ['Post-surgery rehab', 'After knee / spine surgery'], ['Posture & ergonomics', 'Exercises for desk workers']]
+};
+
+// Yagam Prasadam / Dakshinai shipped free to devotees who book a Yagam or register for a Kumbabishekam / homam
+const DAKSHINAI = { name: 'Yagam Prasadam & Dakshinai', ta: 'யாக பிரசாதம் & தட்சிணை', items: ['Rudraksha mala', 'Thiruneer (vibhuti)', 'Yagam prasadam & raksha'] };

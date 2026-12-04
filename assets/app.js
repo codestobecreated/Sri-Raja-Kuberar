@@ -84,6 +84,26 @@ function panchang(date = new Date()) {
   return { thithi, thithi_ta, paksha, nakshatra: NAKSHATRAS_EN[nk], nakshatra_ta: NAKSHATRAS[nk], nkIndex: nk, rahu: RAHU[w], yama: YAMA[w], guli: GULI[w], nalla: NALLA[w], day: d.toLocaleDateString('en-IN', { weekday: 'long' }), day_ta: DAYS_TA[w], sunrise: '6:14 AM', sunset: '5:41 PM' };
 }
 
+// Special days are computed from the same panchang, so the calendar, home page and Naal Kaati always agree.
+// (Replaces the demo dates in data.js. Admin › Content Manager can still add festival days on top.)
+(function buildSpecialDays() {
+  const TYPES = { Thrayodasi: ['Pradosham', 'பிரதோஷம்', 'pradosham-abhishekam'], Sashti: ['Sashti', 'சஷ்டி', 'sashti-abhishekam'], Ekadasi: ['Ekadasi', 'ஏகாதசி', 'kanakadhara-homam'],
+    Pournami: ['Pournami', 'பௌர்ணமி', 'kubera-lakshmi'], Amavasai: ['Amavasai', 'அமாவாசை', 'annadhanam-archana'] };
+  const out = [], start = new Date(); start.setHours(6, 0, 0, 0);
+  for (let i = -3; i < 120; i++) {
+    const d = new Date(start); d.setDate(d.getDate() + i);
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, p = panchang(d);
+    const add = ([type, ta, pooja]) => { if (!out.some(o => o.type === type && Math.abs(new Date(o.date) - d) < 3 * 864e5)) out.push({ date: iso, type, ta, pooja }); };
+    if (TYPES[p.thithi]) add(TYPES[p.thithi]);
+    if (p.nakshatra === 'Krittika') add(['Kiruthigai', 'கிருத்திகை', 'sashti-abhishekam']);
+  }
+  SPECIAL_DAYS.length = 0; SPECIAL_DAYS.push(...out.filter(o => POOJAS.some(p => p.id === o.pooja)));
+  // A pooja whose date has passed moves to its next special day (cutoff = the day before)
+  const todayIso = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(start.getDate()).padStart(2, '0')}`;
+  POOJAS.forEach(p => { if (p.date >= todayIso) return; const next = SPECIAL_DAYS.find(s => s.pooja === p.id && s.date >= todayIso); if (!next) return;
+    p.date = next.date; const c = new Date(next.date + 'T06:00:00'); c.setDate(c.getDate() - 1); p.cutoff = c.toISOString().slice(0, 10); });
+})();
+
 // ---------- Icons (line icons, stroke = currentColor) ----------
 const ICONS = {
   phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
@@ -176,8 +196,8 @@ function genId(prefix = 'RK') { return prefix + new Date().toISOString().slice(2
 const NAV = [
   ['home', 'index.html'], ['poojas', 'poojas.html'],
   ['services', null, [['Special Darshan · சிறப்பு தரிசனம்', 'darshan.html'], ['Aarti · ஆர்த்தி', 'poojas.html?cat=aarti'], ['Pooja · பூஜை', 'poojas.html?cat=pooja'], ['Virtual Seva · மெய்நிகர் சேவை', 'poojas.html?cat=virtual'], ['Pooja Subscriptions', 'subscriptions.html'], ['Gift a Pooja', 'pooja.html?id=kubera-lakshmi&gift=1'], ['Prasadam Order', 'prasadam.html'], ['Festivals & Events', 'events.html']]],
-  ['live', 'live.html'], ['shop', 'shop.html'],
-  ['panchangam', null, [["Today's Panchangam", 'panchangam.html'], ['Special Days Calendar', 'calendar.html'], ['Nakshatra Remedy Finder', 'remedies.html'], ['Mantras & Slokas', 'mantras.html'], ['Articles', 'articles.html']]],
+  ['hospital', 'hospital.html'], ['live', 'live.html'], ['shop', 'shop.html'],
+  ['panchangam', null, [['Naal Kaati · Today', 'panchangam.html'], ['Subha Horai', 'panchangam.html#horai'], ['Gowri Panchangam', 'panchangam.html#gowri'], ['Tharabalam', 'panchangam.html#thara'], ['Subha Muhurtham', 'panchangam.html#muhurtham'], ['Monthly Calendar', 'calendar.html'], ['Dhyana Maalai · Meditation', 'dhyana.html'], ['Nakshatra Remedy Finder', 'remedies.html'], ['Mantras & Slokas', 'mantras.html'], ['Articles', 'articles.html']]],
   ['about', null, [['About the Temple', 'about.html'], ['Temples', 'temples.html'], ['Membership', 'membership.html'], ['Donate', 'donate.html'], ['Reviews', 'reviews.html'], ['FAQ', 'faq.html'], ['Contact', 'contact.html']]]
 ];
 function renderHeader() {
@@ -185,6 +205,7 @@ function renderHeader() {
   const navLink = ([k, href, sub]) => sub
     ? `<div class="relative group"><button class="px-2.5 py-2 font-semibold hover:text-temple-600 flex items-center gap-1 whitespace-nowrap">${t(k)} <svg class="w-3 h-3 opacity-60" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.6"/></svg></button>
        <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block z-50"><div class="bg-ivory rounded-2xl shadow-soft border border-sandal p-2 w-72">${sub.map(s => `<a href="${s[1]}" class="block px-4 py-2.5 rounded-xl text-sm hover:bg-temple-50 hover:text-temple-700">${s[0]}</a>`).join('')}</div></div></div>`
+    : k === 'hospital' ? `<a href="${href}" class="mx-1 px-3 py-1.5 rounded-full whitespace-nowrap font-semibold bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100 ${here === href ? 'ring-2 ring-emerald-500' : ''}">🌿 ${t(k)}</a>`
     : `<a href="${href}" class="relative px-2.5 py-2 whitespace-nowrap font-semibold hover:text-temple-600 ${here === href ? 'text-temple-700 after:absolute after:left-3 after:right-3 after:-bottom-0.5 after:h-0.5 after:bg-gold-400 after:rounded' : ''}">${t(k)}</a>`;
   const next = SPECIAL_DAYS.find(d => d.date >= new Date().toISOString().slice(0, 10));
   const tick = `<span class="text-gold-300 font-tamil">ஓம் சரவணபவ</span><span class="opacity-40">✦</span><span>${next ? `Next special day: <b class="text-gold-200">${next.type}</b> · ${fmtDate(next.date, { weekday: 'short', day: 'numeric', month: 'short' })}` : ''}</span><span class="opacity-40">✦</span><span>Video proof on WhatsApp for every pooja</span><span class="opacity-40">✦</span><span>Prasadam delivered across India & abroad</span><span class="opacity-40">✦</span>`;
@@ -244,8 +265,8 @@ function renderFooter() {
           <div class="mt-5 space-y-2 text-sm"><a href="tel:${SITE.phoneRaw}" class="flex items-center gap-2 hover:text-gold-300">${ic('phone', 'w-4 h-4 text-gold-400')} ${SITE.phone}</a><a href="mailto:${SITE.email}" class="flex items-center gap-2 hover:text-gold-300">${ic('mail', 'w-4 h-4 text-gold-400')} ${SITE.email}</a></div>
           <button id="pwa-install" class="hidden mt-5 btn btn-ghost text-sm !py-2">Install app</button>
         </div>
-        ${col('Online Services', [['All E-Poojas', 'poojas.html'], ['Special Darshan', 'darshan.html'], ['Pooja Subscriptions', 'subscriptions.html'], ['Prasadam Order', 'prasadam.html'], ['Live Darshan', 'live.html'], ['Festivals & Events', 'events.html'], ['Track Pooja', 'track.html']])}
-        ${col('Spiritual', [["Today's Panchangam", 'panchangam.html'], ['Special Days Calendar', 'calendar.html'], ['Nakshatra Remedies', 'remedies.html'], ['Mantras & Slokas', 'mantras.html'], ['Articles', 'articles.html'], ['Divine Collections', 'shop.html']])}
+        ${col('Online Services', [['Viralli Herbal Hospital', 'hospital.html'], ['All E-Poojas', 'poojas.html'], ['Special Darshan', 'darshan.html'], ['Pooja Subscriptions', 'subscriptions.html'], ['Prasadam Order', 'prasadam.html'], ['Live Darshan', 'live.html'], ['Festivals & Events', 'events.html'], ['Track Pooja', 'track.html']])}
+        ${col('Spiritual', [["Today's Panchangam", 'panchangam.html'], ['Horai & Gowri', 'panchangam.html#horai'], ['Monthly Calendar', 'calendar.html'], ['Dhyana Maalai', 'dhyana.html'], ['Nakshatra Remedies', 'remedies.html'], ['Mantras & Slokas', 'mantras.html'], ['Articles', 'articles.html'], ['Creations (Shop)', 'shop.html']])}
         ${col('Help', [['About Us', 'about.html'], ['FAQ', 'faq.html'], ['Contact Us', 'contact.html'], ['Terms & Conditions', 'policy.html?p=terms'], ['Privacy Policy', 'policy.html?p=privacy'], ['Refund & Cancellation', 'policy.html?p=refund'], ['Shipping Policy', 'policy.html?p=shipping']])}
       </div>
     </div>
