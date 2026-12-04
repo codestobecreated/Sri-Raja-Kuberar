@@ -6,7 +6,7 @@
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#5e1712">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script><script src="assets/tw.js"></script><link rel="stylesheet" href="assets/style.css">
-<script src="assets/data.js"></script><script src="assets/app.js"></script>
+<script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/calendar.js"></script>
 </head>
 <body class="font-sans">
 <div id="site-header"></div>
@@ -36,6 +36,22 @@ syncMembers();
 const totals = () => { const base = pkg().price, del = S.prasadam && !P.yagam ? PRASADAM_FEE : 0, disc = Math.round(base * S.discount); return { base, del, disc, total: base + del - disc }; };
 const money = inr => S.currency === 'INR' ? rupee(inr) : SYM[S.currency] + (inr * RATES[S.currency]).toFixed(2);
 
+// ---------- Calendar booking: seats per date, booking closes at the date's cutoff ----------
+const CAP = P.capacity || POOJA_DEFAULT_CAPACITY, PTIMES = P.times || [P.time];
+const DATES = [...new Set([P.date, ...SPECIAL_DAYS.filter(d => d.pooja === P.id).map(d => d.date)])].sort();
+const dayBefore = iso => { const x = new Date(iso + 'T00:00:00'); x.setDate(x.getDate() - 1); return isoOf(x); };
+const cutoffOf = iso => P.daily ? iso : iso === P.date ? P.cutoff : dayBefore(iso);
+const seatsTaken = iso => store.get('bookings', []).filter(b => b.pooja === P.id && b.date === iso).length;
+const poojaDay = iso => {
+  const allowed = P.daily ? iso >= todayIso() && iso <= P.cutoff : DATES.includes(iso);
+  if (!allowed || todayIso() > cutoffOf(iso) || PTIMES.every(t => timePassed(iso, t))) return { status: 'closed' };
+  const left = CAP - seatsTaken(iso); return left > 0 ? { status: 'open', left, total: CAP } : { status: 'full', left: 0, total: CAP };
+};
+const CAL_MAX = P.daily ? P.cutoff : DATES[DATES.length - 1] || todayIso();
+const firstOpen = () => { if (P.daily) { for (let i = 0; i < 60; i++) { const x = new Date(); x.setDate(x.getDate() + i); if (poojaDay(isoOf(x)).status === 'open') return isoOf(x); } return null; } return DATES.find(iso => poojaDay(iso).status === 'open') || null; };
+S.date = qs('date') && poojaDay(qs('date')).status === 'open' ? qs('date') : firstOpen();
+S.time = PTIMES.length === 1 ? PTIMES[0] : null;
+
 // ---------- Page layout ----------
 const info = (icon, k, v) => `<div class="bg-white/10 rounded-2xl px-4 py-3"><p class="text-[11px] uppercase tracking-wider text-temple-100/80">${k}</p><b class="text-white">${icon} ${v}</b></div>`;
 $('#page').innerHTML = `
@@ -46,7 +62,7 @@ $('#page').innerHTML = `
     <h1 class="font-display text-3xl md:text-5xl text-gold-100 mt-3">${esc(L(P))}</h1>
     <p class="mt-2 text-temple-50/90">${esc(P.tagline)}</p>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">
-      ${info('📅', 'Pooja Date', fmtDate(S.date))}${info('⏰', 'Auspicious Time', P.time)}${info('⏳', 'Booking Cutoff', fmtDate(P.cutoff))}${info('🕉️', 'Sankalpam Type', P.sankalpam)}
+      ${info('📅', 'Pooja Date', `<span id="hdr-date">${S.date ? fmtDate(S.date) : 'Pick on calendar'}</span>`)}${info('⏰', 'Auspicious Time', `<span id="hdr-time">${S.time || PTIMES.join(' / ')}</span>`)}${info('⏳', 'Booking Cutoff', `<span id="hdr-cut">${S.date ? fmtDate(cutoffOf(S.date)) : '—'}</span>`)}${info('🕉️', 'Sankalpam Type', P.sankalpam)}
     </div>
   </div>
 </section>
@@ -127,11 +143,19 @@ function render() {
         <input type="radio" name="pkg" value="${k.id}" class="sr-only" ${k.id === S.pkg ? 'checked' : ''}>
         <div class="flex justify-between items-start"><div><b class="text-temple-900 text-lg">${L(k)} (${k.persons} ${k.persons > 1 ? 'Persons' : 'Person'})</b><p class="text-xs text-gray-500 mt-1">👥 Max devotees: ${k.persons}</p><p class="text-xs text-temple-700 mt-1">✓ Yagna prasadam · ✓ Video proof</p></div>
         <div class="text-right">${k.id === S.pkg ? '<span class="chip bg-gold-400 text-temple-900 mb-1">Selected ✓</span>' : ''}<b class="block text-2xl text-temple-700">${rupee(k.price)}</b><s class="text-sm text-gray-400">${rupee(k.mrp)}</s><p class="text-[11px] text-green-700 font-bold">${Math.round((1 - k.price / k.mrp) * 100)}% OFF</p></div></div></label>`).join('')}</div>
-      <label class="label mt-5">Pooja date</label><select class="field" id="date">${[...new Set([P.date, S.date, ...SPECIAL_DAYS.filter(d => d.pooja === P.id).map(d => d.date)])].sort().map(d => `<option value="${d}" ${d === S.date ? 'selected' : ''}>${fmtDate(d, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</option>`).join('')}</select>
+      <p class="label mt-5">Pooja date · தேதி <span class="font-normal text-gray-500">(${CAP} bookings per date)</span></p><div id="pcal"></div>
+      <p class="label mt-4">Pooja time · நேரம்</p><div id="ptimes"></div>
       <label class="flex items-center gap-2 mt-4 text-sm cursor-pointer"><input type="checkbox" id="gift" ${S.gift ? 'checked' : ''} class="w-4 h-4 accent-temple-600"> 🎁 Gift this pooja to parents / friends (greeting card on WhatsApp)</label>
+      <p id="err" class="text-sm text-red-600 mt-3 hidden"></p>
       ${nav(false, true, 'Proceed to Sankalpam details')}`;
     $$('input[name=pkg]', B).forEach(r => r.onchange = () => { S.pkg = r.value; syncMembers(); render(); });
-    $('#date').onchange = e => S.date = e.target.value;
+    const drawTimes = () => { const inf = S.date ? poojaDay(S.date) : null;
+      renderSlots($('#ptimes'), S.date ? PTIMES.map(t => ({ time: t, taken: inf.status !== 'open' || timePassed(S.date, t) })) : [], S.time, t => { S.time = t; $('#hdr-time').textContent = t; drawTimes(); },
+        S.date ? `${fmtDate(S.date, { weekday: 'long', day: 'numeric', month: 'short' })} · ${inf.status === 'open' ? inf.left + ' of ' + CAP + ' seats left' : 'Full'} · booking closes ${fmtDate(cutoffOf(S.date))}` : ''); };
+    renderCalendar($('#pcal'), { min: todayIso(), max: CAL_MAX, selected: S.date, info: poojaDay,
+      onSelect: iso => { S.date = iso; if (PTIMES.length > 1) S.time = null; $('#hdr-date').textContent = fmtDate(iso); $('#hdr-cut').textContent = fmtDate(cutoffOf(iso)); $('#hdr-time').textContent = S.time || PTIMES.join(' / '); drawTimes(); } });
+    if (!S.date) $('#pcal').insertAdjacentHTML('afterend', '<p class="text-sm text-red-600 mt-2">All dates for this pooja are full or closed. Please choose another pooja or contact us.</p>');
+    drawTimes();
     $('#gift').onchange = e => S.gift = e.target.checked;
   }
   if (S.step === 2) {
@@ -184,7 +208,7 @@ function render() {
   if (S.step === 4) {
     B.innerHTML = `<h3 class="font-display text-2xl text-temple-900">Step 4: Payment</h3>
       <div class="rounded-2xl bg-cream border border-gold-200 p-4 mt-4 text-sm space-y-2">
-        <div class="flex justify-between"><span>${esc(P.name)}<br><span class="text-xs text-gray-500">${L(pkg())} · ${pkg().persons} devotee(s) · ${fmtDate(S.date)}</span></span><b>${money(T.base)}</b></div>
+        <div class="flex justify-between"><span>${esc(P.name)}<br><span class="text-xs text-gray-500">${L(pkg())} · ${pkg().persons} devotee(s) · ${fmtDate(S.date)} · ${S.time}</span></span><b>${money(T.base)}</b></div>
         ${T.del ? `<div class="flex justify-between"><span>Prasadam delivery</span><b>${money(T.del)}</b></div>` : ''}
         ${P.yagam ? `<div class="flex justify-between text-green-700"><span>🎁 ${DAKSHINAI.name} shipping</span><b>FREE</b></div>` : ''}
         ${T.disc ? `<div class="flex justify-between text-green-700"><span>Coupon ${esc(S.coupon)}</span><b>− ${money(T.disc)}</b></div>` : ''}
@@ -208,7 +232,7 @@ function render() {
     const bk = S.booking;
     B.innerHTML = `<div class="text-center"><div class="w-20 h-20 mx-auto rounded-full bg-green-100 grid place-items-center text-4xl">✅</div>
       <h3 class="font-display text-2xl text-temple-900 mt-3">Booking confirmed!</h3><p class="text-sm text-gray-600 mt-1">Om Namah Shivaya 🙏 Confirmation sent on WhatsApp, SMS${bk.email ? ' and email' : ''}.</p>
-      <div class="rounded-2xl bg-gold-50 border border-gold-200 p-4 mt-4"><p class="text-xs text-gray-500">Booking ID</p><b class="text-2xl tracking-wider text-temple-800">${bk.id}</b><p class="text-xs text-gray-600 mt-1">${esc(P.name)} · ${fmtDate(bk.date)} · ${P.time}</p></div></div>
+      <div class="rounded-2xl bg-gold-50 border border-gold-200 p-4 mt-4"><p class="text-xs text-gray-500">Booking ID</p><b class="text-2xl tracking-wider text-temple-800">${bk.id}</b><p class="text-xs text-gray-600 mt-1">${esc(P.name)} · ${fmtDate(bk.date)} · ${bk.time}</p></div></div>
       <ol class="mt-5 space-y-2 text-sm">${['Booked', 'Sankalpam received', 'Pooja in progress', 'Video sent', 'Prasadam dispatched', 'Delivered'].map((s, i) => `<li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full grid place-items-center text-xs ${i === 0 ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-400'}">${i === 0 ? '✓' : i + 1}</span>${s}</li>`).join('')}</ol>
       <div class="grid grid-cols-2 gap-2 mt-5">
         <a href="track.html?id=${bk.id}" class="btn btn-green text-sm">📍 Track booking</a>
@@ -224,6 +248,11 @@ function render() {
   if (next) next.onclick = () => { const e = validate(); if (e) { const el = $('#err'); el.textContent = e; el.classList.remove('hidden'); return; } if (S.step === 4) return pay(); S.step++; render(); $('#book').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 }
 function validate() {
+  if (S.step === 1) {
+    if (!S.date || poojaDay(S.date).status !== 'open') return 'Please choose an available date on the calendar.';
+    if (!S.time) return 'Please choose a time for the pooja.';
+    if (timePassed(S.date, S.time)) return 'That time has already passed today. Please choose a later time or another date.';
+  }
   if (S.step === 2) {
     if (S.members.some(m => !m.name.trim() || !m.nak || !m.rasi)) return 'Please fill name, nakshatra and rasi for every devotee.';
     if (S.gift && (!S.giftTo.name || !S.giftTo.phone)) return 'Please enter recipient name and WhatsApp number for the gift.';
@@ -238,8 +267,10 @@ function validate() {
 function pay() {
   const btn = $('[data-next]'); btn.disabled = true; btn.textContent = 'Processing payment…';
   setTimeout(() => {
+    // re-check seats right before saving – the date may have filled up meanwhile
+    if (poojaDay(S.date).status !== 'open') { S.step = 1; render(); const el = $('#err'); el.textContent = 'Sorry, this date just became full. Please choose another date.'; el.classList.remove('hidden'); return; }
     const T = totals();
-    const bk = { id: genId(), pooja: P.id, name: P.name, temple: TP.name, date: S.date, time: P.time, pkg: pkg().name, members: S.members, contact: S.contact.name, mobile: S.contact.mobile, email: S.contact.email,
+    const bk = { id: genId(), pooja: P.id, name: P.name, temple: TP.name, date: S.date, time: S.time, pkg: pkg().name, members: S.members, contact: S.contact.name, mobile: S.contact.mobile, email: S.contact.email,
       amount: T.total, currency: S.currency, method: S.method, prasadam: S.prasadam, dakshinai: !!P.yagam, address: S.prasadam ? S.address : null, gift: S.gift ? S.giftTo : null, created: new Date().toISOString(), status: 0, courier: null };
     const all = store.get('bookings', []); all.unshift(bk); store.set('bookings', all);
     if (S.saveFamily) { const fam = store.get('family', []); S.members.forEach(m => { if (!fam.some(f => f.name === m.name)) fam.push({ ...m }); }); store.set('family', fam); }

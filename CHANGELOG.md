@@ -14,6 +14,9 @@ To release a new version: update this file, commit, then
 - Menu: **Services** is now one big menu with four main menus and their sub-lists – Poojas & Seva, Viralli Herbal Hospital, Creations, Panchangam (nested on mobile). Top bar: Home · E-Poojas · Services · Live Darshan · About (Hospital lives inside Services).
 - Mobile header fix: the long temple name no longer pushes the page wider than the phone screen.
 - Offline helper no longer shows a false 404 when the server is briefly unreachable; it shows the cached page or an "offline" message.
+- **Calendar booking with time slots** (assets/calendar.js):
+  - Hospital appointments: pick a date and time; at most **5 patients a day** (one per slot, closed Sundays). Full days show "Full" and can't be booked. Admin › Appointments lists bookings, can cancel, and changes the daily limit.
+  - Pooja booking: calendar shows only that pooja's dates with seats left (default 50 per date, set per pooja with `capacity`), booking closes at each date's cutoff, full dates can't be picked; time chosen from the pooja's timings (Special Darshan: daily, 30 per day, 4 times). Past times today are disabled.
 - Sample content to confirm with the client: Gowri table, holidays, Muhurtham dates, hospital timings and treatments, spiritual item prices.
 
 ## v2.0.0 – Sri Navapasana Raja Murugan Temple

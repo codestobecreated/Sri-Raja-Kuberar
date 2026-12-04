@@ -59,6 +59,8 @@ const PKG = (f, fo, p, po, s, so) => [
   { id: 'single', name: 'Single', name_ta: 'தனி நபர்', persons: 1, price: s, mrp: so }
 ];
 
+// Calendar booking: each pooja date takes at most this many bookings (override per pooja with capacity: N, times: [...])
+const POOJA_DEFAULT_CAPACITY = 50;
 const POOJAS = [
   { id: 'sashti-abhishekam', featured: true, name: 'Sashti Navapashana Murugan Abhishekam', name_ta: 'சஷ்டி நவபாஷாண முருகன் அபிஷேகம்', temple: 'poonamallee', deity: 'Murugan', category: 'pooja',
     tagline: 'Panchamirtha abhishekam to Lord Murugan on Sashti – for courage, health and victory over obstacles', date: '2026-11-29', time: '07:00 AM', cutoff: '2026-11-28', sankalpam: 'Name, Nakshatra & Rasi', img: IMG.hero[0], rating: 4.9, reviews: 264, booked: 1870,
@@ -95,7 +97,7 @@ const POOJAS = [
     pkgs: PKG(501, 800, 301, 450, 151, 250), priest: 1, live: true,
     benefits: [['Light', 'Removes darkness from life'], ['Peace', 'Calm household'], ['Protection', 'Wards off negativity'], ['Blessings', 'Daily grace']],
     about: 'The Maha Deepa Aarti is offered with ghee lamps and camphor while your names are recited before the deity.' },
-  { id: 'special-darshan', name: 'Special Darshan (VIP)', name_ta: 'சிறப்பு தரிசனம்', temple: 'poonamallee', deity: 'Murugan', category: 'darshan',
+  { id: 'special-darshan', daily: true, capacity: 30, times: ['7:00 AM', '10:00 AM', '5:00 PM', '7:00 PM'], name: 'Special Darshan (VIP)', name_ta: 'சிறப்பு தரிசனம்', temple: 'poonamallee', deity: 'Murugan', category: 'darshan',
     tagline: 'Priority darshan with prasadam for devotees visiting in person', date: '2026-12-01', time: 'Daily slots', cutoff: '2026-12-31', sankalpam: 'Name', img: IMG.gallery[2], rating: 4.6, reviews: 75, booked: 1430,
     pkgs: PKG(1000, 1200, 500, 600, 250, 300), priest: 1, live: false,
     benefits: [['Priority', 'Short queue'], ['Prasadam', 'Special prasadam'], ['Archana', 'Name archana'], ['Peace', 'Unhurried darshan']],
@@ -251,6 +253,9 @@ IMG.pharma = JD_IMG('kumaran-nagar-chennai-butter-distributors-3qd0xx6b6x');
 const HOSPITAL = {
   name: 'Viralli Herbal Hospital', ta: 'விரல்லி மூலிகை மருத்துவமனை',
   timings: 'Mon – Sat · 9:00 AM – 1:00 PM, 4:00 – 8:00 PM', // TODO confirm
+  // Appointment booking: at most maxPerDay patients a day, one patient per time slot, closed on closedDays (0 = Sunday)
+  maxPerDay: 5, closedDays: [0], bookAheadDays: 60,
+  slots: ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '4:00 PM', '5:00 PM', '6:00 PM', '7:00 PM'],
   units: [
     { id: 'pharma', name: 'Viralli Herbal Pharma', ta: 'விரல்லி ஹெர்பல் பார்மா', icon: 'leaf', img: 'pharma', desc: 'Manufacturer of Siddha and herbal medicines – lehyam, capsules, choornam, oils and herbal ghee – prepared in-house.', link: ['Shop Siddha products', 'shop.html#siddha'] },
     { id: 'siddha', name: 'Viralli Siddha', ta: 'விரல்லி சித்தா', icon: 'sparkle', img: 'doctor', desc: 'Traditional Siddha consultation with Naadi (pulse) diagnosis, herbal medicines and Siddha therapies.', link: ['See Siddha treatments', '#siddha'] },

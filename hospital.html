@@ -7,7 +7,7 @@
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#5e1712">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script><script src="assets/tw.js"></script><link rel="stylesheet" href="assets/style.css">
-<script src="assets/data.js"></script><script src="assets/app.js"></script>
+<script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/calendar.js"></script>
 </head>
 <body class="font-sans">
 <div id="site-header"></div>
@@ -81,29 +81,70 @@ $('#page').innerHTML = `
 
 <!-- Appointment -->
 <section id="appointment" class="paper-bg py-20 scroll-mt-28">
-  <div class="max-w-3xl mx-auto px-4">
-    <div class="text-center"><p class="eyebrow !text-emerald-700">Appointment</p><h2 class="font-display text-4xl text-emerald-950 mt-2">Book a consultation</h2><p class="text-gray-600 mt-2">We will confirm your slot on WhatsApp.</p></div>
-    <form id="af" class="card p-6 md:p-8 mt-8 grid sm:grid-cols-2 gap-4">
-      <div><label class="label">Patient name *</label><input class="field" name="name" required></div>
-      <div><label class="label">Mobile / WhatsApp *</label><input class="field" name="mobile" inputmode="tel" required></div>
-      <div><label class="label">Department *</label><select class="field" name="dept" id="dept" required><option>Viralli Siddha</option><option>Moola Valarchi (children)</option><option>Physiotherapy</option><option>Viralli Herbal Pharma (medicine enquiry)</option></select></div>
-      <div><label class="label">Preferred date *</label><input class="field" type="date" name="date" required></div>
-      <div><label class="label">Age</label><input class="field" name="age" type="number" min="0" max="120"></div>
-      <div><label class="label">Visit type</label><select class="field" name="mode"><option>In person</option><option>Video consultation</option></select></div>
-      <div class="sm:col-span-2"><label class="label">Health concern</label><textarea class="field" name="note" rows="3" placeholder="Briefly describe the problem"></textarea></div>
-      <button class="btn btn-green sm:col-span-2">Request appointment</button>
-      <p class="text-xs text-gray-500 sm:col-span-2 text-center">For emergencies, please go to the nearest hospital.</p>
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center"><p class="eyebrow !text-emerald-700">Appointment</p><h2 class="font-display text-4xl text-emerald-950 mt-2">Book a consultation</h2>
+      <p class="text-gray-600 mt-2">Pick a date and time. We see at most <b>${HOSPITAL.maxPerDay} patients a day</b>, so book early. Closed on Sundays.</p></div>
+    <form id="af" class="mt-8 grid lg:grid-cols-5 gap-6" novalidate>
+      <div class="lg:col-span-3 card p-5 md:p-6">
+        <p class="label !text-sm">1. Choose a date · தேதி</p>
+        <div id="cal"></div>
+        <p class="label !text-sm mt-5">2. Choose a time · நேரம்</p>
+        <div id="slots"></div>
+      </div>
+      <div class="lg:col-span-2 card p-5 md:p-6 flex flex-col gap-4">
+        <p class="label !text-sm">3. Patient details</p>
+        <div id="picked" class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-900">No date selected yet.</div>
+        <div><label class="label">Patient name *</label><input class="field" name="name" required></div>
+        <div><label class="label">Mobile / WhatsApp *</label><input class="field" name="mobile" inputmode="tel" required></div>
+        <div><label class="label">Department *</label><select class="field" name="dept" id="dept" required><option>Viralli Siddha</option><option>Moola Valarchi (children)</option><option>Physiotherapy</option><option>Viralli Herbal Pharma (medicine enquiry)</option></select></div>
+        <div class="grid grid-cols-2 gap-3"><div><label class="label">Age</label><input class="field" name="age" type="number" min="0" max="120"></div>
+          <div><label class="label">Visit type</label><select class="field" name="mode"><option>In person</option><option>Video consultation</option></select></div></div>
+        <div><label class="label">Health concern</label><textarea class="field" name="note" rows="2" placeholder="Briefly describe the problem"></textarea></div>
+        <p id="aerr" class="text-sm text-red-600 hidden"></p>
+        <button class="btn btn-green">Book appointment</button>
+        <p class="text-xs text-gray-500 text-center">For emergencies, please go to the nearest hospital.</p>
+      </div>
     </form>
   </div>
 </section>`;
-$('#af [name=date]').min = new Date().toISOString().slice(0, 10);
+// ---------- Appointment calendar: max HOSPITAL.maxPerDay a day, one patient per slot ----------
+const LIMIT = () => store.get('adm_apptLimit', HOSPITAL.maxPerDay);
+const appts = () => store.get('appointments', []).filter(a => a.status !== 'cancelled');
+const onDay = iso => appts().filter(a => a.date === iso);
+const maxIso = isoOf(new Date(Date.now() + HOSPITAL.bookAheadDays * 864e5));
+const AP = { date: null, time: null };
+const dayInfo = iso => {
+  if (HOSPITAL.closedDays.includes(new Date(iso + 'T00:00:00').getDay())) return { status: 'closed' };
+  const booked = onDay(iso).length, total = LIMIT(), free = HOSPITAL.slots.filter(t => !slotTaken(iso, t)).length, left = Math.min(total - booked, free);
+  if (iso === todayIso() && !HOSPITAL.slots.some(t => !slotPast(iso, t))) return { status: 'closed' };
+  return left > 0 ? { status: 'open', left, total } : { status: 'full', left: 0, total };
+};
+const slotTaken = (iso, t) => onDay(iso).some(a => a.time === t);
+const slotPast = timePassed;
+function drawSlots() {
+  const full = AP.date && onDay(AP.date).length >= LIMIT();
+  renderSlots($('#slots'), AP.date ? HOSPITAL.slots.map(t => ({ time: t, taken: full || slotTaken(AP.date, t) || slotPast(AP.date, t) })) : [], AP.time,
+    t => { AP.time = t; drawSlots(); drawPicked(); }, AP.date ? `${onDay(AP.date).length} of ${LIMIT()} appointments booked on this day. Struck-out times are taken.` : '');
+}
+function drawPicked() {
+  $('#picked').innerHTML = AP.date ? `<b>${fmtDate(AP.date, { weekday: 'long', day: 'numeric', month: 'long' })}</b><br>${AP.time ? '⏰ ' + AP.time : '<span class="text-amber-700">Now choose a time</span>'}` : 'No date selected yet.';
+}
+const cal = renderCalendar($('#cal'), { min: todayIso(), max: maxIso, info: dayInfo, onSelect: iso => { AP.date = iso; AP.time = null; drawSlots(); drawPicked(); } });
+drawSlots();
 $$('.dept-link').forEach(a => a.addEventListener('click', () => { $('#dept').value = a.dataset.dept; }));
-$('#af').onsubmit = e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
-  const all = store.get('appointments', []); all.unshift({ id: genId('AP'), ...f, created: new Date().toISOString() }); store.set('appointments', all);
-  const msg = `Appointment request – ${HOSPITAL.name}\nName: ${f.name}\nDept: ${f.dept}\nDate: ${f.date}\nMode: ${f.mode}\nConcern: ${f.note || '-'}`;
-  modal(`<div class="p-8 text-center"><div class="text-5xl">🌿</div><h3 class="font-display text-2xl text-emerald-950 mt-3">Request received</h3><p class="text-gray-600 mt-2">${esc(f.dept)} · ${fmtDate(f.date)}. Send it on WhatsApp so our team can confirm your slot.</p>
-    <a href="https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" class="btn bg-[#25D366] text-white mt-5">Send on WhatsApp</a></div>`);
-  e.target.reset(); };
+$('#af').onsubmit = e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)), err = m => { $('#aerr').textContent = m; $('#aerr').classList.remove('hidden'); };
+  if (!AP.date || !AP.time) return err('Please choose a date and a time on the calendar.');
+  if (!f.name.trim() || !/\d{10}/.test(f.mobile.replace(/\D/g, ''))) return err('Please enter the patient name and a 10-digit mobile number.');
+  // re-check right before saving – the day may have filled up meanwhile
+  if (onDay(AP.date).length >= LIMIT() || slotTaken(AP.date, AP.time)) { cal.refresh(); drawSlots(); return err('Sorry, that slot was just taken. Please pick another time.'); }
+  $('#aerr').classList.add('hidden');
+  const ap = { id: genId('AP'), ...f, date: AP.date, time: AP.time, status: 'booked', created: new Date().toISOString() };
+  const all = store.get('appointments', []); all.unshift(ap); store.set('appointments', all);
+  const msg = `Appointment – ${HOSPITAL.name}\nID: ${ap.id}\nName: ${f.name}\nDept: ${f.dept}\nDate: ${fmtDate(ap.date)} at ${ap.time}\nMode: ${f.mode}\nConcern: ${f.note || '-'}`;
+  modal(`<div class="p-8 text-center"><div class="text-5xl">🌿</div><h3 class="font-display text-2xl text-emerald-950 mt-3">Appointment booked</h3>
+    <p class="text-gray-600 mt-2">${esc(f.dept)}<br><b>${fmtDate(ap.date, { weekday: 'long', day: 'numeric', month: 'long' })} · ${ap.time}</b><br>ID ${ap.id}</p>
+    <a href="https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" class="btn bg-[#25D366] text-white mt-5">Send to the hospital on WhatsApp</a></div>`);
+  e.target.reset(); AP.date = null; AP.time = null; cal.refresh(); drawSlots(); drawPicked(); };
 if (location.hash) setTimeout(() => $(location.hash)?.scrollIntoView(), 100);
 </script>
 </body>

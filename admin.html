@@ -45,6 +45,7 @@ const saveBooking = b => { if (b.id === 'RKDEMO') return toast('Demo booking is 
 const STAGES = ['Booked', 'Sankalpam received', 'Pooja in progress', 'Video sent', 'Prasadam dispatched', 'Delivered'];
 const MENU = [
   ['Overview', [['dashboard', '📊 Dashboard']]],
+  ['Hospital', [['appointments', '🌿 Appointments']]],
   ['Poojas', [['poojas', '🪔 Poojas / Yagnas'], ['bookings', '🧾 Bookings'], ['sankalpam', '📜 Sankalpam List'], ['videos', '🎥 Video Proof Upload'], ['live', '📡 Live Stream Scheduler'], ['dispatch', '📦 Prasadam Dispatch']]],
   ['Shop & Giving', [['products', '🛍 Products & Inventory'], ['orders', '🚚 Shop Orders'], ['donations', '🙏 Donations & Receipts'], ['darshan', '🎟 Darshan Slots'], ['subs', '🔁 Subscriptions'], ['coupons', '🏷 Coupons & Offers']]],
   ['Content', [['reviews', '⭐ Reviews Moderation'], ['content', '📚 Content Manager'], ['temples', '🛕 Temples & Priests']]],
@@ -96,6 +97,13 @@ const V = {
   donations() { const d = store.get('donations', []);
     return `<div class="grid md:grid-cols-3 gap-4 mb-6">${kpi('Total donations', rupee(sum(d, 'amount')), '🙏')}${kpi('Donors', d.length, '👥')}${kpi('Monthly donors', d.filter(x => x.monthly).length, '🔁')}</div>`
       + bar(`<button class="btn btn-outline text-sm !py-2" id="dx">⬇ Export (80G register)</button>`) + table(['Receipt', 'Donor', 'Cause', 'Amount', 'PAN', ''], d.map(x => [x.id, esc(x.contact), esc(x.cause), rupee(x.amount), esc(x.pan || '—'), `<a href="receipt.html?id=${x.id}&type=donation" target="_blank" class="text-temple-700 underline">Receipt</a>`]), 'No donations yet'); },
+  appointments() { const all = store.get('appointments', []).filter(a => a.date && a.time).sort((x, y) => (x.date + x.time).localeCompare(y.date + y.time)), lim = store.get('adm_apptLimit', HOSPITAL.maxPerDay), today = new Date().toISOString().slice(0, 10);
+    const byDay = {}; all.filter(a => a.status !== 'cancelled' && a.date >= today).forEach(a => byDay[a.date] = (byDay[a.date] || 0) + 1);
+    return `<div class="card p-5 flex flex-wrap items-end gap-3 mb-6"><div><label class="label">Max appointments per day</label><input id="alim" type="number" min="1" max="${HOSPITAL.slots.length}" class="field w-32" value="${lim}"></div><button class="btn btn-gold" id="alimsave">Save</button>
+      <p class="text-sm text-gray-500">Time slots: ${HOSPITAL.slots.join(', ')} · closed on Sundays</p></div>
+      <div class="flex flex-wrap gap-2 mb-6">${Object.entries(byDay).slice(0, 14).map(([d, n]) => `<span class="chip ${n >= lim ? 'bg-red-100 text-red-700' : 'bg-emerald-50 text-emerald-700'}">${fmtDate(d, { day: 'numeric', month: 'short' })}: ${n}/${lim}${n >= lim ? ' · Full' : ''}</span>`).join('') || '<span class="text-sm text-gray-500">No upcoming appointments.</span>'}</div>`
+      + table(['ID', 'Date & time', 'Patient', 'Department', 'Mode', 'Status', ''], all.map(a => [a.id, `<b>${fmtDate(a.date)}</b><br>${a.time}`, esc(a.name) + '<br><span class="text-xs text-gray-500">' + esc(a.mobile) + (a.age ? ' · ' + esc(a.age) + ' yrs' : '') + '</span>', esc(a.dept), esc(a.mode || ''),
+        a.status === 'cancelled' ? '<span class="chip bg-gray-200">Cancelled</span>' : '<span class="chip bg-emerald-100 text-emerald-700">Booked</span>', a.status === 'cancelled' ? '' : `<button class="text-red-600 font-semibold" data-acancel="${a.id}">Cancel</button>`]), 'No appointments yet'); },
   darshan() { const t2 = store.get('darshan', []), cap = A.get('slotcap', 30);
     return `<div class="card p-5 flex flex-wrap items-end gap-3 mb-6"><div><label class="label">Default capacity per slot</label><input id="cap" type="number" class="field w-32" value="${cap}"></div><button class="btn btn-gold" id="capsave">Save</button><p class="text-sm text-gray-500">Block a date: <input type="date" id="blk" class="field !w-auto !py-1 inline"> <button class="text-temple-700 font-semibold" id="blkb">Block</button></p></div>`
       + table(['Ticket', 'Devotee', 'Date', 'Slot', 'Persons', 'Amount'], t2.map(x => [x.id, esc(x.name) + '<br><span class="text-xs text-gray-500">' + esc(x.mobile) + '</span>', fmtDate(x.date), x.slot, x.persons, rupee(x.amount)]), 'No darshan tickets yet'); },
@@ -172,6 +180,8 @@ function bind(v) {
     $$('[data-os]').forEach(s => s.onchange = () => { o[s.dataset.os].status = s.value; store.set('orders', o); A.log(`Order ${o[s.dataset.os].id} → ${s.value}`); toast('Status updated – customer notified'); });
     $$('[data-ot]').forEach(s => s.onchange = () => { o[s.dataset.ot].tracking = s.value; store.set('orders', o); toast('Tracking saved'); }); }
   if (v === 'donations') $('#dx').onclick = () => csv('donations', ['Receipt', 'Donor', 'Mobile', 'PAN', 'Cause', 'Amount', 'Date'], store.get('donations', []).map(x => [x.id, x.contact, x.mobile, x.pan, x.cause, x.amount, x.created.slice(0, 10)]));
+  if (v === 'appointments') { $('#alimsave').onclick = () => { store.set('adm_apptLimit', Math.max(1, +$('#alim').value)); A.log('Appointment limit → ' + $('#alim').value + ' per day'); toast('Saved'); go('appointments'); };
+    $$('[data-acancel]').forEach(b => b.onclick = () => { const all = store.get('appointments', []), a = all.find(x => x.id === b.dataset.acancel); a.status = 'cancelled'; store.set('appointments', all); A.log('Appointment cancelled ' + a.id); toast('Cancelled – the slot is free again'); go('appointments'); }); }
   if (v === 'darshan') { $('#capsave').onclick = () => { A.set('slotcap', +$('#cap').value); A.log('Slot capacity → ' + $('#cap').value); toast('Saved'); }; $('#blkb').onclick = () => { if ($('#blk').value) { A.log('Blocked darshan date ' + $('#blk').value); toast('Date blocked'); } }; }
   if (v === 'coupons') { const get = () => A.get('coupons', [{ code: 'PRADOSHAM10', off: 10, uses: 142, until: '2026-12-31', on: true }, { code: 'FIRST15', off: 15, uses: 388, until: '2027-03-31', on: true }]);
     $('#cf').onsubmit = e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); A.set('coupons', [...get(), { code: f.code.toUpperCase(), off: +f.off, until: f.until, uses: 0, on: true }]); A.log('Coupon created ' + f.code); go('coupons'); };
