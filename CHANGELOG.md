@@ -5,7 +5,7 @@ To release a new version: update this file, commit, then
 `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git push --follow-tags`.
 
 ## v2.1.0 – Hospital, Creations shop, Panchangam additions (client notes 4–6)
-- **Viralli Herbal Hospital** page (hospital.html) with Viralli Herbal Pharma, Viralli Siddha and Physio; Siddha treatments, Moola Valarchi children's care, physiotherapy, appointment request. Highlighted in the menu and on the home page.
+- **Viralli Herbal Hospital** page (hospital.html) with Viralli Herbal Pharma, Viralli Siddha and Physio; Siddha treatments, Moola Valarchi children's care, physiotherapy, appointment request. Listed in the Services menu.
 - **Creations** shop with two categories: Siddha & Herbal Products (incl. Mooligai Dhoopam) and Spiritual & Temple Items (Rudraksha malas, Navapashana items, Thiruneer).
 - **Yagam Prasadam & Dakshinai** (Rudraksha mala, Thiruneer, prasadam) shipped free for Yagam bookings and Kumbabishekam / homam registrations; shown in admin dispatch.
 - Panchangam: Naal Kaati with fasting days, holidays and Panchami specials; colour-coded Subha Horai and Gowri Panchangam; Tharabalam; Subha Muhurtham dates.
@@ -17,6 +17,7 @@ To release a new version: update this file, commit, then
 - **Calendar booking with time slots** (assets/calendar.js):
   - Hospital appointments: pick a date and time; at most **5 patients a day** (one per slot, closed Sundays). Full days show "Full" and can't be booked. Admin › Appointments lists bookings, can cancel, and changes the daily limit.
   - Pooja booking: calendar shows only that pooja's dates with seats left (default 50 per date, set per pooja with `capacity`), booking closes at each date's cutoff, full dates can't be picked; time chosen from the pooja's timings (Special Darshan: daily, 30 per day, 4 times). Past times today are disabled.
+- Home page hospital section removed (client request); the Hospital page stays in Services.
 - Hospital sub-menu: General Medicine, Siddha Medicine, Physiotherapy, Brain Development (each opens its section; new General Medicine section; appointment departments match).
 - Sample content to confirm with the client: General Medicine list, Gowri table, holidays, Muhurtham dates, hospital timings and treatments, spiritual item prices.
 
