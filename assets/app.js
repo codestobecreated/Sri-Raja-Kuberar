@@ -24,15 +24,19 @@ const user = () => store.get('user', null);
 function requireLogin() { if (!user()) location.href = 'login.html?next=' + encodeURIComponent(location.pathname.split('/').pop() + location.search); }
 
 // ---------- Cart & wishlist ----------
+// Only items that still exist count – old saved IDs (e.g. products that were replaced) are dropped,
+// so the header badges always match what the cart and wishlist pages show.
+const CART_IDS = () => new Set([...PRODUCTS.map(p => p.id), ...PRASADAM.map(p => p.id)]);
+const WISH_IDS = () => new Set([...PRODUCTS.map(p => p.id), ...POOJAS.map(p => p.id)]);
 const cart = {
-  all: () => store.get('cart', []),
+  all: () => { const ok = CART_IDS(), c = store.get('cart', []), v = c.filter(i => ok.has(i.id) && i.qty > 0); if (v.length !== c.length) store.set('cart', v); return v; },
   add(id, qty = 1, type = 'product') { const c = cart.all(); const f = c.find(i => i.id === id); f ? f.qty += qty : c.push({ id, qty, type }); store.set('cart', c); renderBadges(); toast('Added to cart 🛒'); },
   set(id, qty) { let c = cart.all().map(i => i.id === id ? { ...i, qty } : i).filter(i => i.qty > 0); store.set('cart', c); renderBadges(); },
   clear() { store.set('cart', []); renderBadges(); },
   count: () => cart.all().reduce((a, i) => a + i.qty, 0)
 };
 const wish = {
-  all: () => store.get('wish', []),
+  all: () => { const ok = WISH_IDS(), w = store.get('wish', []), v = [...new Set(w)].filter(id => ok.has(id)); if (v.length !== w.length) store.set('wish', v); return v; },
   has: id => wish.all().includes(id),
   toggle(id) { let w = wish.all(); w = w.includes(id) ? w.filter(x => x !== id) : [...w, id]; store.set('wish', w); renderBadges(); toast(w.includes(id) ? 'Saved to wishlist ❤️ – we will remind you before the cutoff' : 'Removed from wishlist'); return w.includes(id); }
 };
