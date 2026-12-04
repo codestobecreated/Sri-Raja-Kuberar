@@ -17,7 +17,8 @@ To release a new version: update this file, commit, then
 - **Calendar booking with time slots** (assets/calendar.js):
   - Hospital appointments: pick a date and time; at most **5 patients a day** (one per slot, closed Sundays). Full days show "Full" and can't be booked. Admin › Appointments lists bookings, can cancel, and changes the daily limit.
   - Pooja booking: calendar shows only that pooja's dates with seats left (default 50 per date, set per pooja with `capacity`), booking closes at each date's cutoff, full dates can't be picked; time chosen from the pooja's timings (Special Darshan: daily, 30 per day, 4 times). Past times today are disabled.
-- Sample content to confirm with the client: Gowri table, holidays, Muhurtham dates, hospital timings and treatments, spiritual item prices.
+- Hospital sub-menu: General Medicine, Siddha Medicine, Physiotherapy, Brain Development (each opens its section; new General Medicine section; appointment departments match).
+- Sample content to confirm with the client: General Medicine list, Gowri table, holidays, Muhurtham dates, hospital timings and treatments, spiritual item prices.
 
 ## v2.0.0 – Sri Navapasana Raja Murugan Temple
 - Rebranded the whole site to **Sri Navapasana Raja Murugan Temple (Siddhar Peedam)**, North Poonamallee, Chennai 600123 – name, address, phone and map from the Google Maps listing.

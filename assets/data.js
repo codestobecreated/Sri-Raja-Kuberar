@@ -270,10 +270,13 @@ const HOSPITAL = {
     ['Lifestyle & diet guidance', 'உணவு முறை', 'Seasonal diet and daily routine advice according to Siddha principles.']
   ],
   moolaValarchi: {
-    title: 'Moola Valarchi – children\'s development care', ta: 'மூளை வளர்ச்சி – குழந்தைகள் நலம்',
+    title: 'Brain Development – Moola Valarchi', ta: 'மூளை வளர்ச்சி – குழந்தைகள் நலம்',
     desc: 'Supportive Siddha care for children with developmental and neurological conditions, given alongside the child\'s paediatrician and therapists.',
     areas: ['Speech and language delay', 'Attention and learning difficulties', 'Developmental delay', 'Muscle tone and movement difficulties', 'Sleep and behaviour support']
   },
+  // General Medicine – SAMPLE list, confirm with the hospital
+  general: [['Fever, cold & infections', 'Consultation and treatment for common illnesses'], ['BP & sugar check', 'Regular monitoring and lifestyle advice'], ['Digestive problems', 'Acidity, constipation and appetite issues'],
+    ['Skin & allergy', 'Rashes, itching and seasonal allergies'], ["Women's health", 'Menstrual and post-delivery care'], ['Elderly care', 'Joint pain, weakness and routine check-ups']],
   physio: [['Back & neck pain', 'PIVD / disc prolapse, spondylosis'], ['Joint pain', 'Knee, shoulder, frozen shoulder'], ['Nerve & stroke rehab', 'Paralysis and balance recovery'], ['Sports & injury rehab', 'Sprains, post-fracture stiffness'], ['Post-surgery rehab', 'After knee / spine surgery'], ['Posture & ergonomics', 'Exercises for desk workers']]
 };
 

@@ -45,19 +45,29 @@ $('#page').innerHTML = `
       <a href="${u.link[1]}" class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-emerald-700 hover:gap-2 transition-all">${u.link[0]} ${ic('arrow', 'w-4 h-4')}</a></div></div>`).join('')}</div>
 </section>
 
+<!-- General Medicine -->
+<section id="general" class="max-w-7xl mx-auto px-4 pt-20 scroll-mt-28">
+  <div class="rounded-[2rem] bg-white border border-emerald-100 p-6 md:p-10 grid lg:grid-cols-5 gap-8 items-center">
+    <div class="lg:col-span-2"><p class="eyebrow !text-emerald-700">General Medicine · பொது மருத்துவம்</p><h2 class="font-display text-4xl font-semibold text-emerald-950 mt-2">General Medicine</h2>
+      <p class="text-gray-600 mt-3">Consultation for everyday health problems and regular check-ups, with Siddha or modern care as advised by the doctor.</p>
+      <a href="#appointment" data-dept="General Medicine" class="dept-link btn btn-green mt-6">Book a general consultation</a></div>
+    <div class="lg:col-span-3 grid sm:grid-cols-2 gap-3">${H.general.map(g => `<div class="rounded-2xl bg-emerald-50/60 border border-emerald-100 p-4 flex gap-3"><span class="text-emerald-700 mt-0.5">${ic('check', 'w-5 h-5')}</span><div><b class="text-emerald-950">${g[0]}</b><p class="text-sm text-gray-600">${g[1]}</p></div></div>`).join('')}</div>
+  </div>
+</section>
+
 <!-- Siddha treatments -->
 <section id="siddha" class="max-w-7xl mx-auto px-4 py-20 scroll-mt-28">
-  <div class="text-center max-w-2xl mx-auto"><p class="eyebrow !text-emerald-700">Viralli Siddha · விரல்லி சித்தா</p><h2 class="font-display text-4xl md:text-5xl font-semibold text-emerald-950 mt-2">Siddha treatments</h2>
+  <div class="text-center max-w-2xl mx-auto"><p class="eyebrow !text-emerald-700">Viralli Siddha · விரல்லி சித்தா</p><h2 class="font-display text-4xl md:text-5xl font-semibold text-emerald-950 mt-2">Siddha Medicine</h2>
     <p class="text-gray-600 mt-3">The Siddha system of the Tamil Siddhars – diagnosis by pulse, herbal medicines and hands-on therapies.</p></div>
   <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">${H.siddha.map(s => `<div class="card p-6 border-emerald-100"><span class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 grid place-items-center">${ic('leaf', 'w-5 h-5')}</span><b class="block text-lg text-emerald-950 mt-3">${s[0]}</b><p class="font-tamil text-sm text-gold-700">${s[1]}</p><p class="text-sm text-gray-600 mt-2">${s[2]}</p></div>`).join('')}</div>
 
-  <!-- Moola Valarchi highlight -->
-  <div class="mt-12 rounded-[2rem] overflow-hidden grid lg:grid-cols-2 bg-gradient-to-br from-gold-50 to-emerald-50 border border-gold-200">
+  <!-- Brain Development (Moola Valarchi) highlight -->
+  <div id="brain" class="scroll-mt-28 mt-12 rounded-[2rem] overflow-hidden grid lg:grid-cols-2 bg-gradient-to-br from-gold-50 to-emerald-50 border border-gold-200">
     <div class="relative min-h-[18rem]">${imgTag(IMG.child, 'absolute inset-0 w-full h-full object-cover', 'Child care')}<span class="absolute top-4 left-4 chip bg-gold-400 text-night-950">${ic('sparkle', 'w-3.5 h-3.5')} Special focus</span></div>
     <div class="p-8 md:p-10"><p class="font-tamil text-gold-700 text-lg">${H.moolaValarchi.ta}</p><h3 class="font-display text-3xl md:text-4xl text-emerald-950 mt-1">${H.moolaValarchi.title}</h3>
       <p class="text-gray-700 mt-3">${H.moolaValarchi.desc}</p>
       <ul class="grid sm:grid-cols-2 gap-2 mt-5 text-sm text-emerald-900">${H.moolaValarchi.areas.map(a => `<li class="flex gap-2">${ic('check', 'w-4 h-4 text-emerald-600 mt-0.5')} ${a}</li>`).join('')}</ul>
-      <a href="#appointment" data-dept="Moola Valarchi (children)" class="dept-link btn btn-green mt-6">Book a child consultation</a>
+      <a href="#appointment" data-dept="Brain Development (children)" class="dept-link btn btn-green mt-6">Book a child consultation</a>
       <p class="text-xs text-gray-500 mt-4">Siddha care here supports, and does not replace, the child's ongoing medical treatment.</p></div>
   </div>
 </section>
@@ -96,7 +106,7 @@ $('#page').innerHTML = `
         <div id="picked" class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-900">No date selected yet.</div>
         <div><label class="label">Patient name *</label><input class="field" name="name" required></div>
         <div><label class="label">Mobile / WhatsApp *</label><input class="field" name="mobile" inputmode="tel" required></div>
-        <div><label class="label">Department *</label><select class="field" name="dept" id="dept" required><option>Viralli Siddha</option><option>Moola Valarchi (children)</option><option>Physiotherapy</option><option>Viralli Herbal Pharma (medicine enquiry)</option></select></div>
+        <div><label class="label">Department *</label><select class="field" name="dept" id="dept" required><option>General Medicine</option><option>Siddha Medicine</option><option>Physiotherapy</option><option>Brain Development (children)</option><option>Viralli Herbal Pharma (medicine enquiry)</option></select></div>
         <div class="grid grid-cols-2 gap-3"><div><label class="label">Age</label><input class="field" name="age" type="number" min="0" max="120"></div>
           <div><label class="label">Visit type</label><select class="field" name="mode"><option>In person</option><option>Video consultation</option></select></div></div>
         <div><label class="label">Health concern</label><textarea class="field" name="note" rows="2" placeholder="Briefly describe the problem"></textarea></div>
