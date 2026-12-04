@@ -196,7 +196,7 @@ function genId(prefix = 'RK') { return prefix + new Date().toISOString().slice(2
 const NAV = [
   ['home', 'index.html'], ['poojas', 'poojas.html'],
   ['services', null, null, 'mega'],
-  ['hospital', 'hospital.html'], ['live', 'live.html'],
+  ['live', 'live.html'],
   ['about', null, [['About the Temple', 'about.html'], ['Temples', 'temples.html'], ['Membership', 'membership.html'], ['Donate', 'donate.html'], ['Reviews', 'reviews.html'], ['FAQ', 'faq.html'], ['Contact', 'contact.html']]]
 ];
 // Services mega menu: main menus, each with its sub-list  [title, tamil, icon, main link, [[label, link], ...]]
