@@ -11,6 +11,8 @@ To release a new version: update this file, commit, then
 - Panchangam: Naal Kaati with fasting days, holidays and Panchami specials; colour-coded Subha Horai and Gowri Panchangam; Tharabalam; Subha Muhurtham dates.
 - Monthly calendar marks fasting days, holidays, Panchami and Muhurtham; special days are now computed from the panchangam.
 - **Dhyana Maalai** page (dhyana.html): meditation timer, Om Saravanabhava japa counter, daily prayers.
+- Menu: **Services** is now one big menu with four main menus and their sub-lists – Poojas & Seva, Viralli Herbal Hospital, Creations, Panchangam (nested on mobile). Top bar: Home · E-Poojas · Services · Hospital · Live Darshan · About.
+- Mobile header fix: the long temple name no longer pushes the page wider than the phone screen.
 - Sample content to confirm with the client: Gowri table, holidays, Muhurtham dates, hospital timings and treatments, spiritual item prices.
 
 ## v2.0.0 – Sri Navapasana Raja Murugan Temple

@@ -195,14 +195,27 @@ function genId(prefix = 'RK') { return prefix + new Date().toISOString().slice(2
 // ---------- Header / Footer ----------
 const NAV = [
   ['home', 'index.html'], ['poojas', 'poojas.html'],
-  ['services', null, [['Special Darshan · சிறப்பு தரிசனம்', 'darshan.html'], ['Aarti · ஆர்த்தி', 'poojas.html?cat=aarti'], ['Pooja · பூஜை', 'poojas.html?cat=pooja'], ['Virtual Seva · மெய்நிகர் சேவை', 'poojas.html?cat=virtual'], ['Pooja Subscriptions', 'subscriptions.html'], ['Gift a Pooja', 'pooja.html?id=kubera-lakshmi&gift=1'], ['Prasadam Order', 'prasadam.html'], ['Festivals & Events', 'events.html']]],
-  ['hospital', 'hospital.html'], ['live', 'live.html'], ['shop', 'shop.html'],
-  ['panchangam', null, [['Naal Kaati · Today', 'panchangam.html'], ['Subha Horai', 'panchangam.html#horai'], ['Gowri Panchangam', 'panchangam.html#gowri'], ['Tharabalam', 'panchangam.html#thara'], ['Subha Muhurtham', 'panchangam.html#muhurtham'], ['Monthly Calendar', 'calendar.html'], ['Dhyana Maalai · Meditation', 'dhyana.html'], ['Nakshatra Remedy Finder', 'remedies.html'], ['Mantras & Slokas', 'mantras.html'], ['Articles', 'articles.html']]],
+  ['services', null, null, 'mega'],
+  ['hospital', 'hospital.html'], ['live', 'live.html'],
   ['about', null, [['About the Temple', 'about.html'], ['Temples', 'temples.html'], ['Membership', 'membership.html'], ['Donate', 'donate.html'], ['Reviews', 'reviews.html'], ['FAQ', 'faq.html'], ['Contact', 'contact.html']]]
 ];
+// Services mega menu: main menus, each with its sub-list  [title, tamil, icon, main link, [[label, link], ...]]
+const SERVICES_MENU = [
+  ['Poojas & Seva', 'பூஜை & சேவை', 'diya', 'poojas.html', [['Special Darshan · சிறப்பு தரிசனம்', 'darshan.html'], ['Aarti · ஆர்த்தி', 'poojas.html?cat=aarti'], ['Pooja & Homam · பூஜை', 'poojas.html?cat=pooja'], ['Virtual Seva · மெய்நிகர் சேவை', 'poojas.html?cat=virtual'], ['Pooja Subscriptions', 'subscriptions.html'], ['Gift a Pooja', 'pooja.html?id=kubera-lakshmi&gift=1'], ['Prasadam Order', 'prasadam.html'], ['Festivals & Events', 'events.html'], ['Track Pooja', 'track.html']]],
+  ['Viralli Herbal Hospital', 'மூலிகை மருத்துவமனை', 'leaf', 'hospital.html', [['Viralli Herbal Pharma', 'hospital.html'], ['Viralli Siddha treatments', 'hospital.html#siddha'], ['Moola Valarchi · children', 'hospital.html#siddha'], ['Physiotherapy', 'hospital.html#physio'], ['Book an appointment', 'hospital.html#appointment']]],
+  ['Creations', 'படைப்புகள்', 'cart', 'shop.html', [['Siddha & Herbal Products', 'shop.html#siddha'], ['Spiritual & Temple Items', 'shop.html#spiritual'], ['Yagam Prasadam & Dakshinai', 'poojas.html?cat=pooja'], ['My Cart', 'cart.html']]],
+  ['Panchangam', 'பஞ்சாங்கம்', 'sun', 'panchangam.html', [['Naal Kaati · Today', 'panchangam.html'], ['Subha Horai', 'panchangam.html#horai'], ['Gowri Panchangam', 'panchangam.html#gowri'], ['Tharabalam', 'panchangam.html#thara'], ['Subha Muhurtham', 'panchangam.html#muhurtham'], ['Monthly Calendar', 'calendar.html'], ['Dhyana Maalai · Meditation', 'dhyana.html'], ['Nakshatra Remedy Finder', 'remedies.html'], ['Mantras & Slokas', 'mantras.html'], ['Articles', 'articles.html']]]
+];
+const megaMenu = () => `<div class="grid grid-cols-4 gap-2">${SERVICES_MENU.map(([title, ta, icon, href, items]) => `<div class="p-3">
+  <a href="${href}" class="flex items-center gap-2.5 pb-3 mb-2 border-b border-sandal group/h"><span class="w-9 h-9 rounded-xl ${icon === 'leaf' ? 'bg-emerald-50 text-emerald-700' : 'bg-temple-50 text-temple-700'} grid place-items-center">${ic(icon, 'w-5 h-5')}</span>
+    <span class="leading-tight"><b class="block text-[15px] text-temple-900 group-hover/h:text-temple-600">${title}</b><span class="font-tamil text-[11px] text-gold-700">${ta}</span></span></a>
+  ${items.map(([l, h]) => `<a href="${h}" class="block px-2 py-1.5 rounded-lg text-[13.5px] text-stone-700 hover:bg-temple-50 hover:text-temple-700">${l}</a>`).join('')}</div>`).join('')}</div>`;
 function renderHeader() {
   const here = location.pathname.split('/').pop() || 'index.html', u = user();
-  const navLink = ([k, href, sub]) => sub
+  const navLink = ([k, href, sub, mega]) => mega
+    ? `<div class="group"><button class="px-2.5 py-2 font-semibold hover:text-temple-600 flex items-center gap-1 whitespace-nowrap">${t(k)} <svg class="w-3 h-3 opacity-60 group-hover:rotate-180 transition" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.6"/></svg></button>
+       <div class="absolute left-4 right-4 top-[52px] pt-5 hidden group-hover:block z-50"><div class="bg-ivory rounded-3xl shadow-soft border border-sandal p-4">${megaMenu()}</div></div></div>`
+    : sub
     ? `<div class="relative group"><button class="px-2.5 py-2 font-semibold hover:text-temple-600 flex items-center gap-1 whitespace-nowrap">${t(k)} <svg class="w-3 h-3 opacity-60" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.6"/></svg></button>
        <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block z-50"><div class="bg-ivory rounded-2xl shadow-soft border border-sandal p-2 w-72">${sub.map(s => `<a href="${s[1]}" class="block px-4 py-2.5 rounded-xl text-sm hover:bg-temple-50 hover:text-temple-700">${s[0]}</a>`).join('')}</div></div></div>`
     : k === 'hospital' ? `<a href="${href}" class="mx-1 px-3 py-1.5 rounded-full whitespace-nowrap font-semibold bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100 ${here === href ? 'ring-2 ring-emerald-500' : ''}">🌿 ${t(k)}</a>`
@@ -221,13 +234,13 @@ function renderHeader() {
     </div>
   </div>
   <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-sandal">
-    <div class="max-w-7xl mx-auto px-4 h-[72px] flex items-center gap-4">
-      <a href="index.html" class="flex items-center gap-3 shrink-0">${imgTag(IMG.logo, 'h-12 w-12', 'logo')}
-        <span class="leading-none"><b class="block font-display text-[1.45rem] font-semibold text-temple-800">${esc(L(SITE, 'short', 'short_ta'))}</b><span class="text-[9.5px] tracking-[.32em] text-gold-700 font-bold">SIDDHAR PEEDAM</span></span></a>
+    <div class="relative max-w-7xl mx-auto px-4 h-[72px] flex items-center gap-4">
+      <a href="index.html" class="flex items-center gap-2 sm:gap-3 min-w-0 xl:shrink-0">${imgTag(IMG.logo, 'h-10 w-10 sm:h-12 sm:w-12 shrink-0', 'logo')}
+        <span class="leading-none min-w-0"><b class="block font-display text-[1.05rem] leading-tight sm:text-[1.45rem] sm:leading-none font-semibold text-temple-800">${esc(L(SITE, 'short', 'short_ta'))}</b><span class="text-[8.5px] sm:text-[9.5px] tracking-[.28em] sm:tracking-[.32em] text-gold-700 font-bold">SIDDHAR PEEDAM</span></span></a>
       <nav class="hidden xl:flex items-center text-[14px] text-stone-800 mx-auto">${NAV.map(navLink).join('')}</nav>
-      <div class="flex items-center gap-0.5 ml-auto xl:ml-0 text-temple-800">
+      <div class="flex items-center gap-0.5 ml-auto xl:ml-0 text-temple-800 shrink-0">
         <a href="track.html" class="hidden 2xl:grid w-10 h-10 place-items-center rounded-full hover:bg-temple-50" title="${t('track')}">${ic('pin')}</a>
-        <a href="account.html#wishlist" class="relative w-10 h-10 grid place-items-center rounded-full hover:bg-temple-50" aria-label="Wishlist">${ic('heart')}<span data-badge="wish" class="absolute top-0.5 right-0.5 hidden min-w-[18px] h-[18px] px-1 rounded-full bg-temple-600 text-white text-[10px] place-items-center"></span></a>
+        <a href="account.html#wishlist" class="relative w-10 h-10 hidden sm:grid place-items-center rounded-full hover:bg-temple-50" aria-label="Wishlist">${ic('heart')}<span data-badge="wish" class="absolute top-0.5 right-0.5 hidden min-w-[18px] h-[18px] px-1 rounded-full bg-temple-600 text-white text-[10px] place-items-center"></span></a>
         <a href="cart.html" class="relative w-10 h-10 grid place-items-center rounded-full hover:bg-temple-50" aria-label="Cart">${ic('cart')}<span data-badge="cart" class="absolute top-0.5 right-0.5 hidden min-w-[18px] h-[18px] px-1 rounded-full bg-temple-600 text-white text-[10px] place-items-center"></span></a>
         <a href="${u ? 'account.html' : 'login.html'}" class="hidden sm:grid w-10 h-10 place-items-center rounded-full hover:bg-temple-50" title="${u ? t('account') : t('login')}">${ic('user')}</a>
         <a href="poojas.html" class="hidden sm:inline-flex btn btn-gold text-sm !py-2.5 ml-2 whitespace-nowrap">${ic('diya', 'w-4 h-4')} ${t('book')}</a>
@@ -239,7 +252,7 @@ function renderHeader() {
     <div class="absolute inset-0 bg-night-950/60" data-close></div>
     <aside class="absolute right-0 top-0 h-full w-80 max-w-[86%] bg-ivory overflow-y-auto p-6">
       <div class="flex items-center justify-between mb-6"><span class="font-display text-2xl text-temple-800">Menu</span><button class="w-9 h-9 rounded-full bg-sandal grid place-items-center" data-close aria-label="Close">${ic('x', 'w-4 h-4')}</button></div>
-      ${NAV.map(([k, h, sub]) => sub ? `<details class="border-b border-sandal py-2"><summary class="font-semibold py-1.5 cursor-pointer">${t(k)}</summary>${sub.map(s => `<a href="${s[1]}" class="block pl-3 py-1.5 text-sm text-stone-700">${s[0]}</a>`).join('')}</details>` : `<a href="${h}" class="block border-b border-sandal py-3 font-semibold">${t(k)}</a>`).join('')}
+      ${NAV.map(([k, h, sub, mega]) => mega ? `<details class="border-b border-sandal py-2" open><summary class="font-semibold py-1.5 cursor-pointer">${t(k)}</summary>${SERVICES_MENU.map(([title, ta, icon, href, items]) => `<details class="ml-2 border-l-2 border-gold-200 pl-3 my-1"><summary class="py-1.5 cursor-pointer text-[15px] font-semibold text-temple-800 flex items-center gap-2">${ic(icon, 'w-4 h-4')} ${title}</summary>${items.map(([l, x]) => `<a href="${x}" class="block pl-6 py-1.5 text-sm text-stone-700">${l}</a>`).join('')}</details>`).join('')}</details>` : sub ? `<details class="border-b border-sandal py-2"><summary class="font-semibold py-1.5 cursor-pointer">${t(k)}</summary>${sub.map(s => `<a href="${s[1]}" class="block pl-3 py-1.5 text-sm text-stone-700">${s[0]}</a>`).join('')}</details>` : `<a href="${h}" class="block border-b border-sandal py-3 font-semibold">${t(k)}</a>`).join('')}
       <a href="track.html" class="flex items-center gap-2 border-b border-sandal py-3 font-semibold">${ic('pin', 'w-4 h-4')} ${t('track')}</a>
       <a href="${u ? 'account.html' : 'login.html'}" class="flex items-center gap-2 border-b border-sandal py-3 font-semibold">${ic('user', 'w-4 h-4')} ${u ? t('account') : t('login')}</a>
       <a href="poojas.html" class="btn btn-gold w-full mt-6">${t('book')}</a>
