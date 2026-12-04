@@ -5,7 +5,7 @@
 <title>Panchangam, Horai & Gowri – Sri Navapasana Raja Murugan</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#5e1712">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@500;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script><script src="assets/tw.js"></script><link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script><script src="assets/tw.js"></script><link rel="stylesheet" href="assets/style.css">
 <script src="assets/data.js"></script><script src="assets/app.js"></script><script src="assets/astro.js"></script>
 </head>
 <body class="font-sans">
@@ -14,7 +14,7 @@
   <section class="max-w-6xl mx-auto px-4 py-10">
     <div class="flex flex-wrap items-center justify-between gap-4">
       <div id="tabs" class="flex gap-2 overflow-x-auto no-scrollbar"></div>
-      <div class="flex items-center gap-2"><button id="prev" class="btn btn-outline !px-3 !py-2" aria-label="Previous day">◀</button><input type="date" id="d" class="field max-w-[11rem] text-center font-semibold" aria-label="Date"><button id="next" class="btn btn-outline !px-3 !py-2" aria-label="Next day">▶</button></div>
+      <div class="flex items-center gap-2"><button id="prev" class="btn btn-outline !px-3 !py-2" aria-label="Previous day"><iconify-icon icon=lucide:chevron-left></iconify-icon></button><input type="date" id="d" class="field max-w-[11rem] text-center font-semibold" aria-label="Date"><button id="next" class="btn btn-outline !px-3 !py-2" aria-label="Next day"><iconify-icon icon=lucide:chevron-right></iconify-icon></button></div>
     </div>
     <div id="out" class="mt-8"></div>
     <p class="text-xs text-gray-500 text-center mt-8">Times are for Chennai from a 6:00 AM sunrise and are approximate. Gowri table, holidays and Muhurtham dates are samples – confirm with the temple almanac.</p>
@@ -36,7 +36,7 @@ const V = {
     const tag = (c, label, txt) => `<div class="rounded-2xl border p-4 ${c}"><p class="text-xs font-bold uppercase tracking-wider opacity-70">${label}</p><b class="block mt-1">${txt}</b></div>`;
     return `<div class="kolam-bg text-white rounded-3xl p-6 md:p-8 text-center"><p class="text-gold-200">${p.day_ta} · ${cur.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
       <h2 class="font-display text-4xl md:text-5xl mt-2">${p.thithi_ta} · ${p.thithi}</h2><p class="mt-2">${p.paksha} Paksha · Nakshatra: <b>${p.nakshatra_ta} (${p.nakshatra})</b></p>
-      ${sp ? `<div class="mt-5 inline-flex flex-wrap items-center gap-3 bg-gold-400 text-temple-900 rounded-2xl px-5 py-3"><b>✨ Today is ${sp.type} · ${sp.ta}</b><a href="pooja.html?id=${sp.pooja}&date=${sp.date}" class="btn bg-temple-800 text-white !py-1.5 text-sm">Book a pooja for this day</a></div>` : ''}</div>
+      ${sp ? `<div class="mt-5 inline-flex flex-wrap items-center gap-3 bg-gold-400 text-temple-900 rounded-2xl px-5 py-3"><b><iconify-icon icon=lucide:sparkles></iconify-icon> Today is ${sp.type} · ${sp.ta}</b><a href="pooja.html?id=${sp.pooja}&date=${sp.date}" class="btn bg-temple-800 text-white !py-1.5 text-sm">Book a pooja for this day</a></div>` : ''}</div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
       ${tag(nk.fasting.length ? 'bg-orange-50 border-orange-200 text-orange-900' : 'bg-white border-sandal text-gray-500', 'Viradha Naatkal · விரத நாள்', nk.fasting.length ? nk.fasting.map(f => `${f.ta} <span class="font-normal text-sm">(${f.en} – ${f.note})</span>`).join('<br>') : 'No fasting today')}
       ${tag(nk.holiday ? 'bg-blue-50 border-blue-200 text-blue-900' : 'bg-white border-sandal text-gray-500', 'Vidumurai · விடுமுறை', nk.holiday || 'Working day')}
@@ -44,12 +44,12 @@ const V = {
       ${tag(nk.muhurtham ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-white border-sandal text-gray-500', 'Subha Muhurtham · முகூர்த்தம்', nk.muhurtham ? `${nk.muhurtham.time}<br><span class="font-normal text-sm">${nk.muhurtham.use}</span>` : 'No muhurtham')}
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
-      ${box('Sunrise', 'சூரிய உதயம்', '🌅 ' + p.sunrise)}${box('Sunset', 'சூரிய அஸ்தமனம்', '🌇 ' + p.sunset)}${box('Nalla Neram', 'நல்ல நேரம்', '✨ ' + p.nalla, 'bg-green-50')}
-      ${box('Rahu Kalam', 'ராகு காலம்', '⛔ ' + p.rahu, 'bg-red-50')}${box('Yamagandam', 'எமகண்டம்', '⛔ ' + p.yama, 'bg-red-50')}${box('Kuligai', 'குளிகை', '⚠ ' + p.guli, 'bg-orange-50')}
+      ${box('Sunrise', 'சூரிய உதயம்', '<iconify-icon icon=lucide:sunrise></iconify-icon> ' + p.sunrise)}${box('Sunset', 'சூரிய அஸ்தமனம்', '<iconify-icon icon=lucide:sunset></iconify-icon> ' + p.sunset)}${box('Nalla Neram', 'நல்ல நேரம்', '<iconify-icon icon=lucide:sparkles></iconify-icon> ' + p.nalla, 'bg-green-50')}
+      ${box('Rahu Kalam', 'ராகு காலம்', '<iconify-icon icon=lucide:ban></iconify-icon> ' + p.rahu, 'bg-red-50')}${box('Yamagandam', 'எமகண்டம்', '<iconify-icon icon=lucide:ban></iconify-icon> ' + p.yama, 'bg-red-50')}${box('Kuligai', 'குளிகை', '<iconify-icon icon=lucide:triangle-alert></iconify-icon> ' + p.guli, 'bg-orange-50')}
     </div>
     <div class="grid md:grid-cols-2 gap-4 mt-6">
-      <a href="#horai" class="card p-5 hover:shadow-soft"><b class="text-temple-900">🕰 Today's good Horai</b><p class="text-sm text-gray-600 mt-1">${horai(cur).filter(h => h.q === 'good' && h.start < 18 * 60).slice(0, 4).map(h => `${h.lord} ${h.from}`).join(' · ')}</p></a>
-      <a href="calendar.html" class="card p-5 hover:shadow-soft"><b class="text-temple-900">📅 Monthly calendar</b><p class="text-sm text-gray-600 mt-1">Fasting days, holidays, Panchami and special-day poojas for the whole month.</p></a>
+      <a href="#horai" class="card p-5 hover:shadow-soft"><b class="text-temple-900"><iconify-icon icon=lucide:clock></iconify-icon> Today's good Horai</b><p class="text-sm text-gray-600 mt-1">${horai(cur).filter(h => h.q === 'good' && h.start < 18 * 60).slice(0, 4).map(h => `${h.lord} ${h.from}`).join(' · ')}</p></a>
+      <a href="calendar.html" class="card p-5 hover:shadow-soft"><b class="text-temple-900"><iconify-icon icon=lucide:calendar></iconify-icon> Monthly calendar</b><p class="text-sm text-gray-600 mt-1">Fasting days, holidays, Panchami and special-day poojas for the whole month.</p></a>
     </div>`;
   },
   horai() {
@@ -62,7 +62,7 @@ const V = {
   gowri() {
     const G = gowri(cur), col = (title, list) => `<div><h3 class="font-display text-2xl text-temple-900 mb-3">${title}</h3><div class="space-y-2">${list.map(s => `<div class="flex items-center justify-between rounded-xl border px-4 py-3 ${Q_CLASS[s.q]}"><span class="font-semibold text-sm">${s.from} – ${s.to}</span><span><b>${s.name}</b> <span class="font-tamil">· ${s.ta}</span></span></div>`).join('')}</div></div>`;
     return `<div class="flex flex-wrap items-end justify-between gap-4 mb-5"><div><h2 class="font-display text-3xl text-temple-900">Gowri Panchangam · கௌரி பஞ்சாங்கம்</h2><p class="text-sm text-gray-600">Amirtham, Uthi, Laabam, Dhanam and Sugam are good; Rogam, Soram and Visham are best avoided.</p></div>${legend}</div>
-    <div class="grid md:grid-cols-2 gap-8">${col('☀ Day · பகல்', G.day)}${col('🌙 Night · இரவு', G.night)}</div>`;
+    <div class="grid md:grid-cols-2 gap-8">${col('<iconify-icon icon=lucide:sun></iconify-icon> Day · பகல்', G.day)}${col('<iconify-icon icon=lucide:moon></iconify-icon> Night · இரவு', G.night)}</div>`;
   },
   thara() {
     const saved = store.get('myNak', ''), opts = NAKSHATRAS.map((n, i) => `<option value="${i}" ${String(saved) === String(i) ? 'selected' : ''}>${n} · ${NAKSHATRAS_EN[i]}</option>`).join('');

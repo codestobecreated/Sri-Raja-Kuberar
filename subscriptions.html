@@ -5,7 +5,7 @@
 <title>Pooja Subscriptions – Sri Navapasana Raja Murugan</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#5e1712">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@500;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script><script src="assets/tw.js"></script><link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script><script src="assets/tw.js"></script><link rel="stylesheet" href="assets/style.css">
 <script src="assets/data.js"></script><script src="assets/app.js"></script>
 </head>
 <body class="font-sans">
@@ -15,9 +15,9 @@
   <section class="max-w-7xl mx-auto px-4 py-12">
     <div id="plans" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5"></div>
     <div class="grid md:grid-cols-3 gap-6 mt-12 text-center">
-      <div class="card p-6"><div class="text-3xl">🔁</div><b class="block mt-2 text-temple-900">Automatic archana</b><p class="text-sm text-gray-600 mt-1">Performed on every special day without you booking again.</p></div>
-      <div class="card p-6"><div class="text-3xl">🔔</div><b class="block mt-2 text-temple-900">Reminder & live link</b><p class="text-sm text-gray-600 mt-1">WhatsApp reminder one day before with the live link.</p></div>
-      <div class="card p-6"><div class="text-3xl">⏸</div><b class="block mt-2 text-temple-900">Pause or cancel anytime</b><p class="text-sm text-gray-600 mt-1">Manage from My Account – no lock-in.</p></div>
+      <div class="card p-6"><div class="text-3xl"><iconify-icon icon=lucide:repeat></iconify-icon></div><b class="block mt-2 text-temple-900">Automatic archana</b><p class="text-sm text-gray-600 mt-1">Performed on every special day without you booking again.</p></div>
+      <div class="card p-6"><div class="text-3xl"><iconify-icon icon=lucide:bell></iconify-icon></div><b class="block mt-2 text-temple-900">Reminder & live link</b><p class="text-sm text-gray-600 mt-1">WhatsApp reminder one day before with the live link.</p></div>
+      <div class="card p-6"><div class="text-3xl"><iconify-icon icon=lucide:pause></iconify-icon></div><b class="block mt-2 text-temple-900">Pause or cancel anytime</b><p class="text-sm text-gray-600 mt-1">Manage from My Account – no lock-in.</p></div>
     </div>
   </section>
 </main>
@@ -38,7 +38,7 @@ $$('[data-p]').forEach(b => b.onclick = () => {
     <button class="btn btn-gold w-full mt-5">Start subscription</button></form>`);
   $('form', m).onsubmit = e => { e.preventDefault(); const f = new FormData(e.target);
     const subs = store.get('subs', []); subs.unshift({ id: genId('SB'), plan: p.name, price: p.price, name: f.get('n'), nak: f.get('k'), next: SPECIAL_DAYS[0].date, active: true }); store.set('subs', subs);
-    m.remove(); toast('🙏 Subscription active. Manage it in My Account.'); };
+    m.remove(); toast('<iconify-icon icon=mdi:hands-pray></iconify-icon> Subscription active. Manage it in My Account.'); };
 });
 </script>
 </body>

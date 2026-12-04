@@ -5,7 +5,7 @@
 <title>Donate – Sri Navapasana Raja Murugan</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#5e1712">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@500;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script><script src="assets/tw.js"></script><link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script><script src="assets/tw.js"></script><link rel="stylesheet" href="assets/style.css">
 <script src="assets/data.js"></script><script src="assets/app.js"></script>
 </head>
 <body class="font-sans">
@@ -13,7 +13,7 @@
 <main><div id="hero"></div>
   <section class="max-w-7xl mx-auto px-4 py-10 grid lg:grid-cols-5 gap-8">
     <div class="lg:col-span-3"><div id="causes" class="grid sm:grid-cols-2 gap-5"></div>
-      <div class="card p-6 mt-8 bg-gold-50 border-gold-200"><h2 class="font-display text-2xl text-temple-900">🎂 Annadhanam sponsorship by date</h2><p class="text-sm text-gray-700 mt-1">Sponsor annadhanam on a birthday, anniversary or remembrance day. We serve devotees in your family's name and send you photos of the seva on WhatsApp.</p>
+      <div class="card p-6 mt-8 bg-gold-50 border-gold-200"><h2 class="font-display text-2xl text-temple-900"><iconify-icon icon=lucide:cake></iconify-icon> Annadhanam sponsorship by date</h2><p class="text-sm text-gray-700 mt-1">Sponsor annadhanam on a birthday, anniversary or remembrance day. We serve devotees in your family's name and send you photos of the seva on WhatsApp.</p>
         <div class="grid sm:grid-cols-3 gap-3 mt-4"><div><label class="label">Date</label><input type="date" id="sp-date" class="field"></div><div><label class="label">Occasion</label><select id="sp-occ" class="field"><option>Birthday</option><option>Wedding anniversary</option><option>Remembrance (Thithi)</option><option>Other</option></select></div>
           <div><label class="label">Meals</label><select id="sp-meals" class="field"><option value="2500">50 devotees – ₹2,500</option><option value="5000">100 devotees – ₹5,000</option><option value="11000">Full day – ₹11,000</option></select></div></div>
         <button id="sp-btn" class="btn btn-green mt-4">Sponsor this date</button></div></div>
@@ -26,7 +26,7 @@
       <input id="pan" class="field" placeholder="PAN (optional, for 80G receipt)" maxlength="10">
       <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="monthly" class="accent-temple-600"> Make this a monthly donation</label>
       <label class="flex items-center gap-2 text-sm"><input type="checkbox" id="anon" class="accent-temple-600"> Keep my name anonymous</label>
-      <button class="btn btn-gold w-full">🙏 Donate securely</button>
+      <button class="btn btn-gold w-full"><iconify-icon icon=mdi:hands-pray></iconify-icon> Donate securely</button>
       <p class="text-[11px] text-gray-500 text-center">Receipt issued instantly. 80G benefit available if the trust is registered.</p>
     </form></aside>
   </section>
@@ -47,8 +47,8 @@ $('#n').value = user()?.name || ''; $('#m').value = user()?.mobile || '';
 function donate(cause, amount, extra = {}) {
   const d = { id: genId('DN'), cause, amount, name: $('#n').value || user()?.name || 'Devotee', contact: $('#anon').checked ? 'Anonymous' : ($('#n').value || user()?.name), mobile: $('#m').value || user()?.mobile, pan: $('#pan').value, monthly: $('#monthly').checked, method: 'upi', created: new Date().toISOString(), ...extra };
   const all = store.get('donations', []); all.unshift(d); store.set('donations', all);
-  modal(`<div class="p-8 text-center"><div class="text-6xl">🙏</div><h3 class="font-display text-2xl text-temple-900 mt-3">Thank you for your generosity</h3><p class="text-gray-600 mt-2">${rupee(amount)} towards ${esc(cause)}. May Sri Navapasana Raja Murugan bless your family.</p>
-    <a href="receipt.html?id=${d.id}&type=donation" target="_blank" class="btn btn-gold mt-5">🧾 Download receipt</a></div>`);
+  modal(`<div class="p-8 text-center"><div class="text-6xl"><iconify-icon icon=mdi:hands-pray></iconify-icon></div><h3 class="font-display text-2xl text-temple-900 mt-3">Thank you for your generosity</h3><p class="text-gray-600 mt-2">${rupee(amount)} towards ${esc(cause)}. May Sri Navapasana Raja Murugan bless your family.</p>
+    <a href="receipt.html?id=${d.id}&type=donation" target="_blank" class="btn btn-gold mt-5"><iconify-icon icon=lucide:receipt></iconify-icon> Download receipt</a></div>`);
 }
 $('#f').onsubmit = e => { e.preventDefault(); donate($('#cause').selectedOptions[0].text, +$('#amt').value); };
 $('#sp-btn').onclick = () => { if (!$('#sp-date').value) return toast('Please choose a date'); if (!$('#n').value || !$('#m').value) { toast('Enter your name and mobile in the donation form'); return $('#n').focus(); }

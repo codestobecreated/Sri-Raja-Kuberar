@@ -133,11 +133,11 @@ const SPECIAL_DAYS = [
 ];
 
 const SUB_PLANS = [
-  { id: 'pradosham', name: 'Pradosham Archana', ta: 'பிரதோஷ அர்ச்சனை', per: 'Twice a month', price: 251, icon: '🔱' },
-  { id: 'pournami', name: 'Pournami Archana', ta: 'பௌர்ணமி அர்ச்சனை', per: 'Monthly', price: 151, icon: '🌕' },
-  { id: 'sashti', name: 'Sashti Archana', ta: 'சஷ்டி அர்ச்சனை', per: 'Twice a month', price: 201, icon: '🦚' },
-  { id: 'amavasai', name: 'Amavasai Tharpanam', ta: 'அமாவாசை தர்ப்பணம்', per: 'Monthly', price: 301, icon: '🌑' },
-  { id: 'all', name: 'All Four – Complete', ta: 'நான்கும் சேர்த்து', per: 'Monthly', price: 699, icon: '🪔', best: true }
+  { id: 'pradosham', name: 'Pradosham Archana', ta: 'பிரதோஷ அர்ச்சனை', per: 'Twice a month', price: 251, icon: '<iconify-icon icon=game-icons:trident></iconify-icon>' },
+  { id: 'pournami', name: 'Pournami Archana', ta: 'பௌர்ணமி அர்ச்சனை', per: 'Monthly', price: 151, icon: '<iconify-icon icon=mdi:moon-full></iconify-icon>' },
+  { id: 'sashti', name: 'Sashti Archana', ta: 'சஷ்டி அர்ச்சனை', per: 'Twice a month', price: 201, icon: '<iconify-icon icon=lucide:feather></iconify-icon>' },
+  { id: 'amavasai', name: 'Amavasai Tharpanam', ta: 'அமாவாசை தர்ப்பணம்', per: 'Monthly', price: 301, icon: '<iconify-icon icon=mdi:moon-new></iconify-icon>' },
+  { id: 'all', name: 'All Four – Complete', ta: 'நான்கும் சேர்த்து', per: 'Monthly', price: 699, icon: '<iconify-icon icon=lucide:flame></iconify-icon>', best: true }
 ];
 
 // Siddha products by Viralli Herbals Pharma (same address as the temple) – from the Justdial owner photos.

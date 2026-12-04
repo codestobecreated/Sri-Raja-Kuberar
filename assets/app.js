@@ -30,7 +30,7 @@ const CART_IDS = () => new Set([...PRODUCTS.map(p => p.id), ...PRASADAM.map(p =>
 const WISH_IDS = () => new Set([...PRODUCTS.map(p => p.id), ...POOJAS.map(p => p.id)]);
 const cart = {
   all: () => { const ok = CART_IDS(), c = store.get('cart', []), v = c.filter(i => ok.has(i.id) && i.qty > 0); if (v.length !== c.length) store.set('cart', v); return v; },
-  add(id, qty = 1, type = 'product') { const c = cart.all(); const f = c.find(i => i.id === id); f ? f.qty += qty : c.push({ id, qty, type }); store.set('cart', c); renderBadges(); toast('Added to cart 🛒'); },
+  add(id, qty = 1, type = 'product') { const c = cart.all(); const f = c.find(i => i.id === id); f ? f.qty += qty : c.push({ id, qty, type }); store.set('cart', c); renderBadges(); toast('Added to cart <iconify-icon icon=lucide:shopping-cart></iconify-icon>'); },
   set(id, qty) { let c = cart.all().map(i => i.id === id ? { ...i, qty } : i).filter(i => i.qty > 0); store.set('cart', c); renderBadges(); },
   clear() { store.set('cart', []); renderBadges(); },
   count: () => cart.all().reduce((a, i) => a + i.qty, 0)
@@ -38,7 +38,7 @@ const cart = {
 const wish = {
   all: () => { const ok = WISH_IDS(), w = store.get('wish', []), v = [...new Set(w)].filter(id => ok.has(id)); if (v.length !== w.length) store.set('wish', v); return v; },
   has: id => wish.all().includes(id),
-  toggle(id) { let w = wish.all(); w = w.includes(id) ? w.filter(x => x !== id) : [...w, id]; store.set('wish', w); renderBadges(); toast(w.includes(id) ? 'Saved to wishlist ❤️ – we will remind you before the cutoff' : 'Removed from wishlist'); return w.includes(id); }
+  toggle(id) { let w = wish.all(); w = w.includes(id) ? w.filter(x => x !== id) : [...w, id]; store.set('wish', w); renderBadges(); toast(w.includes(id) ? 'Saved to wishlist <iconify-icon icon=mdi:heart class=text-red-600></iconify-icon> – we will remind you before the cutoff' : 'Removed from wishlist'); return w.includes(id); }
 };
 
 // ---------- Toast & modal ----------
@@ -165,7 +165,7 @@ function poojaCard(p) {
       ${p.live ? `<span class="chip absolute bottom-3 left-3 bg-red-600/95 text-white"><span class="w-1.5 h-1.5 rounded-full bg-white pulse-dot"></span>Live stream</span>` : ''}
       <span class="absolute bottom-3 right-3 chip bg-black/40 backdrop-blur text-white">${ic('star', 'w-3.5 h-3.5 text-gold-300')} ${p.rating}</span>
     </a>
-    <button onclick="this.innerHTML=wish.toggle('${p.id}')?'&#10084;':'&#9825;'" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-ivory/95 text-temple-700 shadow grid place-items-center text-lg" aria-label="Save to wishlist">${wish.has(p.id) ? '&#10084;' : '&#9825;'}</button>
+    <button onclick="this.innerHTML=wish.toggle('${p.id}')?'<iconify-icon icon=mdi:heart class=text-red-600></iconify-icon>':'<iconify-icon icon=lucide:heart></iconify-icon>'" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-ivory/95 text-temple-700 shadow grid place-items-center text-lg" aria-label="Save to wishlist">${wish.has(p.id) ? '<iconify-icon icon=mdi:heart class=text-red-600></iconify-icon>' : '<iconify-icon icon=lucide:heart></iconify-icon>'}</button>
     <div class="p-5 flex flex-col flex-1">
       <p class="text-[11px] tracking-[.18em] uppercase font-bold text-gold-700 flex items-center gap-1.5">${ic('temple', 'w-3.5 h-3.5')}${esc(L(tp))}</p>
       <h3 class="font-display text-[1.45rem] leading-tight font-semibold text-temple-900 mt-2 line-clamp-2">${esc(L(p))}</h3>
@@ -176,7 +176,7 @@ function poojaCard(p) {
       </div>
     </div></article>`;
 }
-function stars(n) { return '★★★★★'.slice(0, Math.round(n)) + '<span class="opacity-30">' + '★★★★★'.slice(Math.round(n)) + '</span>'; }
+function stars(n) { const r = Math.round(n); return `<span class="inline-flex gap-0.5 align-middle">${[...Array(5)].map((_, i) => `<iconify-icon icon=mdi:star${i < r ? '' : ' class=opacity-30'}></iconify-icon>`).join('')}</span>`; }
 function reviewCard(r) {
   return `<figure class="relative rounded-[1.6rem] bg-white border border-sandal p-6 h-full flex flex-col">
     <span class="absolute -top-4 left-6 font-display text-7xl leading-none text-gold-300">“</span>
@@ -222,7 +222,7 @@ function renderHeader() {
     : sub
     ? `<div class="relative group"><button class="px-2.5 py-2 font-semibold hover:text-temple-600 flex items-center gap-1 whitespace-nowrap">${t(k)} <svg class="w-3 h-3 opacity-60" viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" stroke="currentColor" fill="none" stroke-width="1.6"/></svg></button>
        <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block z-50"><div class="bg-ivory rounded-2xl shadow-soft border border-sandal p-2 w-72">${sub.map(s => `<a href="${s[1]}" class="block px-4 py-2.5 rounded-xl text-sm hover:bg-temple-50 hover:text-temple-700">${s[0]}</a>`).join('')}</div></div></div>`
-    : k === 'hospital' ? `<a href="${href}" class="mx-1 px-3 py-1.5 rounded-full whitespace-nowrap font-semibold bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100 ${here === href ? 'ring-2 ring-emerald-500' : ''}">🌿 ${t(k)}</a>`
+    : k === 'hospital' ? `<a href="${href}" class="mx-1 px-3 py-1.5 rounded-full whitespace-nowrap font-semibold bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100 ${here === href ? 'ring-2 ring-emerald-500' : ''}"><iconify-icon icon=lucide:leaf></iconify-icon> ${t(k)}</a>`
     : `<a href="${href}" class="relative px-2.5 py-2 whitespace-nowrap font-semibold hover:text-temple-600 ${here === href ? 'text-temple-700 after:absolute after:left-3 after:right-3 after:-bottom-0.5 after:h-0.5 after:bg-gold-400 after:rounded' : ''}">${t(k)}</a>`;
   const next = SPECIAL_DAYS.find(d => d.date >= new Date().toISOString().slice(0, 10));
   const tick = `<span class="text-gold-300 font-tamil">ஓம் சரவணபவ</span><span class="opacity-40">✦</span><span>${next ? `Next special day: <b class="text-gold-200">${next.type}</b> · ${fmtDate(next.date, { weekday: 'short', day: 'numeric', month: 'short' })}` : ''}</span><span class="opacity-40">✦</span><span>Video proof on WhatsApp for every pooja</span><span class="opacity-40">✦</span><span>Prasadam delivered across India & abroad</span><span class="opacity-40">✦</span>`;
@@ -295,7 +295,7 @@ function renderFooter() {
     <a href="https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent('Vanakkam, I would like to book a pooja')}" target="_blank" rel="noopener" class="w-14 h-14 rounded-full bg-[#25D366] text-white grid place-items-center shadow-lg hover:scale-105 transition" aria-label="WhatsApp">${WA_ICON}</a>
     <a href="tel:${SITE.phoneRaw}" class="w-14 h-14 rounded-full bg-temple-700 text-gold-200 grid place-items-center shadow-lg hover:scale-105 transition ring-2 ring-gold-400/40" aria-label="Call">${ic('phone', 'w-6 h-6')}</a>
   </div>`;
-  $('#nl-form').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('🙏 Subscribed! Watch your inbox for divine updates.'); };
+  $('#nl-form').onsubmit = e => { e.preventDefault(); e.target.reset(); toast('<iconify-icon icon=mdi:hands-pray></iconify-icon> Subscribed! Watch your inbox for divine updates.'); };
 }
 
 function renderBadges() {

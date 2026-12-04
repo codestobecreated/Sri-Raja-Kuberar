@@ -19,6 +19,7 @@ To release a new version: update this file, commit, then
   - Pooja booking: calendar shows only that pooja's dates with seats left (default 50 per date, set per pooja with `capacity`), booking closes at each date's cutoff, full dates can't be picked; time chosen from the pooja's timings (Special Darshan: daily, 30 per day, 4 times). Past times today are disabled.
 - Home page hospital section removed (client request); the Hospital page stays in Services.
 - Fix: wishlist and cart badges counted old, removed products; stale items are now dropped so badges match the pages.
+- No emojis anywhere: all ~280 emojis and symbol characters replaced with Iconify icons (Lucide, Material Design, Game-icons) loaded from the iconify-icon CDN.
 - Hospital sub-menu: General Medicine, Siddha Medicine, Physiotherapy, Brain Development (each opens its section; new General Medicine section; appointment departments match).
 - Sample content to confirm with the client: General Medicine list, Gowri table, holidays, Muhurtham dates, hospital timings and treatments, spiritual item prices.
 

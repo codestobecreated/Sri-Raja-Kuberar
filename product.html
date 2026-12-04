@@ -5,7 +5,7 @@
 <title>Product – Sri Navapasana Raja Murugan</title>
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#5e1712">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Serif+Tamil:wght@500;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script><script src="assets/tw.js"></script><link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.tailwindcss.com"></script><script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script><script src="assets/tw.js"></script><link rel="stylesheet" href="assets/style.css">
 <script src="assets/data.js"></script><script src="assets/app.js"></script>
 </head>
 <body class="font-sans">
@@ -24,9 +24,9 @@ $('#page').innerHTML = `<nav class="text-sm text-gray-500 mb-6"><a href="index.h
     <p class="mt-4 text-3xl font-extrabold text-temple-700">${rupee(p.price)} <s class="text-lg text-gray-400 font-medium">${rupee(p.mrp)}</s> <span class="chip bg-green-100 text-green-700 align-middle">${Math.round((1 - p.price / p.mrp) * 100)}% OFF</span></p>
     <p class="text-sm mt-1 ${p.stock ? 'text-green-700' : 'text-red-600'} font-semibold">${p.stock ? `In stock (${p.stock} left)` : 'Out of stock'}</p>
     <p class="mt-5 text-gray-700 leading-relaxed">${esc(p.desc)}</p>
-    <ul class="mt-4 text-sm space-y-1 text-gray-700"><li>🌿 Made by <a class="underline" target="_blank" rel="noopener" href="${BRAND.justdial}">${BRAND.name}</a>, Malayambakkam</li><li>⚕️ Consult a Siddha physician before use</li><li>🚚 Ships in 2–3 days with tracking</li><li>🌍 International shipping available</li></ul>
+    <ul class="mt-4 text-sm space-y-1 text-gray-700"><li><iconify-icon icon=lucide:leaf></iconify-icon> Made by <a class="underline" target="_blank" rel="noopener" href="${BRAND.justdial}">${BRAND.name}</a>, Malayambakkam</li><li><iconify-icon icon=lucide:stethoscope></iconify-icon> Consult a Siddha physician before use</li><li><iconify-icon icon=lucide:truck></iconify-icon> Ships in 2–3 days with tracking</li><li><iconify-icon icon=lucide:globe></iconify-icon> International shipping available</li></ul>
     <div class="flex items-center gap-3 mt-6"><div class="flex items-center border rounded-xl"><button class="w-10 h-11" id="minus">−</button><input id="qty" value="1" class="w-12 text-center font-bold" aria-label="Quantity"><button class="w-10 h-11" id="plus">+</button></div>
-      <button id="add" class="btn btn-gold flex-1" ${p.stock ? '' : 'disabled'}>🛒 Add to cart</button><button id="w" class="btn btn-outline">${wish.has(p.id) ? '❤️' : '🤍'}</button></div>
+      <button id="add" class="btn btn-gold flex-1" ${p.stock ? '' : 'disabled'}><iconify-icon icon=lucide:shopping-cart></iconify-icon> Add to cart</button><button id="w" class="btn btn-outline">${wish.has(p.id) ? '<iconify-icon icon=mdi:heart class=text-red-600></iconify-icon>' : '<iconify-icon icon=lucide:heart></iconify-icon>'}</button></div>
     <button id="buy" class="btn btn-green w-full mt-3" ${p.stock ? '' : 'disabled'}>Buy now</button>
   </div>
 </div>
@@ -37,7 +37,7 @@ const q = () => Math.max(1, +$('#qty').value || 1);
 $('#minus').onclick = () => $('#qty').value = Math.max(1, q() - 1); $('#plus').onclick = () => $('#qty').value = Math.min(p.stock, q() + 1);
 $('#add').onclick = () => cart.add(p.id, q());
 $('#buy').onclick = () => { cart.add(p.id, q()); location.href = 'cart.html'; };
-$('#w').onclick = e => e.currentTarget.textContent = wish.toggle(p.id) ? '❤️' : '🤍';
+$('#w').onclick = e => e.currentTarget.innerHTML = wish.toggle(p.id) ? '<iconify-icon icon=mdi:heart class=text-red-600></iconify-icon>' : '<iconify-icon icon=lucide:heart></iconify-icon>';
 </script>
 </body>
 </html>

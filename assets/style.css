@@ -44,3 +44,6 @@ input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 3px
 .eyebrow { font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; font-weight: 700; color: #b46c0c; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
 @media print { header, footer, .no-print, #float-actions { display: none !important; } body { background: #fff; } }
+
+/* Icons (Iconify web component) – sized to the text, aligned to the line */
+iconify-icon { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; flex-shrink: 0; }
