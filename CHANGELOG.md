@@ -4,6 +4,11 @@ Versions are git tags (`v1.0.0`, `v2.0.0`, …). See them on GitHub under **Tags
 To release a new version: update this file, commit, then
 `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git push --follow-tags`.
 
+## v3.0.1 – Deploy fix
+- Deploy workflow loads Node.js/PM2 from nvm and the login profile on the server (the first deploy failed with
+  "command not found"), and reports clearly when Node.js or PM2 is missing or the site does not answer.
+- GitHub Actions updated to `actions/checkout@v5` and `actions/setup-node@v5`.
+
 ## v3.0.0 – Next.js website connected to the Django backend
 - The site is now a **Next.js** (App Router) app. Every page looks and works as before; page markup and scripts
   live in `legacy/`, shared head/scripts in `app/layout.js`, assets in `public/assets/`.

@@ -24,9 +24,9 @@ jobs:
       BACKEND_URL: ${{ vars.BACKEND_URL || 'http://127.0.0.1:8000' }}
       RELEASE: ${{ github.ref_name }}-${{ github.run_number }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -66,11 +66,24 @@ jobs:
           $SSH "mkdir -p '$DEPLOY_PATH/releases/$RELEASE'"
           scp -i ~/.ssh/deploy_key -P "$SSH_PORT" release.tgz "$TARGET:$DEPLOY_PATH/releases/$RELEASE/release.tgz"
           $SSH bash -s <<REMOTE
+          # A plain SSH command doesn't load the login profile, so Node installed with nvm (or in
+          # /usr/local, ~/.local …) isn't on PATH. Load them first.
+          export PATH="\$HOME/.local/bin:\$HOME/.npm-global/bin:/usr/local/bin:\$PATH"
+          for f in /etc/profile "\$HOME/.profile" "\$HOME/.bash_profile"; do [ -f "\$f" ] && . "\$f" >/dev/null 2>&1; done
+          export NVM_DIR="\$HOME/.nvm"; [ -s "\$NVM_DIR/nvm.sh" ] && . "\$NVM_DIR/nvm.sh" >/dev/null 2>&1
           set -e
+          if ! command -v node >/dev/null; then
+            echo "::error::Node.js was not found on the server. Install Node.js 20+ there (for example: nvm install 22), then re-run this workflow."
+            exit 1
+          fi
+          echo "Server: \$(uname -sr) · Node \$(node -v)"
+          if ! command -v pm2 >/dev/null; then
+            echo "PM2 not found – installing it"
+            npm install -g pm2 || { echo "::error::Could not install PM2 on the server. Run 'sudo npm install -g pm2' there, then re-run this workflow."; exit 1; }
+          fi
           cd '$DEPLOY_PATH/releases/$RELEASE'
           tar -xzf release.tgz && rm release.tgz
           ln -sfn '$DEPLOY_PATH/releases/$RELEASE' '$DEPLOY_PATH/current'
-          command -v pm2 >/dev/null || npm install -g pm2
           cd '$DEPLOY_PATH/current'
           pm2 delete sri-raja-kuberar >/dev/null 2>&1 || true
           pm2 start ecosystem.config.js
@@ -83,4 +96,11 @@ jobs:
         env:
           TARGET: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
         run: |
-          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" "$TARGET" "sleep 3; curl -fsS -o /dev/null -w 'HTTP %{http_code}\n' http://127.0.0.1:$APP_PORT/"
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" "$TARGET" bash -s <<REMOTE
+          sleep 3
+          URL=http://127.0.0.1:$APP_PORT/
+          if command -v curl >/dev/null; then curl -fsS -o /dev/null -w "Site answers: HTTP %{http_code}\n" "\$URL" && exit 0
+          elif command -v wget >/dev/null; then wget -q -O /dev/null "\$URL" && echo "Site answers on \$URL" && exit 0; fi
+          echo "::error::The site does not answer on \$URL. Check 'pm2 logs sri-raja-kuberar' on the server."
+          exit 1
+          REMOTE
