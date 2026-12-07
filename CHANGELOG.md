@@ -4,6 +4,12 @@ Versions are git tags (`v1.0.0`, `v2.0.0`, …). See them on GitHub under **Tags
 To release a new version: update this file, commit, then
 `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git push --follow-tags`.
 
+## v3.0.2 – Deploy straight into the site folder
+- The site is deployed directly into `DEPLOY_PATH` instead of `releases/<version>` + `current`.
+- Only changed files are uploaded (compared by content); files removed from the site are deleted; other files
+  in the folder are not touched. PM2 restarts only when something changed.
+- The old `releases/` folder and `current` link are removed on the first deploy of this version.
+
 ## v3.0.1 – Deploy fix
 - Deploy workflow loads Node.js/PM2 from nvm and the login profile on the server (the first deploy failed with
   "command not found"), and reports clearly when Node.js or PM2 is missing or the site does not answer.

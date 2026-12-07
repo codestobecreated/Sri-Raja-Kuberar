@@ -1,6 +1,6 @@
 # Sri Navapasana Raja Murugan Temple – Website (Next.js)
 
-Frontend of the temple's online pooja booking site · version **3.0.0** (see `CHANGELOG.md`).
+Frontend of the temple's online pooja booking site · version **3.0.2** (see `CHANGELOG.md`).
 Backend (Django API): https://github.com/codestobecreated/backend-Sri-Raja-Kuberar
 
 Next.js (App Router) version of the static HTML + Tailwind + JS site. The UI, data and behaviour are unchanged:
@@ -57,9 +57,11 @@ Connect Razorpay/Stripe and a WhatsApp/SMS gateway before going live.
 `SSH_PRIVATE_KEY` and `DEPLOY_PATH`, and optional repository variables `SSH_PORT` (22), `APP_PORT` (3000)
 and `BACKEND_URL` (http://127.0.0.1:8000).
 
-On the server each release goes to `DEPLOY_PATH/releases/<tag>-<run>`, `DEPLOY_PATH/current` points to the
-live one, and PM2 runs it as `sri-raja-kuberar` on `APP_PORT`. The server needs Node.js 20+. Point nginx
-(or your domain) at `http://127.0.0.1:APP_PORT`.
+The site goes **straight into `DEPLOY_PATH`** (no release folders). Only files whose content changed are
+written, files the site no longer has are removed (tracked in `DEPLOY_PATH/.deploy-manifest`), and anything
+else in that folder is left alone. PM2 runs it as `sri-raja-kuberar` on `APP_PORT` and is restarted only when
+something changed. The server needs Node.js 20+ and rsync. Point nginx (or your domain) at
+`http://127.0.0.1:APP_PORT`.
 
 To release: update `CHANGELOG.md`, commit, then
 

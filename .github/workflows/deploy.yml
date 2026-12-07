@@ -1,9 +1,13 @@
 # Builds the Next.js site and deploys it to the server over SSH, where PM2 runs it.
 #
+# The site goes straight into DEPLOY_PATH (no release folders). Only files whose content changed are
+# written; files the site no longer has are removed; anything else in DEPLOY_PATH is left untouched.
+# PM2 is restarted only when something changed.
+#
 # Runs when a version tag (v*) is pushed, or by hand from the Actions tab.
 # Repository secrets: SSH_HOST, SSH_USER, SSH_PRIVATE_KEY, DEPLOY_PATH
 # Optional repository variables: SSH_PORT (22), APP_PORT (3000), BACKEND_URL (http://127.0.0.1:8000)
-# The server needs Node.js 20+; PM2 is installed on first deploy if it is missing.
+# The server needs Node.js 20+ and rsync; PM2 is installed on first deploy if it is missing.
 name: Deploy
 
 on:
@@ -22,7 +26,6 @@ jobs:
       SSH_PORT: ${{ vars.SSH_PORT || '22' }}
       APP_PORT: ${{ vars.APP_PORT || '3000' }}
       BACKEND_URL: ${{ vars.BACKEND_URL || 'http://127.0.0.1:8000' }}
-      RELEASE: ${{ github.ref_name }}-${{ github.run_number }}
     steps:
       - uses: actions/checkout@v5
 
@@ -48,7 +51,9 @@ jobs:
           module.exports = { apps: [{ name: 'sri-raja-kuberar', script: 'server.js', cwd: __dirname,
             env: { NODE_ENV: 'production', PORT: '${APP_PORT}', HOSTNAME: '0.0.0.0', BACKEND_URL: '${BACKEND_URL}' } }] };
           CFG
-          tar -czf release.tgz -C release .
+          # list of every file this deploy owns – used on the server to remove files the site no longer has
+          (cd release && find . \( -type f -o -type l \) | sed 's|^\./||' | sort > ../deploy-manifest)
+          mv deploy-manifest release/.deploy-manifest.new
 
       - name: Set up SSH
         run: |
@@ -57,21 +62,52 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -p "$SSH_PORT" -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Upload and start
+      - name: Upload changed files
         env:
           TARGET: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
         run: |
-          SSH="ssh -i ~/.ssh/deploy_key -p $SSH_PORT $TARGET"
-          $SSH "mkdir -p '$DEPLOY_PATH/releases/$RELEASE'"
-          scp -i ~/.ssh/deploy_key -P "$SSH_PORT" release.tgz "$TARGET:$DEPLOY_PATH/releases/$RELEASE/release.tgz"
-          $SSH bash -s <<REMOTE
+          SSH="ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT"
+          $SSH "$TARGET" "mkdir -p '$DEPLOY_PATH' && command -v rsync >/dev/null" || {
+            echo "::error::rsync was not found on the server. Install it there (for example: sudo apt install rsync), then re-run this workflow."; exit 1; }
+          # -c: compare file contents, so only files that really changed are written.
+          # No -t/-p/-o/-g: times, permissions and owners of files on the server are left as they are.
+          rsync -rlc --itemize-changes -e "$SSH" release/ "$TARGET:$DEPLOY_PATH/" | tee changes.txt
+          CHANGED=$(awk '/^[<>c][fL]/ && !/\.deploy-manifest\.new$/' changes.txt | wc -l)
+          echo "Files updated: $CHANGED"
+          echo "CHANGED=$CHANGED" >> "$GITHUB_ENV"
+
+      - name: Remove old files and restart
+        env:
+          TARGET: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" "$TARGET" bash -s <<REMOTE
           # A plain SSH command doesn't load the login profile, so Node installed with nvm (or in
           # /usr/local, ~/.local …) isn't on PATH. Load them first.
           export PATH="\$HOME/.local/bin:\$HOME/.npm-global/bin:/usr/local/bin:\$PATH"
           for f in /etc/profile "\$HOME/.profile" "\$HOME/.bash_profile"; do [ -f "\$f" ] && . "\$f" >/dev/null 2>&1; done
           export NVM_DIR="\$HOME/.nvm"; [ -s "\$NVM_DIR/nvm.sh" ] && . "\$NVM_DIR/nvm.sh" >/dev/null 2>&1
           set -e
+          cd '$DEPLOY_PATH'
+          CHANGED=$CHANGED
+
+          # files the previous deploy put here that the site no longer has
+          REMOVED=0
+          if [ -f .deploy-manifest ]; then
+            comm -23 .deploy-manifest .deploy-manifest.new > .deploy-removed || true
+            while IFS= read -r f; do
+              if [ -n "\$f" ]; then rm -f -- "\$f"; echo "removed \$f"; REMOVED=\$((REMOVED+1)); fi
+            done < .deploy-removed
+            rm -f .deploy-removed
+            # drop folders that became empty (only inside the site's own folders)
+            for d in .next public legacy node_modules; do [ -d "\$d" ] && find "\$d" -mindepth 1 -type d -empty -delete; done
+          fi
+          mv .deploy-manifest.new .deploy-manifest
+
+          # the release-folder layout used by v3.0.0/v3.0.1 is no longer used
+          if [ -L current ]; then rm -f current; rm -rf releases; echo "removed old releases/ and current"; CHANGED=1; fi
+
           if ! command -v node >/dev/null; then
             echo "::error::Node.js was not found on the server. Install Node.js 20+ there (for example: nvm install 22), then re-run this workflow."
             exit 1
@@ -81,15 +117,14 @@ jobs:
             echo "PM2 not found – installing it"
             npm install -g pm2 || { echo "::error::Could not install PM2 on the server. Run 'sudo npm install -g pm2' there, then re-run this workflow."; exit 1; }
           fi
-          cd '$DEPLOY_PATH/releases/$RELEASE'
-          tar -xzf release.tgz && rm release.tgz
-          ln -sfn '$DEPLOY_PATH/releases/$RELEASE' '$DEPLOY_PATH/current'
-          cd '$DEPLOY_PATH/current'
-          pm2 delete sri-raja-kuberar >/dev/null 2>&1 || true
-          pm2 start ecosystem.config.js
-          pm2 save
-          # keep the last 5 releases
-          ls -1dt '$DEPLOY_PATH'/releases/* | tail -n +6 | xargs -r rm -rf
+
+          if [ "\$CHANGED" -gt 0 ] || [ "\$REMOVED" -gt 0 ] || ! pm2 describe sri-raja-kuberar >/dev/null 2>&1; then
+            pm2 delete sri-raja-kuberar >/dev/null 2>&1 || true
+            pm2 start ecosystem.config.js
+            pm2 save
+          else
+            echo "Nothing changed – the site keeps running as it is."
+          fi
           REMOTE
 
       - name: Check the site answers
