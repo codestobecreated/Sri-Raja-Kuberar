@@ -1,0 +1,86 @@
+# Builds the Next.js site and deploys it to the server over SSH, where PM2 runs it.
+#
+# Runs when a version tag (v*) is pushed, or by hand from the Actions tab.
+# Repository secrets: SSH_HOST, SSH_USER, SSH_PRIVATE_KEY, DEPLOY_PATH
+# Optional repository variables: SSH_PORT (22), APP_PORT (3000), BACKEND_URL (http://127.0.0.1:8000)
+# The server needs Node.js 20+; PM2 is installed on first deploy if it is missing.
+name: Deploy
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+      APP_PORT: ${{ vars.APP_PORT || '3000' }}
+      BACKEND_URL: ${{ vars.BACKEND_URL || 'http://127.0.0.1:8000' }}
+      RELEASE: ${{ github.ref_name }}-${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Package the standalone server
+        run: |
+          mkdir -p release
+          cp -r .next/standalone/. release/
+          mkdir -p release/.next
+          cp -r .next/static release/.next/static
+          cp -r public release/public
+          cp -r legacy release/legacy
+          cat > release/ecosystem.config.js <<CFG
+          module.exports = { apps: [{ name: 'sri-raja-kuberar', script: 'server.js', cwd: __dirname,
+            env: { NODE_ENV: 'production', PORT: '${APP_PORT}', HOSTNAME: '0.0.0.0', BACKEND_URL: '${BACKEND_URL}' } }] };
+          CFG
+          tar -czf release.tgz -C release .
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Upload and start
+        env:
+          TARGET: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          SSH="ssh -i ~/.ssh/deploy_key -p $SSH_PORT $TARGET"
+          $SSH "mkdir -p '$DEPLOY_PATH/releases/$RELEASE'"
+          scp -i ~/.ssh/deploy_key -P "$SSH_PORT" release.tgz "$TARGET:$DEPLOY_PATH/releases/$RELEASE/release.tgz"
+          $SSH bash -s <<REMOTE
+          set -e
+          cd '$DEPLOY_PATH/releases/$RELEASE'
+          tar -xzf release.tgz && rm release.tgz
+          ln -sfn '$DEPLOY_PATH/releases/$RELEASE' '$DEPLOY_PATH/current'
+          command -v pm2 >/dev/null || npm install -g pm2
+          cd '$DEPLOY_PATH/current'
+          pm2 delete sri-raja-kuberar >/dev/null 2>&1 || true
+          pm2 start ecosystem.config.js
+          pm2 save
+          # keep the last 5 releases
+          ls -1dt '$DEPLOY_PATH'/releases/* | tail -n +6 | xargs -r rm -rf
+          REMOTE
+
+      - name: Check the site answers
+        env:
+          TARGET: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" "$TARGET" "sleep 3; curl -fsS -o /dev/null -w 'HTTP %{http_code}\n' http://127.0.0.1:$APP_PORT/"

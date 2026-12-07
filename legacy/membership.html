@@ -1,0 +1,15 @@
+
+<div id="site-header"></div>
+<main><div id="hero"></div><section class="max-w-6xl mx-auto px-4 py-12"><div id="plans" class="grid md:grid-cols-3 gap-6 items-stretch"></div>
+  <p class="text-center text-sm text-gray-600 mt-8">Honorary Trusteeship of Sri Navapasana Raja Murugan Temple (Siddhar Peedam) is a privilege granted to the immensely blessed.</p></section></main>
+<div id="site-footer"></div>
+<script>
+$('#hero').innerHTML = pageHero(t('membership'), 'Become a member of the peedam family and receive blessings all year round.', [[t('membership')]]);
+$('#plans').innerHTML = MEMBERSHIP.map(m => `<div class="card p-7 flex flex-col ${m.best ? 'ring-2 ring-gold-400 md:-translate-y-3 relative' : ''}">${m.best ? '<span class="chip bg-gold-400 text-temple-900 absolute -top-3 left-1/2 -translate-x-1/2">Most popular</span>' : ''}
+  <h2 class="font-display text-2xl text-temple-900">${m.name}</h2><p class="text-4xl font-extrabold text-temple-700 mt-3">${rupee(m.price)}<span class="text-sm text-gray-500 font-medium"> / ${m.per}</span></p>
+  <ul class="mt-5 space-y-2 text-sm text-gray-700 flex-1">${m.perks.map(p => `<li><iconify-icon icon=lucide:circle-check></iconify-icon> ${p}</li>`).join('')}</ul>
+  <button data-m="${m.id}" class="btn ${m.best ? 'btn-gold' : 'btn-outline'} w-full mt-6">Become a ${m.name}</button></div>`).join('');
+$$('[data-m]').forEach(b => b.onclick = () => { const m = MEMBERSHIP.find(x => x.id === b.dataset.m);
+  if (!user() || user().guest) return location.href = '/login?next=/membership';
+  const u = user(); u.membership = { plan: m.name, since: new Date().toISOString().slice(0, 10) }; store.set('user', u); toast(`<iconify-icon icon=mdi:hands-pray></iconify-icon> Welcome, ${esc(m.name)} member!`); });
+</script>

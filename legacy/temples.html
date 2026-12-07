@@ -1,0 +1,12 @@
+
+<div id="site-header"></div>
+<main><div id="hero"></div><section class="max-w-7xl mx-auto px-4 py-12"><div id="list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div></section></main>
+<div id="site-footer"></div>
+<script>
+$('#hero').innerHTML = pageHero(t('temples'), 'Our peedam and partner temples where poojas are performed in your name.', [[t('temples')]]);
+$('#list').innerHTML = TEMPLES.map(tp => `<a href="/temple?id=${tp.id}" class="card overflow-hidden group hover:shadow-soft transition">
+  <div class="aspect-[16/10] overflow-hidden">${imgTag(tp.img, 'w-full h-full object-cover group-hover:scale-105 transition duration-500', tp.name)}</div>
+  <div class="p-5"><span class="chip bg-gold-100 text-gold-700"><iconify-icon icon=lucide:map-pin></iconify-icon> ${esc(tp.city)} · ${esc(tp.deity)}</span><h2 class="font-display text-2xl text-temple-900 mt-2">${esc(L(tp))}</h2>
+  <p class="text-sm text-gray-600 mt-2 line-clamp-3">${esc(tp.history)}</p>
+  <div class="flex justify-between items-center mt-4"><span class="text-sm text-temple-700 font-semibold">${POOJAS.filter(p => p.temple === tp.id).length} poojas available</span><span class="chip bg-temple-50 text-temple-700"><iconify-icon icon=lucide:scroll-text></iconify-icon> Authorised</span></div></div></a>`).join('');
+</script>

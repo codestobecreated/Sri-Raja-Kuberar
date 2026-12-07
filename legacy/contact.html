@@ -1,0 +1,21 @@
+
+<div id="site-header"></div>
+<main><div id="hero"></div>
+  <section class="max-w-7xl mx-auto px-4 py-12 grid lg:grid-cols-2 gap-8">
+    <div class="space-y-4" id="info"></div>
+    <form id="f" class="card p-6 space-y-3"><h2 class="font-display text-2xl text-temple-900">Send an enquiry</h2>
+      <div class="grid sm:grid-cols-2 gap-3"><input class="field" placeholder="Name" required><input class="field" placeholder="Mobile" required inputmode="tel"></div>
+      <input class="field" type="email" placeholder="Email"><select class="field"><option>Pooja booking</option><option>Prasadam delivery</option><option>Donation / 80G</option><option>Membership</option><option>Other</option></select>
+      <textarea class="field" rows="5" placeholder="Your message" required></textarea><button class="btn btn-gold w-full">Send enquiry</button></form>
+  </section>
+  <section class="max-w-7xl mx-auto px-4 pb-12"><iframe class="w-full h-80 rounded-3xl border-0" loading="lazy" title="Map" src="https://maps.google.com/maps?q=13.0368352,80.0909403&z=16&output=embed"></iframe></section>
+</main>
+<div id="site-footer"></div>
+<script>
+$('#hero').innerHTML = pageHero(t('contact'), 'We are here to help – call, WhatsApp or write to us.', [[t('contact')]]);
+const c = (i, k, v, href) => `<a href="${href}" target="_blank" rel="noopener" class="card p-5 flex gap-4 items-center hover:shadow-soft"><span class="w-12 h-12 rounded-2xl bg-gold-100 grid place-items-center text-2xl">${i}</span><div><p class="text-xs text-gray-500">${k}</p><b class="text-temple-900">${v}</b></div></a>`;
+$('#info').innerHTML = c('<iconify-icon icon=lucide:phone></iconify-icon>', 'Call us any time', SITE.phone, 'tel:' + SITE.phoneRaw) + c('<iconify-icon icon=lucide:message-circle></iconify-icon>', 'WhatsApp', SITE.phone, 'https://wa.me/' + SITE.phoneRaw) + c('<iconify-icon icon=lucide:mail></iconify-icon>', 'Email us', SITE.email, 'mailto:' + SITE.email) + c('<iconify-icon icon=lucide:map-pin></iconify-icon>', 'Visit', SITE.address, SITE.mapUrl)
+  + `<div class="card p-5 text-sm"><b class="text-temple-900">Office hours</b><p class="text-gray-600 mt-1">Monday – Sunday · 6:00 AM – 9:00 PM IST</p></div>`;
+$('#f').onsubmit = e => { e.preventDefault(); const [n, m, em, sub, msg] = e.target.querySelectorAll('input, select, textarea');
+  window.rkApi?.contact({ name: n.value, mobile: m.value, email: em.value, subject: sub.value, message: msg.value }); e.target.reset(); toast('<iconify-icon icon=mdi:hands-pray></iconify-icon> Thank you! We will reply within 24 hours.'); };
+</script>

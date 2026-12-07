@@ -1,4 +1,6 @@
 node_modules/
-.claude/settings.local.json
+.next/
+out/
+.claude/
 .DS_Store
 Thumbs.db

@@ -1,38 +1,69 @@
-# Sri Navapasana Raja Murugan Temple – Pooja Booking Platform (HTML + Tailwind + JS)
+# Sri Navapasana Raja Murugan Temple – Website (Next.js)
 
-Temple: Sri Navapasana Raja Murugan Temple (Siddhar Peedam), 24-25A Murugan Kovil Street, North Poonamallee, Chennai 600123 – [Google Maps](https://maps.app.goo.gl/RwVYhB1NcP7RzCFEA)
+Frontend of the temple's online pooja booking site · version **3.0.0** (see `CHANGELOG.md`).
+Backend (Django API): https://github.com/codestobecreated/backend-Sri-Raja-Kuberar
 
-Run locally: `node serve.js` → http://localhost:5173  (Admin: http://localhost:5173/admin.html)
+Next.js (App Router) version of the static HTML + Tailwind + JS site. The UI, data and behaviour are unchanged:
+every page renders the same markup and runs the same scripts as the original HTML site.
 
-Demo OTP is **1234** everywhere. Demo booking ID for tracking: **RKDEMO**.
-All data lives in `assets/data.js` (poojas, temples, products, etc.) and the browser's localStorage. Connect a real backend/API, Razorpay/Stripe, WhatsApp/SMS gateway before going live.
+## Run
 
-| Page | File |
+Start the Django backend first (see the backend repo's README), then:
+
+```bash
+npm install
+npm run dev      # http://localhost:5173  (development)
+npm run build    # production build (all pages prerendered as static)
+npm run start    # http://localhost:5173  (production)
+```
+
+Demo OTP is **1234** everywhere. Demo booking ID for tracking: **RKDEMO**. Admin: http://localhost:5173/admin
+
+## Structure
+
+| Path | What it is |
 |---|---|
-| Home | index.html |
-| All poojas (filters) | poojas.html |
-| Pooja detail + 5-step booking (package → sankalpam → contact/OTP → payment → confirmation), gift a pooja | pooja.html?id=… |
-| Track booking | track.html |
-| Receipt / sankalpam certificate / donation & order invoice (print to PDF) | receipt.html |
-| Temples list / detail (history, priests, authorization letter, 360° tour) | temples.html, temple.html |
-| Live darshan | live.html |
-| Special darshan slot booking + QR ticket | darshan.html |
-| Pooja subscriptions | subscriptions.html |
-| Festivals & events (seat limits) | events.html |
-| Prasadam order | prasadam.html |
-| Creations shop (Siddha & Herbal / Spiritual & Temple items) / product / cart & checkout | shop.html, product.html, cart.html |
-| Viralli Herbal Hospital – Pharma, Siddha, Physio, Moola Valarchi, appointments | hospital.html |
-| Donation + annadhanam sponsorship by date | donate.html |
-| Membership | membership.html |
-| Panchangam (Naal Kaati, Horai, Gowri, Tharabalam, Muhurtham) / monthly calendar / remedy finder / Dhyana Maalai | panchangam.html, calendar.html, remedies.html, dhyana.html |
-| Mantras & slokas / articles / article detail | mantras.html, articles.html, article.html |
-| Reviews, About, FAQ, Contact | reviews.html, about.html, faq.html, contact.html |
-| Login (OTP) / My Account (dashboard, bookings, family profiles, orders, subscriptions & donations, referral, addresses, wishlist) | login.html, account.html |
-| Terms / Privacy / Refund / Shipping | policy.html?p=terms\|privacy\|refund\|shipping |
-| 404 | 404.html |
-| Admin panel – all 22 sections | admin.html |
+| `app/layout.js` | Shared `<head>`: fonts, Tailwind CDN + theme (`tw.js`), Iconify, `style.css`, `data.js`, `app.js` |
+| `app/<page>/page.js` | One route per original page (`/poojas`, `/pooja?id=…`, `/temple?id=…` …), with its title/description |
+| `app/not-found.js` | The 404 page |
+| `legacy/<page>.html` | The original `<body>` markup + page script of each page – edit page content here |
+| `components/LegacyPage.js` | Renders a `legacy/*.html` body at build time |
+| `public/assets/` | `data.js` (all poojas, temples, products, images), `app.js` (header, footer, helpers), `tw.js` (theme colours), `style.css`, `astro.js`, `calendar.js`, `logo.svg` |
+| `public/assets/api.js` | Connects the site to the Django backend (see below) |
+| `public/manifest.json`, `public/sw.js` | PWA manifest and service worker |
 
-**Images are dummy placeholders** (free Unsplash photos + placehold.co for trustees, logo is `assets/logo.svg`). Swap them in the `IMG` block at the top of `assets/data.js` – every page reads from there.
-Theme ("Kumkum & Gold"): colours in `assets/tw.js`, fonts Cormorant Garamond + Manrope + Noto Serif Tamil.
+## URLs
 
-Things to fill in: `SITE.youtube` (live stream embed) in `assets/data.js`, sample video URLs per pooja (`video` field), the real authorization letter scan, and the policy text (review with the trust's legal advisor).
+Pages now use clean URLs: `poojas.html` → `/poojas`, `index.html` → `/`. Old `.html` links (bookmarks, shared links,
+QR codes) permanently redirect to the new URL, query string included (see `next.config.mjs`).
+
+## Backend connection
+
+`/api/*` is proxied to the Django backend (`BACKEND_URL`, default `http://127.0.0.1:8000`, see `next.config.mjs`).
+
+- Website content comes from the backend (`/api/catalog.js`); `public/assets/data.js` holds the defaults used if the backend is down.
+- Bookings, orders, donations, subscriptions, appointments, darshan tickets and event registrations are saved to the
+  backend as soon as a page saves them (`public/assets/api.js` hooks the existing `store` helper, so page code is unchanged).
+- OTP login is checked by the backend; profile, family profiles and addresses are stored there.
+- The `/admin` panel works on all devotees' records when a staff mobile signs in (default `9876543210`, OTP `1234`).
+
+If the backend is not running, the site still works with browser-only storage, as before.
+Connect Razorpay/Stripe and a WhatsApp/SMS gateway before going live.
+
+## Deploy
+
+`.github/workflows/deploy.yml` builds the site and deploys it over SSH whenever a version tag is pushed
+(or by hand: **Actions → Deploy → Run workflow**). It uses the repository secrets `SSH_HOST`, `SSH_USER`,
+`SSH_PRIVATE_KEY` and `DEPLOY_PATH`, and optional repository variables `SSH_PORT` (22), `APP_PORT` (3000)
+and `BACKEND_URL` (http://127.0.0.1:8000).
+
+On the server each release goes to `DEPLOY_PATH/releases/<tag>-<run>`, `DEPLOY_PATH/current` points to the
+live one, and PM2 runs it as `sri-raja-kuberar` on `APP_PORT`. The server needs Node.js 20+. Point nginx
+(or your domain) at `http://127.0.0.1:APP_PORT`.
+
+To release: update `CHANGELOG.md`, commit, then
+
+```bash
+git tag -a vX.Y.Z -m "vX.Y.Z"
+git push --follow-tags
+```

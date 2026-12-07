@@ -4,6 +4,18 @@ Versions are git tags (`v1.0.0`, `v2.0.0`, …). See them on GitHub under **Tags
 To release a new version: update this file, commit, then
 `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git push --follow-tags`.
 
+## v3.0.0 – Next.js website connected to the Django backend
+- The site is now a **Next.js** (App Router) app. Every page looks and works as before; page markup and scripts
+  live in `legacy/`, shared head/scripts in `app/layout.js`, assets in `public/assets/`.
+- **Clean URLs**: `/poojas`, `/pooja?id=…`, `/` … Old `.html` links redirect permanently (query string kept).
+- **Django backend** (https://github.com/codestobecreated/backend-Sri-Raja-Kuberar), reached through `/api`:
+  website content comes from its database; bookings, orders, donations, subscriptions, appointments,
+  darshan tickets and event registrations are saved there; OTP login, profile, family profiles and
+  addresses; the `/admin` panel works on all devotees' records for staff numbers; contact form and
+  newsletter are stored. Without the backend the site still works with browser storage.
+- Service worker no longer caches `/api` or Next.js files, and page requests no longer fail inside it.
+- Deploy workflow: version tags build the site and deploy it over SSH with PM2.
+
 ## v2.1.0 – Hospital, Creations shop, Panchangam additions (client notes 4–6)
 - **Viralli Herbal Hospital** page (hospital.html) with Viralli Herbal Pharma, Viralli Siddha and Physio; Siddha treatments, Moola Valarchi children's care, physiotherapy, appointment request. Listed in the Services menu.
 - **Creations** shop with two categories: Siddha & Herbal Products (incl. Mooligai Dhoopam) and Spiritual & Temple Items (Rudraksha malas, Navapashana items, Thiruneer).
