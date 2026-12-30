@@ -52,7 +52,7 @@ jobs:
             env: { NODE_ENV: 'production', PORT: '${APP_PORT}', HOSTNAME: '0.0.0.0', BACKEND_URL: '${BACKEND_URL}' } }] };
           CFG
           # list of every file this deploy owns – used on the server to remove files the site no longer has
-          (cd release && find . \( -type f -o -type l \) | sed 's|^\./||' | sort > ../deploy-manifest)
+          (cd release && find . \( -type f -o -type l \) | sed 's|^\./||' | LC_ALL=C sort > ../deploy-manifest)
           mv deploy-manifest release/.deploy-manifest.new
 
       - name: Set up SSH
@@ -95,7 +95,10 @@ jobs:
           # files the previous deploy put here that the site no longer has
           REMOVED=0
           if [ -f .deploy-manifest ]; then
-            comm -23 .deploy-manifest .deploy-manifest.new > .deploy-removed || true
+            # both lists in the same order: sorted differently (the server may use another locale), comm reports files that are still needed
+            LC_ALL=C sort .deploy-manifest > .deploy-old; LC_ALL=C sort .deploy-manifest.new > .deploy-new
+            LC_ALL=C comm -23 .deploy-old .deploy-new > .deploy-removed
+            rm -f .deploy-old .deploy-new
             while IFS= read -r f; do
               if [ -n "\$f" ]; then rm -f -- "\$f"; echo "removed \$f"; REMOVED=\$((REMOVED+1)); fi
             done < .deploy-removed
