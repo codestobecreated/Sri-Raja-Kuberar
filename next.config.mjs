@@ -3,7 +3,7 @@
 const BACKEND_URL = process.env.BACKEND_URL || 'http://127.0.0.1:8000';
 
 const nextConfig = {
-  // Self-contained server build (.next/standalone) – the deploy copies it to the server and runs `node server.js`.
+  // Self-contained server build (.next/standalone) â€“ the deploy copies it to the server and runs `node server.js`.
   output: 'standalone',
   async rewrites() {
     return [{ source: '/api/:path*', destination: `${BACKEND_URL}/api/:path*` }];

@@ -1,0 +1,9 @@
+// Interface texts in English and Tamil
+export const LANG = {
+  en: { home: 'Home', poojas: 'E-Poojas', services: 'Services', temples: 'Temples', live: 'Live Darshan', shop: 'Creations', hospital: 'Hospital', donate: 'Donate', membership: 'Membership', panchangam: 'Panchangam', about: 'About Us', contact: 'Contact', track: 'Track Pooja', book: 'Book a Pooja', login: 'Login', account: 'My Account',
+    tagline: 'Authentic Vedic poojas performed in your name & gothram', heroTitle: "Receive Lord Murugan's blessings, wherever you are", heroSub: 'Book poojas, homams and archanas at the peedam. Receive video proof on WhatsApp and prasadam at your doorstep.',
+    featured: 'Upcoming Poojas', viewAll: 'View all', bookNow: 'Book Now', specialDays: 'Upcoming Special Days', todayPanchang: "Today's Panchangam", why: 'Why devotees trust us', reviews: 'Devotee Reviews', newsletter: 'Subscribe to our newsletter', subscribe: 'Subscribe' },
+  ta: { home: 'முகப்பு', poojas: 'இ-பூஜைகள்', services: 'சேவைகள்', temples: 'கோயில்கள்', live: 'நேரலை தரிசனம்', shop: 'படைப்புகள்', hospital: 'மருத்துவமனை', donate: 'நன்கொடை', membership: 'உறுப்பினர்', panchangam: 'பஞ்சாங்கம்', about: 'எங்களைப் பற்றி', contact: 'தொடர்பு', track: 'பூஜை நிலை', book: 'பூஜை பதிவு', login: 'உள்நுழை', account: 'என் கணக்கு',
+    tagline: 'உங்கள் பெயர் மற்றும் கோத்திரத்தில் வேத பூஜைகள்', heroTitle: 'எங்கிருந்தாலும் முருகனின் அருளைப் பெறுங்கள்', heroSub: 'பீடத்தில் பூஜை, ஹோமம், அர்ச்சனைகளை பதிவு செய்யுங்கள். வீடியோ சான்று வாட்ஸ்அப்பிலும், பிரசாதம் வீட்டிற்கும் வரும்.',
+    featured: 'வரவிருக்கும் பூஜைகள்', viewAll: 'அனைத்தும்', bookNow: 'பதிவு செய்', specialDays: 'வரவிருக்கும் விசேஷ நாட்கள்', todayPanchang: 'இன்றைய பஞ்சாங்கம்', why: 'பக்தர்கள் நம்புவதற்கான காரணம்', reviews: 'பக்தர்களின் கருத்துகள்', newsletter: 'செய்தி மடலுக்கு பதிவு செய்யுங்கள்', subscribe: 'பதிவு' }
+};
