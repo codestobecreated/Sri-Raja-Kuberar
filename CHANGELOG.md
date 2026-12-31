@@ -4,6 +4,12 @@ Versions are git tags (`v1.0.0`, `v2.0.0`, …). See them on GitHub under **Tags
 To release a new version: update this file, commit, then
 `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git push --follow-tags`.
 
+## v4.3.0 – Donation receipts, complete policies
+- Donations and annadhanam sponsorship: PAN and address are required, and the receipt opens right after paying. It carries the trust's PAN and 80G
+  approval once they are entered under Admin → Settings → Trust details; before that it does not mention 80G.
+- Admin, Donations: the register can be downloaded with what the yearly statement (Form 113) needs, by financial year.
+- Policies: numbered sections, cancellation times for every service, who pays the courier for a return, grievance officer, consent and storage of details.
+
 ## v4.2.0 – Devotee reviews (needs backend 2.2.0)
 - Reviews page: new design in Tamil and English. Devotees can write a review for a paid pooja, darshan or order that is over, from the page itself,
   the tracking page or My Account; without login by request ID and mobile number.

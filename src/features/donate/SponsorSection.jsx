@@ -9,6 +9,7 @@ import { formatDate, newId, rupee } from '@/lib/format';
 import { useCatalog } from '@/providers/CatalogProvider';
 import { useLanguage } from '@/providers/LanguageProvider';
 import { sentText } from './sentText';
+import { TaxFields, taxDetails, taxError } from './TaxFields';
 
 // Saved in English
 const OCCASIONS = [['Birthday', 'பிறந்த நாள்'], ['Wedding anniversary', 'திருமண நாள்'], ['Remembrance (Thithi)', 'நினைவு நாள் (திதி)'], ['Other', 'மற்றவை']];
@@ -16,16 +17,16 @@ const MEALS = [[2500, ['50 devotees', '50 பேருக்கு']], [5000, ['
 
 /** Annadhanam on a day of the devotee's choice */
 export function SponsorSection() {
-  const { today } = useCatalog(), { tx, dayText } = useLanguage(), user = useUser(), { send, sending, dialog } = useRequest();
-  const [form, setForm] = useState({ date: '', occasion: OCCASIONS[0][0], amount: MEALS[0][0] }), [error, setError] = useState('');
+  const { today } = useCatalog(), { lang, tx, dayText } = useLanguage(), user = useUser(), { send, sending, dialog } = useRequest();
+  const [form, setForm] = useState({ date: '', occasion: OCCASIONS[0][0], amount: MEALS[0][0], email: '', pan: '', address: '' }), [error, setError] = useState('');
   const f = { ...form, name: form.name ?? user?.name ?? '', mobile: form.mobile ?? user?.mobile ?? '' };
   const change = (key, value) => { setForm({ ...form, [key]: value }); setError(''); }, set = key => e => change(key, e.target.value);
   async function submit(e) {
     e.preventDefault();
-    const problem = !f.date || f.date < today ? tx('Choose a date from today on.', 'இன்று அல்லது அதற்குப் பிந்தைய தேதியைத் தேர்ந்தெடுக்கவும்.') : contactError(f, tx);
+    const problem = !f.date || f.date < today ? tx('Choose a date from today on.', 'இன்று அல்லது அதற்குப் பிந்தைய தேதியைத் தேர்ந்தெடுக்கவும்.') : contactError(f, tx) || taxError(f, tx);
     setError(problem);
     if (problem) return;
-    await send('donations', { id: newId('DN'), cause: `Annadhanam sponsorship – ${f.occasion} on ${formatDate(f.date)}`, amount: f.amount, name: f.name, contact: f.name, mobile: f.mobile, sponsorDate: f.date }, sentText(tx, `${tx('Annadhanam', 'அன்னதானம்')}, ${dayText(f.date, { day: 'numeric', month: 'long', year: 'numeric' })}`));
+    await send('donations', { id: newId('DN'), cause: `Annadhanam sponsorship – ${f.occasion} on ${formatDate(f.date)}`, amount: f.amount, name: f.name, contact: f.name, mobile: f.mobile, ...taxDetails(f, lang), sponsorDate: f.date }, sentText(tx, `${tx('Annadhanam', 'அன்னதானம்')}, ${dayText(f.date, { day: 'numeric', month: 'long', year: 'numeric' })}`));
   }
   return (
     <section id="sponsor" className="bg-[#f8ecd6] scroll-mt-[4.5rem]">
@@ -41,6 +42,7 @@ export function SponsorSection() {
           </div>
           <Choices label={tx('Food for', 'உணவு')} className="grid-cols-3" value={f.amount} onChange={v => change('amount', v)} options={MEALS.map(([amount, label]) => [amount, rupee(amount), tx(...label)])} />
           <ContactFields f={f} set={set} />
+          <TaxFields f={f} set={set} />
           <div><FormError>{error}</FormError>
             <Button type="submit" disabled={sending} className="w-full mt-2 text-lg">{tx(`Sponsor for ${rupee(f.amount)}`, `${rupee(f.amount)} அன்னதானம் அளிக்க`)}</Button>
             <PaymentNote className="mt-3 text-sm text-stone-600 text-center">{tx('You do not pay here. The temple office shares the payment details on WhatsApp.', 'இங்கு பணம் செலுத்த வேண்டாம். கோவில் அலுவலகம் கட்டண விவரத்தை WhatsApp-இல் அனுப்பும்.')}</PaymentNote></div>

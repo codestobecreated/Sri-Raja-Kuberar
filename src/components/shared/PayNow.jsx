@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Button, Icon } from '@/components/ui';
+import { AppLink, Button, Icon } from '@/components/ui';
 import { useOnline } from '@/hooks/useStore';
 import { rupee } from '@/lib/format';
 import { payOnline } from '@/lib/payment';
@@ -18,7 +18,7 @@ export function PayNow({ kind, record, children = null }) {
   const [busy, setBusy] = useState(false), [result, setResult] = useState({});
   const monthly = kind === 'subs', amount = record.amount ?? record.price, until = result.item?.paidUntil;
   if (monthly && !result.item && !subscriptionDue(record, today)) return children;
-  if (result.item || (record.paid && !monthly)) return <Box good><b className="flex items-center justify-center gap-2"><Icon name="lucide:circle-check" /> {tx('Payment received, thank you', 'கட்டணம் கிடைத்தது, நன்றி')}</b>{until && <span className="block">{tx(`Paid until ${dayText(until, FULL_DATE)}.`, `${dayText(until, FULL_DATE)} வரை செலுத்தப்பட்டது.`)}</span>}{tx('The temple office will send you the details on WhatsApp.', 'கோவில் அலுவலகம் விவரங்களை WhatsApp-இல் அனுப்பும்.')}</Box>;
+  if (result.item || (record.paid && !monthly)) return <Box good><b className="flex items-center justify-center gap-2"><Icon name="lucide:circle-check" /> {tx('Payment received, thank you', 'கட்டணம் கிடைத்தது, நன்றி')}</b>{until && <span className="block">{tx(`Paid until ${dayText(until, FULL_DATE)}.`, `${dayText(until, FULL_DATE)} வரை செலுத்தப்பட்டது.`)}</span>}{kind === 'donations' ? <AppLink href={`/receipt?id=${record.id}&type=donation`} className="mt-1 inline-block text-base font-semibold underline underline-offset-4">{tx('Open your receipt', 'உங்கள் ரசீதைத் திறக்க')}</AppLink> : tx('The temple office will send you the details on WhatsApp.', 'கோவில் அலுவலகம் விவரங்களை WhatsApp-இல் அனுப்பும்.')}</Box>;
   if (result.pending) return <Box><b className="block">{tx('Your payment is being confirmed', 'உங்கள் கட்டணம் உறுதி செய்யப்படுகிறது')}</b>{tx(`Please do not pay again. If it is not shown as paid in a few minutes, call ${site.phone} with request ID ${record.id}.`, `மீண்டும் செலுத்த வேண்டாம். சில நிமிடங்களில் உறுதியாகவில்லை என்றால் ${site.phone} எண்ணை அழைத்து கோரிக்கை எண் ${record.id} சொல்லுங்கள்.`)}</Box>;
   if (!pay || !PAYABLE.includes(kind) || !(amount > 0) || record.cancelled) return children;
   async function start() {

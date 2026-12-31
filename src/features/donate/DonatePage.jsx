@@ -8,6 +8,7 @@ import { newId, rupee } from '@/lib/format';
 import { useCatalog } from '@/providers/CatalogProvider';
 import { useLanguage } from '@/providers/LanguageProvider';
 import { SponsorSection } from './SponsorSection';
+import { TaxFields, taxDetails, taxError } from './TaxFields';
 import { sentText } from './sentText';
 
 const AMOUNTS = [501, 1001, 2501, 5001];
@@ -29,24 +30,23 @@ function CauseOption({ cause, checked, onChoose }) {
 }
 
 export function DonatePage({ cause = '', amount = '' }) {
-  const { donations } = useCatalog(), { t, tx, name } = useLanguage(), user = useUser(), { send, sending, dialog } = useRequest();
+  const { donations } = useCatalog(), { lang, t, tx, name } = useLanguage(), user = useUser(), { send, sending, dialog } = useRequest();
   const causes = [...donations, GENERAL];
-  const [form, setForm] = useState({ cause: causes.some(c => c.id === cause) ? cause : causes[0].id, amount: +amount > 0 ? String(+amount) : '', email: '', pan: '', monthly: false, anonymous: false }), [error, setError] = useState('');
+  const [form, setForm] = useState({ cause: causes.some(c => c.id === cause) ? cause : causes[0].id, amount: +amount > 0 ? String(+amount) : '', email: '', pan: '', address: '', monthly: false, anonymous: false }), [error, setError] = useState('');
   const f = { ...form, name: form.name ?? user?.name ?? '', mobile: form.mobile ?? user?.mobile ?? '' }; // filled in for a logged-in devotee
   const change = (key, value) => { setForm({ ...form, [key]: value }); setError(''); }, set = key => e => change(key, e.target.type === 'checkbox' ? e.target.checked : e.target.value);
   const chosen = causes.find(c => c.id === f.cause), total = Math.floor(+f.amount) || 0;
 
   function problem() {
     if (total < 11) return tx('Choose an amount, or enter ₹11 or more.', 'தொகையைத் தேர்ந்தெடுக்கவும், அல்லது ₹11-க்கு மேல் எழுதவும்.');
-    if (f.pan && !/^[A-Z]{5}\d{4}[A-Z]$/i.test(f.pan.trim())) return tx('Check the PAN: 10 characters, like ABCDE1234F.', 'PAN எண்ணைச் சரிபார்க்கவும்: ABCDE1234F போல 10 எழுத்துகள்.');
-    return contactError(f, tx);
+    return contactError(f, tx) || taxError(f, tx);
   }
   async function submit(e) {
     e.preventDefault();
     const found = problem();
     setError(found);
     if (found) return;
-    await send('donations', { id: newId('DN'), cause: chosen.name, amount: total, name: f.name, contact: f.anonymous ? 'Anonymous' : f.name, mobile: f.mobile, email: f.email, pan: f.pan.trim().toUpperCase(), monthly: f.monthly }, sentText(tx, name(chosen, 'name', 'ta')));
+    await send('donations', { id: newId('DN'), cause: chosen.name, amount: total, name: f.name, contact: f.anonymous ? 'Anonymous' : f.name, mobile: f.mobile, ...taxDetails(f, lang), monthly: f.monthly }, sentText(tx, name(chosen, 'name', 'ta')));
   }
   return (
     <>
@@ -61,10 +61,7 @@ export function DonatePage({ cause = '', amount = '' }) {
           <Choices label={tx('Amount', 'தொகை')} className="grid-cols-4" value={total} onChange={v => change('amount', String(v))} options={AMOUNTS.map(a => [a, rupee(a)])} />
           <Input label={tx('Other amount (₹)', 'வேறு தொகை (₹)')} type="number" inputMode="numeric" min="11" value={f.amount} onChange={set('amount')} />
           <ContactFields f={f} set={set} />
-          <div className="grid sm:grid-cols-2 gap-3">
-            <Input label={tx('Email (optional)', 'மின்னஞ்சல் (விரும்பினால்)')} type="email" autoComplete="email" value={f.email} onChange={set('email')} />
-            <Input label={tx('PAN for receipt (optional)', 'ரசீதுக்கு PAN (விரும்பினால்)')} maxLength={10} className="uppercase" value={f.pan} onChange={set('pan')} />
-          </div>
+          <TaxFields f={f} set={set} />
           <div className="grid gap-2.5">
             <Checkbox className="!text-base" checked={f.monthly} onChange={set('monthly')}>{tx('I would like to give this every month', 'ஒவ்வொரு மாதமும் அளிக்க விரும்புகிறேன்')}</Checkbox>
             <Checkbox className="!text-base" checked={f.anonymous} onChange={set('anonymous')}>{tx('Do not show my name to others', 'என் பெயரை மற்றவர்களுக்குக் காட்ட வேண்டாம்')}</Checkbox>
