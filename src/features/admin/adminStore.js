@@ -18,4 +18,5 @@ export function logAction(msg) {
 /** Changes one booking, order … of any devotee. */
 export const updateRecord = (key, id, patch) => saveData(key, readData(key, NONE).map(x => (x.id === id ? { ...x, ...patch } : x)));
 
-export const paidOnly = list => list.filter(x => x.paid && !x.cancelled);
+/** Paid and not cancelled, for lists and totals: what was refunded is taken off the amount */
+export const paidOnly = list => list.filter(x => x.paid && !x.cancelled).map(x => (x.refunded ? { ...x, amount: x.amount - x.refunded } : x));

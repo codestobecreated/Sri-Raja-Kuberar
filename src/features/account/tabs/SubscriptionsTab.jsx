@@ -1,4 +1,4 @@
-import { PayNow } from '@/components/shared';
+import { PayNow, RefundNote } from '@/components/shared';
 import { AppLink, Button } from '@/components/ui';
 import { MembershipCards, useMemberships } from '@/features/membership/YourMemberships';
 import { SubscriptionCard } from '@/features/subscriptions/SubscriptionCard';
@@ -15,7 +15,8 @@ function Donation({ donation: d }) {
   return (
     <li className="border-t border-sandal py-4 first:border-0">
       <div className="flex items-baseline justify-between gap-4"><b className="min-w-0 text-lg leading-snug text-temple-900">{cause ? name(cause, 'name', 'ta') : d.cause}</b><b className="text-lg text-temple-800">{rupee(d.amount)}</b></div>
-      <p className="text-stone-700">{dayText(new Date(d.created), DAY)}, {d.paid ? tx('received, thank you', 'கிடைத்தது, நன்றி') : d.cancelled ? tx('cancelled', 'ரத்து') : tx('not paid yet', 'இன்னும் செலுத்தவில்லை')}</p>
+      <p className="text-stone-700">{dayText(new Date(d.created), DAY)}, {d.cancelled ? tx('cancelled', 'ரத்து') : d.paid ? tx('received, thank you', 'கிடைத்தது, நன்றி') : tx('not paid yet', 'இன்னும் செலுத்தவில்லை')}</p>
+      <RefundNote record={d} className="text-stone-700" />
       {d.paid ? <AppLink href={`/receipt?id=${d.id}&type=donation`} className={`mt-1 inline-block ${LINK}`}>{tx('Receipt', 'ரசீது')}</AppLink> : !d.cancelled && <div className="max-w-md"><PayNow kind="donations" record={d} /></div>}
     </li>
   );

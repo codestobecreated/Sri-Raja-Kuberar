@@ -1,4 +1,4 @@
-import { PayNow, WhatsAppButton } from '@/components/shared';
+import { PayNow, RefundNote, WhatsAppButton } from '@/components/shared';
 import { AppLink, Button, Icon } from '@/components/ui';
 import { byId } from '@/lib/catalog';
 import { hasCertificate, trackingUrl } from '@/lib/stages';
@@ -32,7 +32,8 @@ export function RequestDetails({ kind, record: r, own }) {
   return (
     <div className="text-stone-800">
       <p>{tx('Request ID', 'கோரிக்கை எண்')} <b className="text-temple-900 tabular-nums">{r.id}</b></p>
-      {r.cancelled && <p className="mt-3">{tx('This request was cancelled. If that is not right, please ask us on WhatsApp.', 'இந்தக் கோரிக்கை ரத்து செய்யப்பட்டது. தவறு என்றால் WhatsApp-இல் கேளுங்கள்.')}</p>}
+      {r.cancelled && <p className="mt-3">{r.fullyRefunded ? tx('This request was cancelled.', 'இந்தக் கோரிக்கை ரத்து செய்யப்பட்டது.') : tx('This request was cancelled. If that is not right, please ask us on WhatsApp.', 'இந்தக் கோரிக்கை ரத்து செய்யப்பட்டது. தவறு என்றால் WhatsApp-இல் கேளுங்கள்.')}</p>}
+      <RefundNote record={r} />
       {waiting && <p className="mt-3">{free ? tx('The temple office confirms your seat on WhatsApp.', 'கோயில் அலுவலகம் உங்கள் இடத்தை WhatsApp-இல் உறுதி செய்யும்.') : own
         ? tx('It is confirmed after the payment is received.', 'கட்டணம் கிடைத்த பிறகு உறுதியாகும்.')
         : tx('It is confirmed after the payment is received. You can pay on the phone or computer you booked with, or ask us on WhatsApp.', 'கட்டணம் கிடைத்த பிறகு உறுதியாகும். பதிவு செய்த மொபைல் அல்லது கணினியில் செலுத்தலாம், அல்லது WhatsApp-இல் கேளுங்கள்.')}</p>}

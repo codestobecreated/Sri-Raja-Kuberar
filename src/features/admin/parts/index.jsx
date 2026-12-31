@@ -1,5 +1,6 @@
 'use client';
 import { Button, Icon, toast } from '@/components/ui';
+import { rupee } from '@/lib/format';
 import { DELIVERED, STAGES, VIDEO_SENT } from '@/lib/stages';
 import { paidUntilAfter } from '@/lib/plans';
 import { useCatalog } from '@/providers/CatalogProvider';
@@ -12,10 +13,13 @@ export const Small = ({ children }) => <span className="block text-xs text-gray-
 export const LinkButton = ({ className = 'text-temple-700', ...props }) => <button type="button" className={`font-semibold ${className}`} {...props} />;
 export const StageChip = ({ stage = 0 }) => <span className={`chip ${stage >= DELIVERED ? 'bg-green-100 text-green-700' : stage >= VIDEO_SENT ? 'bg-blue-100 text-blue-700' : 'bg-gold-100 text-gold-700'}`}>{STAGES[stage]}</span>;
 
+const REFUND = { pending: ['Refund started', 'bg-gold-100 text-gold-700'], processed: ['Refunded', 'bg-blue-100 text-blue-700'], failed: ['Refund FAILED', 'bg-red-50 text-red-700'] };
+const Refunds = ({ list = [] }) => list.map(x => <span key={x.id} title={x.id} className={`chip mt-1 ${REFUND[x.state][1]}`}>{REFUND[x.state][0]} {rupee(x.amount)}</span>);
+
 /** Requests come in unpaid. Staff mark them paid after the money is received, or cancel them to free the seat. */
 export function PaymentCell({ kind, record: r }) {
   const { today } = useCatalog();
-  if (r.paymentId) return <><span className="chip bg-green-100 text-green-700">Paid online</span><Small>{r.paymentId}</Small>{r.cancelled && <span className="chip bg-red-50 text-red-700">Cancelled – refund in Razorpay</span>}</>;
+  if (r.paymentId) return <><span className="chip bg-green-100 text-green-700">Paid online</span><Small>{r.paymentId}</Small><Refunds list={r.refunds} />{r.cancelled && !r.fullyRefunded && <span className="chip bg-red-50 text-red-700">Cancelled – refund in Razorpay</span>}</>;
   if (r.cancelled) return <span className="chip bg-gray-200">Cancelled</span>;
   function save(patch, text) {
     updateRecord(kind, r.id, patch);

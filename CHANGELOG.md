@@ -4,6 +4,9 @@ Versions are git tags (`v1.0.0`, `v2.0.0`, …). See them on GitHub under **Tags
 To release a new version: update this file, commit, then
 `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git push --follow-tags`.
 
+## v4.1.0 – Refunds (needs backend 2.1.0)
+- Refunds show in the admin panel, on the tracking page, in My Account and on the receipt; totals in the admin panel leave them out.
+
 ## v4.0.0 – New design in Tamil and English (needs backend 2.0.0)
 - Deploy: files the site still needs are no longer removed.
 - Login, sign-up and forgotten password open in a window over the page; afterwards the devotee is still on the same page. `/login` and `/signup` keep working.

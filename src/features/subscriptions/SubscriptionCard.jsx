@@ -1,4 +1,4 @@
-import { PayNow } from '@/components/shared';
+import { PayNow, RefundNote } from '@/components/shared';
 import { Button } from '@/components/ui';
 import { useRecords } from '@/hooks/useStore';
 import { rupee } from '@/lib/format';
@@ -25,7 +25,8 @@ export function SubscriptionCard({ sub: s }) {
     <div className="card p-5">
       <div className="flex items-start justify-between gap-3"><h3 className="text-lg font-bold leading-snug text-temple-900">{plan ? name(plan, 'name', 'ta') : s.plan}</h3><span className={`chip shrink-0 ${color}`}>{tx(en, ta)}</span></div>
       <p className="text-stone-700">{s.name}, {tx(`${rupee(s.price)} a month`, `மாதம் ${rupee(s.price)}`)}</p>
-      {s.paid && s.paidUntil && <p className="text-stone-700">{tx('Paid until', 'செலுத்தியது:')} <b>{dayText(s.paidUntil, { day: 'numeric', month: 'long', year: 'numeric' })}</b>{tx('', ' வரை')}</p>}
+      {s.paid && !s.cancelled && s.paidUntil && <p className="text-stone-700">{tx('Paid until', 'செலுத்தியது:')} <b>{dayText(s.paidUntil, { day: 'numeric', month: 'long', year: 'numeric' })}</b>{tx('', ' வரை')}</p>}
+      <RefundNote record={s} className="text-stone-700" />
       <PayNow kind="subs" record={s}>{subscriptionDue(s, today) && <p className="mt-3 text-[15px] text-stone-600">{tx('The temple office shares the payment details on WhatsApp.', 'கோவில் அலுவலகம் கட்டண விவரத்தை WhatsApp-இல் அனுப்பும்.')}</p>}</PayNow>
       {s.paid && !s.cancelled && <Button variant="outline" className="!py-2 mt-4 text-[15px]" onClick={toggle}>{s.active ? tx('Pause', 'நிறுத்தி வை') : tx('Resume', 'மீண்டும் தொடங்கு')}</Button>}
     </div>

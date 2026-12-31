@@ -5,6 +5,7 @@ export { FilterChips } from './FilterChips';
 export { HomeBackdrop, PageBackdrop, TurningMandala } from './HeroBackdrop';
 export { PageHero } from './PageHero';
 export { PaymentNote, PayNow } from './PayNow';
+export { RefundNote } from './RefundNote';
 export { PoojaCard } from './PoojaCard';
 export { REQUEST_NOTE, RequestSentModal } from './RequestSentModal';
 export { ReviewCard, Stars } from './ReviewCard';
