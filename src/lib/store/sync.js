@@ -168,6 +168,17 @@ export const allReviews = () => apiGet('admin/reviews').then(r => (r.data?.ok ? 
 /** Staff: patch is { state } or { reply } → the saved review, or null */
 export const changeReview = (id, patch) => apiPost('admin/reviews/change', { id, ...patch }).then(r => (r.data?.ok ? r.data.review : null));
 
+// ---------- admin panel: website content and enquiries ----------
+const staffGet = path => apiGet(path).then(r => (r.data?.ok ? r.data : null));
+/** Staff → { POOJAS, PRODUCTS } with the hidden ones, or null */
+export const staffCatalog = () => staffGet('admin/catalog');
+/** → { ok, item } or { ok: false, error } */
+export const changeStaffCatalog = (collection, id, patch) => apiPost('admin/catalog/change', { collection, id, patch }).then(r => r.data);
+/** Staff → { enquiries, newsletter }, or null */
+export const staffEnquiries = () => staffGet('admin/enquiries');
+/** → the saved enquiry, or null */
+export const changeEnquiry = (id, answered) => apiPost('admin/enquiries/change', { id, answered }).then(r => (r.data?.ok ? r.data.enquiry : null));
+
 // ---------- places taken, counted by the backend for all devotees ----------
 /** `what`: 'pooja|2026-12-30', 'day|slot' … → number (bookings, darshan), true/false (appointments), null when unknown */
 export function placesTaken(key, what) {

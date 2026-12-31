@@ -26,6 +26,7 @@ function specialDaysFrom(today, poojas) {
 }
 
 function scheduled(pooja, today, specialDays) {
+  if (pooja.stopped) return { ...pooja, closed: true }; // admin panel: "Stop booking"
   if (pooja.daily) return { ...pooja, date: today, cutoff: addDays(today, DAILY_BOOKING_DAYS), closed: false };
   if (pooja.date >= today && pooja.cutoff >= today) return { ...pooja, closed: false };
   const next = specialDays.find(d => d.pooja === pooja.id && d.date > today);

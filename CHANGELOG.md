@@ -4,6 +4,14 @@ Versions are git tags (`v1.0.0`, `v2.0.0`, …). See them on GitHub under **Tags
 To release a new version: update this file, commit, then
 `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git push --follow-tags`.
 
+## v4.4.0 – Admin panel that does what it shows
+- Poojas: staff change prices, the date and the last day to book, and stop or open booking. Products: price, MRP, stock, hide or show. Both are on the website
+  within a minute (needs backend 2.4.0).
+- New: Enquiries (messages from the Contact page, newsletter addresses) and Event registrations.
+- Payments & Reports: every payment received between two dates with its Razorpay ID, refunds taken off, as a CSV.
+- Coupons made in the admin panel now work in the booking form, and ended ones no longer do.
+- Taken out because they changed nothing: notification templates, roles, gateway settings, panchangam override, file uploads for temples.
+
 ## v4.3.0 – Donation receipts, complete policies
 - Donations and annadhanam sponsorship: PAN and address are required, and the receipt opens right after paying. It carries the trust's PAN and 80G
   approval once they are entered under Admin → Settings → Trust details; before that it does not mention 80G.

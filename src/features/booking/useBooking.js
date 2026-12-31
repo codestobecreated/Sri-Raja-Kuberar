@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { GOTHRAMS } from '@/data/astrology';
+import { DEFAULT_COUPONS } from '@/data/coupons';
 import { useMemberOffer, useRecords, useStored, useUser } from '@/hooks/useStore';
 import { byId } from '@/lib/catalog';
 import { isPin, isValidMobile, newId } from '@/lib/format';
@@ -13,14 +14,13 @@ import { useBookingDates } from './useBookingDates';
 
 export const PRASADAM_FEE = 99;
 export const STEPS = [['Package', 'பேக்கேஜ்'], ['Sankalpam', 'சங்கல்பம்'], ['Contact', 'தொடர்பு'], ['Review', 'சரிபார்ப்பு'], ['Send', 'அனுப்பு']];
-const COUPONS = { PRADOSHAM10: 0.1, FIRST15: 0.15 }; // the backend checks the code again (temple/rules.py)
 const REFERRAL_DISCOUNT = 0.1;
 const NEW_MEMBER = { name: '', nak: '', rasi: '', goth: GOTHRAMS[0] };
 
 /** Everything the devotee has entered in the booking form, and the rules of each step. */
 export function useBooking(pooja, { date: askedDate, gift = false }) {
   const { temples } = useCatalog(), user = useUser(), offer = useMemberOffer(), { tx } = useLanguage(), dates = useBookingDates(pooja);
-  const family = useRecords('family'), referralCode = useStored('refCode');
+  const family = useRecords('family'), referralCode = useStored('refCode'), coupons = useStored('adm_coupons') || DEFAULT_COUPONS;
   const [step, setStep] = useState(1), [sending, setSending] = useState(false), [booking, setBooking] = useState(null);
   const [form, setForm] = useState({
     pkgId: pooja.pkgs[0].id, date: null, time: null, gift, giftTo: { name: '', phone: '', msg: '' }, members: [], saveFamily: false,
@@ -45,7 +45,8 @@ export function useBooking(pooja, { date: askedDate, gift = false }) {
 
   function applyCoupon(text) {
     const code = text.trim().toUpperCase();
-    const off = COUPONS[code] || (code && (code === referralCode || code.startsWith('RKREF')) ? REFERRAL_DISCOUNT : 0);
+    const coupon = coupons.find(c => c.code === code && c.on && c.until >= dates.today); // the backend checks the code again (temple/rules.py)
+    const off = coupon ? coupon.off / 100 : (code && (code === referralCode || code.startsWith('RKREF')) ? REFERRAL_DISCOUNT : 0);
     if (offer && off && offer.off / 100 >= off) return 'member'; // the member's discount is not smaller: it stays
     update({ coupon: off ? code : '', discount: off });
     return off ? 'coupon' : '';

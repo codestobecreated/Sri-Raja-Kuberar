@@ -17,7 +17,7 @@ export function useBookingDates(pooja) {
   // counted by the backend for all devotees; this browser's own bookings only when it can't be reached
   const seatsTaken = day => placesTaken('bookings', `${pooja.id}|${day}`) ?? own.filter(b => b.date === day).length;
   function dayInfo(day) {
-    const offered = pooja.daily ? day >= today && day <= pooja.cutoff : dates.includes(day);
+    const offered = pooja.stopped ? false : pooja.daily ? day >= today && day <= pooja.cutoff : dates.includes(day);
     if (!offered || today > cutoffOf(day) || times.every(t => timePassed(day, t))) return { status: 'closed' };
     const left = capacity - seatsTaken(day);
     return left > 0 ? { status: 'open', left, total: capacity } : { status: 'full', left: 0, total: capacity };

@@ -18,7 +18,7 @@ export function DashboardView() {
     <>
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
         <Kpi label="Today's bookings" value={bookings.filter(b => dayOfMoment(b.created) === today).length} icon="lucide:receipt" />
-        <Kpi label="Received (paid)" value={rupee(sumOf(paidOnly(bookings), 'amount') + sumOf(paidOnly(orders), 'amount'))} icon="lucide:wallet" />
+        <Kpi label="Received (poojas and shop)" value={rupee(sumOf(paidOnly(bookings), 'amount') + sumOf(paidOnly(orders), 'amount'))} icon="lucide:wallet" />
         <Kpi label="Pending videos" value={active.filter(b => (b.status || 0) < VIDEO_SENT).length} icon="lucide:video" className="bg-gold-50" />
         <Kpi label="Prasadam to dispatch" value={active.filter(b => b.prasadam && b.status === VIDEO_SENT).length} icon="lucide:package" className="bg-gold-50" />
       </div>
