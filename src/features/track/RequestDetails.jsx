@@ -1,5 +1,6 @@
 import { PayNow, RefundNote, WhatsAppButton } from '@/components/shared';
 import { AppLink, Button, Icon } from '@/components/ui';
+import { useOwnReviews } from '@/hooks/useStore';
 import { byId } from '@/lib/catalog';
 import { hasCertificate, trackingUrl } from '@/lib/stages';
 import { useCatalog } from '@/providers/CatalogProvider';
@@ -26,6 +27,7 @@ function Steps({ steps }) {
 /** own: the record of this browser or account, with payment and receipt; else the few details the backend gives for an ID and mobile number */
 export function RequestDetails({ kind, record: r, own }) {
   const { site, events, poojas } = useCatalog(), { tx } = useLanguage(), { waiting, steps } = progressOf(kind, r), parcel = parcelOf(r), url = trackingUrl(r);
+  const toReview = useOwnReviews().open.some(x => x.id === r.id);
   const type = kind === 'orders' ? '&type=order' : '';
   const free = kind === 'eventRegs' && events.some(e => e.name === r.event && !e.price); // nothing to pay: the office confirms the seat
   const ask = <WhatsAppButton text={`Vanakkam, I have a question about my request ${r.id}.`} className="text-[15px] !py-2.5">{tx('Ask about this', 'இதைப் பற்றிக் கேட்க')}</WhatsAppButton>;
@@ -52,6 +54,7 @@ export function RequestDetails({ kind, record: r, own }) {
         {own && ['bookings', 'orders'].includes(kind) && <Button variant="outline" href={`/receipt?id=${r.id}${type}`} className="text-[15px] !py-2.5">{r.paid ? tx('Receipt', 'ரசீது') : tx('Request details', 'கோரிக்கை விவரம்')}</Button>}
         {own && kind === 'bookings' && hasCertificate(r) && <Button variant="outline" href={`/receipt?id=${r.id}&type=cert`} className="text-[15px] !py-2.5">{tx('Certificate', 'சான்றிதழ்')}</Button>}
         {own && kind === 'bookings' && !waiting && byId(poojas, r.pooja) && <Button variant="outline" href={byId(poojas, r.pooja).path} className="text-[15px] !py-2.5">{tx('Book again', 'மீண்டும் பதிவு செய்ய')}</Button>}
+        {own && toReview && <Button variant="outline" href={`/reviews?id=${r.id}#write`} className="text-[15px] !py-2.5">{tx('Write a review', 'கருத்து எழுத')}</Button>}
         {ask}
       </div>
       {videoSent(kind, r) && <p className="mt-4">{tx('Did the video not arrive?', 'வீடியோ வரவில்லையா?')} <AppLink href={`https://wa.me/${site.phoneRaw}?text=${encodeURIComponent(`Vanakkam, please send the video of ${r.id} again.`)}`} className={LINK}>{tx('Ask us to send it again', 'மீண்டும் அனுப்பச் சொல்லுங்கள்')}</AppLink></p>}

@@ -43,7 +43,7 @@ export function SignUpForm() {
         <FormError>{messageOf(error, tx)}</FormError>
         <Button type="submit" disabled={busy} className="w-full text-lg">{busy ? tx('Creating your account…', 'கணக்கு உருவாகிறது…') : tx('Sign up', 'கணக்கு தொடங்கு')}</Button>
       </form>
-      <p className="mt-4 text-[15px] text-stone-600">{tx('By signing up you agree to our ', 'கணக்கு தொடங்குவதன் மூலம் எங்கள் ')}<AppLink href="/policy?p=terms" target="_blank" className="underline underline-offset-4">{tx('terms', 'விதிமுறைகளையும்')}</AppLink>{tx(' and ', ' ')}<AppLink href="/policy?p=privacy" target="_blank" className="underline underline-offset-4">{tx('privacy policy', 'தனியுரிமைக் கொள்கையையும்')}</AppLink>{tx('.', ' ஏற்கிறீர்கள்.')}</p>
+      <p className="mt-4 text-[15px] text-stone-600">{tx('By signing up you agree to our ', 'கணக்கு தொடங்குவதன் மூலம் எங்கள் ')}<AppLink href="/terms" target="_blank" className="underline underline-offset-4">{tx('terms', 'விதிமுறைகளையும்')}</AppLink>{tx(' and ', ' ')}<AppLink href="/privacy-policy" target="_blank" className="underline underline-offset-4">{tx('privacy policy', 'தனியுரிமைக் கொள்கையையும்')}</AppLink>{tx('.', ' ஏற்கிறீர்கள்.')}</p>
       <p className="mt-6 text-center text-lg text-stone-800">{tx('Already have an account?', 'ஏற்கெனவே கணக்கு உள்ளதா?')} <button type="button" onClick={() => showLogin()} className={LINK}>{tx('Log in', 'உள்நுழை')}</button></p>
     </LoginFrame>
   );

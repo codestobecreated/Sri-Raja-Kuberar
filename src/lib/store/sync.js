@@ -144,6 +144,30 @@ export const online = () => server?.online || OFF;
 /** { plan, off } while this visitor's membership runs: percent off every pooja; else null */
 export const memberOffer = () => server?.member || null;
 
+// ---------- reviews ----------
+const NO_REVIEWS = { open: [], mine: [] };
+/** open: this visitor's finished bookings without a review; mine: what they have written, with its state */
+export const ownReviews = () => server?.reviews || NO_REVIEWS;
+/** A booking made elsewhere, by its ID and mobile number → { ok, item } or { error }; null when the backend can't be reached */
+export const findReviewable = (id, mobile) => apiPost('reviews/find', { id: id.trim(), mobile }).then(r => r.data);
+
+/** item: from ownReviews().open or findReviewable (then with its mobile number) */
+export async function writeReview(item, { name, city, rating, text }) {
+  const { data } = await apiPost('reviews/write', { id: item.id, mobile: item.mobile, name, city, rating, text });
+  if (data?.ok && server) {
+    const { open, mine } = ownReviews();
+    const { mobile, ...about } = item;
+    server = { ...server, reviews: { open: open.filter(x => x.id !== item.id), mine: [{ ...about, state: 'waiting', rating, text, reply: '' }, ...mine] } };
+    notify();
+  }
+  return data;
+}
+
+/** Staff → all reviews, or null */
+export const allReviews = () => apiGet('admin/reviews').then(r => (r.data?.ok ? r.data.reviews : null));
+/** Staff: patch is { state } or { reply } → the saved review, or null */
+export const changeReview = (id, patch) => apiPost('admin/reviews/change', { id, ...patch }).then(r => (r.data?.ok ? r.data.review : null));
+
 // ---------- places taken, counted by the backend for all devotees ----------
 /** `what`: 'pooja|2026-12-30', 'day|slot' … → number (bookings, darshan), true/false (appointments), null when unknown */
 export function placesTaken(key, what) {

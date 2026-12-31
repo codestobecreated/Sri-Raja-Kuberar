@@ -52,7 +52,7 @@ export const MAIN_NAV = [
   { key: 'about', links: ABOUT_LINKS },
 ];
 
-/** Links to show now: the reviews page is empty until the first review is added in the backend */
+/** Links to show now: the reviews page is left out until the first review is approved; before that devotees reach it from their finished booking */
 export const visibleLinks = (links, reviews) => links.filter(l => l.href !== '/reviews' || reviews.length > 0);
 
 export const FOOTER_COLUMNS = [
@@ -88,10 +88,10 @@ export const FOOTER_COLUMNS = [
       { label: 'About Us', href: '/about' },
       { label: 'FAQ', href: '/faq' },
       { label: 'Contact Us', href: '/contact' },
-      { label: 'Terms & Conditions', href: '/policy?p=terms' },
-      { label: 'Privacy Policy', href: '/policy?p=privacy' },
-      { label: 'Refund & Cancellation', href: '/policy?p=refund' },
-      { label: 'Shipping Policy', href: '/policy?p=shipping' },
+      { label: 'Terms & Conditions', href: '/terms' },
+      { label: 'Privacy Policy', href: '/privacy-policy' },
+      { label: 'Refund & Cancellation', href: '/refund-policy' },
+      { label: 'Shipping Policy', href: '/shipping-policy' },
     ],
   },
 ];

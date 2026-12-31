@@ -8,7 +8,7 @@ export { PaymentNote, PayNow } from './PayNow';
 export { RefundNote } from './RefundNote';
 export { PoojaCard } from './PoojaCard';
 export { REQUEST_NOTE, RequestSentModal } from './RequestSentModal';
-export { ReviewCard, Stars } from './ReviewCard';
+export { ReviewCard, ReviewText, Stars, useReviewSubject } from './ReviewCard';
 export { GothramSelect, NakshatraSelect, RasiSelect } from './SankalpamSelects';
 export { Choices, ContactFields, contactError } from './RequestFields';
 export { SectionHeading } from './SectionHeading';

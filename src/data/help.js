@@ -1,4 +1,4 @@
-// Real devotee reviews only: { name, city, rating, pooja, text }. The review sections stay hidden while this is empty.
+// Reviews come from the backend only: written by devotees after a paid request, approved by the office. Their sections stay hidden while there are none.
 export const REVIEWS = [];
 
 // topic: one of FAQ_TOPICS. link (optional): [address, English, Tamil]. Prices and times here are plain text:
@@ -57,7 +57,7 @@ export const FAQS = [
     q: "Can I cancel a booking?", q_ta: "பதிவை ரத்து செய்யலாமா?",
     a: "Yes, with a full refund until the booking closing date shown for that pooja. After that it cannot be cancelled, but it can be moved to another date once. Send us your request ID.",
     a_ta: "அந்தப் பூஜையின் பதிவு கடைசி நாள் வரை ரத்து செய்து முழுப் பணத்தையும் திரும்பப் பெறலாம். அதன் பிறகு ரத்து செய்ய முடியாது; ஆனால் ஒரு முறை வேறு தேதிக்கு மாற்றலாம். உங்கள் கோரிக்கை எண்ணை அனுப்புங்கள்.",
-    link: ["/policy?p=refund", "Refund policy", "பணம் திரும்பப்பெறும் கொள்கை"],
+    link: ["/refund-policy", "Refund policy", "பணம் திரும்பப்பெறும் கொள்கை"],
   },
   {
     id: "refund-time", topic: "payment",
@@ -83,7 +83,7 @@ export const FAQS = [
     q: "What is the delivery charge?", q_ta: "அனுப்பும் கட்டணம் எவ்வளவு?",
     a: "Prasadam with a pooja: ₹99 within India, and free with a yagam. Shop and prasadam orders: ₹79, free from ₹999.",
     a_ta: "பூஜையுடன் பிரசாதம்: இந்தியாவிற்குள் ₹99; யாகத்திற்கு இலவசம். கடை, பிரசாத ஆர்டர்கள்: ₹79; ₹999 முதல் இலவசம்.",
-    link: ["/policy?p=shipping", "Shipping policy", "அனுப்பும் கொள்கை"],
+    link: ["/shipping-policy", "Shipping policy", "அனுப்பும் கொள்கை"],
   },
   {
     id: "abroad-delivery", topic: "delivery",

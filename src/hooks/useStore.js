@@ -1,7 +1,7 @@
 'use client';
 import { useSyncExternalStore } from 'react';
 import { getVersion, subscribe } from '@/lib/store/local';
-import { appointmentsOn, connection, memberOffer, online, placesTaken, readData } from '@/lib/store/sync';
+import { appointmentsOn, connection, memberOffer, online, ownReviews, placesTaken, readData } from '@/lib/store/sync';
 
 const NONE = [];
 
@@ -33,5 +33,9 @@ export const useOnline = () => useSyncExternalStore(subscribe, online, () => OFF
 
 /** { plan, off }: the member's discount on poojas, or null */
 export const useMemberOffer = () => useSyncExternalStore(subscribe, memberOffer, () => null);
+
+const NO_REVIEWS = { open: [], mine: [] };
+/** { open, mine }: what this visitor can review, and has reviewed */
+export const useOwnReviews = () => useSyncExternalStore(subscribe, ownReviews, () => NO_REVIEWS);
 
 export const useConnection = () => useSyncExternalStore(subscribe, connection, () => 'checking');

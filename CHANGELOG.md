@@ -4,6 +4,13 @@ Versions are git tags (`v1.0.0`, `v2.0.0`, …). See them on GitHub under **Tags
 To release a new version: update this file, commit, then
 `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git push --follow-tags`.
 
+## v4.2.0 – Devotee reviews (needs backend 2.2.0)
+- Reviews page: new design in Tamil and English. Devotees can write a review for a paid pooja, darshan or order that is over, from the page itself,
+  the tracking page or My Account; without login by request ID and mobile number.
+- Admin panel, Reviews: "Show on website", "Hide" and "Reply" now change what visitors see. Before, they changed nothing on the website.
+- A pooja's page shows the reviews of that pooja only.
+- Policies: four pages of their own in Tamil and English, `/terms`, `/privacy-policy`, `/refund-policy` and `/shipping-policy`. `/policy?p=…` leads to them.
+
 ## v4.1.0 – Refunds (needs backend 2.1.0)
 - Refunds show in the admin panel, on the tracking page, in My Account and on the receipt; totals in the admin panel leave them out.
 

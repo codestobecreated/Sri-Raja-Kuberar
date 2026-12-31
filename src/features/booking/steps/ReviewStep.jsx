@@ -39,7 +39,7 @@ export function ReviewStep({ booking: { pooja, pkg, date, time, members, member,
       <form className="flex gap-2 mt-5" onSubmit={e => { e.preventDefault(); apply(); }}><input className="field min-w-0" placeholder={tx('Coupon or referral code', 'கூப்பன் / பரிந்துரை குறியீடு')} aria-label={tx('Coupon or referral code', 'கூப்பன் / பரிந்துரை குறியீடு')} value={code} onChange={e => setCode(e.target.value)} /><Button type="submit" variant="outline" className="shrink-0 text-sm">{tx('Apply', 'சேர்')}</Button></form>
       <p className="text-sm text-stone-600 mt-3">{tx('Paying from outside India? Tell us your country on WhatsApp and we will share the options.', 'வெளிநாட்டிலிருந்து செலுத்துகிறீர்களா? உங்கள் நாட்டை WhatsApp-இல் சொல்லுங்கள், வழிமுறைகளை அனுப்புகிறோம்.')}</p>
       <label className="flex items-start gap-2.5 mt-5 text-[15px] text-stone-700"><input type="checkbox" className="mt-1 w-4 h-4 shrink-0 accent-temple-600" checked={form.agreed} onChange={e => update({ agreed: e.target.checked })} />
-        <span>{tx('I agree to the ', 'நான் ')}<AppLink href="/policy?p=terms" target="_blank" className={link}>{tx('Terms', 'விதிமுறைகள்')}</AppLink>{tx(' and ', ', ')}<AppLink href="/policy?p=refund" target="_blank" className={link}>{tx('Refund Policy', 'பணம் திரும்பப்பெறும் கொள்கை')}</AppLink>{tx('.', ' ஆகியவற்றை ஏற்கிறேன்.')}</span></label>
+        <span>{tx('I agree to the ', 'நான் ')}<AppLink href="/terms" target="_blank" className={link}>{tx('Terms', 'விதிமுறைகள்')}</AppLink>{tx(' and ', ', ')}<AppLink href="/refund-policy" target="_blank" className={link}>{tx('Refund Policy', 'பணம் திரும்பப்பெறும் கொள்கை')}</AppLink>{tx('.', ' ஆகியவற்றை ஏற்கிறேன்.')}</span></label>
     </>
   );
 }

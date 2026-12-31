@@ -1,5 +1,5 @@
 'use client';
-import { ReviewCard, WishButton } from '@/components/shared';
+import { ReviewText, WishButton } from '@/components/shared';
 import { Icon, PictureIcon, TempleImage } from '@/components/ui';
 import { isPlaceholder } from '@/data/images';
 import { rupee } from '@/lib/format';
@@ -29,7 +29,7 @@ function DakshinaiGift({ gift }) {
 }
 
 export function PoojaDetails({ pooja }) {
-  const { priests, reviews, hasStream, dakshinai } = useCatalog(), { tx } = useLanguage();
+  const { priests, reviews: all, hasStream, dakshinai } = useCatalog(), { tx } = useLanguage(), reviews = all.filter(r => r.pooja === pooja.id);
   const streamed = pooja.live && hasStream, priest = priests[pooja.priest];
   const included = [
     tx("Sankalpam in each family member's name", 'குடும்பத்தினர் ஒவ்வொருவர் பெயரிலும் சங்கல்பம்'),
@@ -51,7 +51,7 @@ export function PoojaDetails({ pooja }) {
       {pooja.video && <Part title={tx('Sample video', 'மாதிரி வீடியோ')}><p className="text-stone-700 mt-1">{tx('This is how your pooja will be performed and recorded.', 'உங்கள் பூஜை இப்படித்தான் செய்யப்பட்டு பதிவு செய்யப்படும்.')}</p>
         <div className="mt-5 aspect-video rounded-card overflow-hidden bg-black"><iframe className="w-full h-full" src={pooja.video} title="Sample pooja video" loading="lazy" allowFullScreen /></div></Part>}
       {priest && <Priest priest={priest} />}
-      {reviews.length > 0 && <Part title={tx('Devotee reviews', 'பக்தர்களின் கருத்துகள்')}><div className="grid gap-8 mt-8">{reviews.slice(0, 3).map((r, i) => <ReviewCard key={i} review={r} />)}</div></Part>}
+      {reviews.length > 0 && <Part title={tx('Devotee reviews', 'பக்தர்களின் கருத்துகள்')}><div className="mt-5 border-b border-sandal">{reviews.slice(0, 3).map(r => <article key={r.id} className="border-t border-sandal py-6"><ReviewText review={r} onPooja /></article>)}</div></Part>}
     </div>
   );
 }
