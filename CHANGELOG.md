@@ -4,6 +4,10 @@ Versions are git tags (`v1.0.0`, `v2.0.0`, …). See them on GitHub under **Tags
 To release a new version: update this file, commit, then
 `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git push --follow-tags`.
 
+## v4.5.0 – Footer
+- Facebook, Instagram, YouTube and WhatsApp icons in place of the install button. An icon without an address (`social` in the site details) can't be clicked.
+- "Developed by EC4You" at the bottom right.
+
 ## v4.4.0 – Admin panel that does what it shows
 - Poojas: staff change prices, the date and the last day to book, and stop or open booking. Products: price, MRP, stock, hide or show. Both are on the website
   within a minute (needs backend 2.4.0).

@@ -9,5 +9,6 @@ export const SITE = {
   address: 'SRD Royal City Annex, 24-25A, Murugan Kovil Street, North Poonamallee, Malayambakkam, Chennai, Tamil Nadu – 600123',
   mapUrl: 'https://maps.app.goo.gl/RwVYhB1NcP7RzCFEA',
   mapEmbed: 'https://maps.google.com/maps?q=13.0368352,80.0909403&z=16&output=embed',
+  social: { facebook: '', instagram: '', youtube: '' }, // full https:// addresses; an icon without one can't be clicked
   youtube: '' // e.g. 'https://www.youtube.com/embed/live_stream?channel=YOUR_CHANNEL_ID'
 };

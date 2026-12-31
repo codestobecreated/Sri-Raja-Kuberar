@@ -9,7 +9,7 @@ const ICONS = {
     map-pin medal menu message-circle moon music package party-popper pause phone play printer radio receipt repeat rotate-3d
     scroll-text search settings shopping-bag shopping-cart smartphone sparkles stethoscope sun sunrise sunset tag ticket trending-up
     triangle-alert truck umbrella user users users-round utensils video wallet zap`,
-  mdi: 'hands-pray heart meditation moon-full moon-new om star temple-hindu',
+  mdi: 'facebook hands-pray heart instagram meditation moon-full moon-new om star temple-hindu whatsapp youtube',
   'game-icons': 'trident',
 };
 

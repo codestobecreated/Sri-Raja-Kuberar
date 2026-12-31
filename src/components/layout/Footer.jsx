@@ -1,15 +1,14 @@
 'use client';
 import { AppLink, Icon, Mandala, TempleImage } from '@/components/ui';
 import { IMG } from '@/data/images';
-import { useOnline } from '@/hooks/useStore';
 import { useCatalog } from '@/providers/CatalogProvider';
 import { useLanguage } from '@/providers/LanguageProvider';
-import { InstallAppButton } from './InstallAppButton';
 import { NewsletterForm } from './NewsletterForm';
 import { FOOTER_COLUMNS } from './navigation';
+import { SocialIcons } from './SocialIcons';
 
 export function Footer() {
-  const { site, today } = useCatalog(), { t, name } = useLanguage(), { pay } = useOnline();
+  const { site, today } = useCatalog(), { t, name } = useLanguage();
   return (
     <footer className="relative night-bg text-stone-300 overflow-hidden pb-24 md:pb-0">
       <div className="absolute left-1/2 -translate-x-1/2 -top-40 w-[34rem] h-[34rem] opacity-15 pointer-events-none"><div className="w-full h-full animate-spin-slow"><Mandala /></div></div>
@@ -26,16 +25,16 @@ export function Footer() {
               <AppLink href={`tel:${site.phoneRaw}`} className="flex items-center gap-2 hover:text-gold-300"><Icon name="phone" className="w-4 h-4 text-gold-400" /> {site.phone}</AppLink>
               {site.email && <AppLink href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-gold-300"><Icon name="mail" className="w-4 h-4 text-gold-400" /> {site.email}</AppLink>}
             </div>
-            <InstallAppButton />
+            <SocialIcons />
           </div>
           {FOOTER_COLUMNS.map(({ title, links }) => (
             <div key={title}><h4 className="font-display text-xl text-gold-200 mb-4">{title}</h4><ul className="space-y-2.5 text-sm">{links.map(l => <li key={l.label}><AppLink href={l.href} className="text-stone-400 hover:text-gold-300 transition">{l.label}</AppLink></li>)}</ul></div>
           ))}
         </div>
       </div>
-      <div className="relative border-t border-white/10"><div className="max-w-7xl mx-auto px-4 py-5 text-xs flex flex-wrap justify-between gap-3 text-stone-500">
+      <div className="relative border-t border-white/10"><div className="max-w-7xl mx-auto px-4 py-5 text-xs flex flex-wrap justify-between gap-3 text-stone-400">
         <span>© {today.slice(0, 4)} {site.name}. All rights reserved.</span>
-        <span>{pay ? `Pay only on this website or to the temple office, ${site.phone}` : `Payment details are shared only by the temple office, on ${site.phone}`}</span></div></div>
+        <span>Developed by <AppLink href="https://www.ec4you.in/" className="font-bold text-gold-200 hover:text-gold-300 hover:underline underline-offset-4">EC4You</AppLink></span></div></div>
     </footer>
   );
 }
